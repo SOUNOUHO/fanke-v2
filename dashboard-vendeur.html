@@ -1,0 +1,681 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mon Espace Vendeur — FANKÈ</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    body { background:#f0f2f5; }
+    .db-page { min-height:100vh; padding:5rem 0 4rem; }
+    .db-wrap { max-width:1100px; margin:0 auto; }
+
+    /* TOPBAR */
+    .db-topbar {
+      background:#1a1a2e; color:#fff; padding:.7rem 0; position:fixed;
+      top:0; left:0; right:0; z-index:200;
+    }
+    .db-topbar-inner {
+      max-width:1100px; margin:0 auto; padding:0 1.5rem;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .db-brand { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:900; }
+    .db-brand span { color:#f5c518; }
+    .db-vendor-info { display:flex; align-items:center; gap:.8rem; }
+    .db-avatar { width:36px; height:36px; border-radius:50%; background:#f5c518; color:#1a1a2e; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:.9rem; }
+    .db-vendor-name { font-size:.88rem; font-weight:700; }
+    .db-vendor-statut { font-size:.72rem; color:rgba(255,255,255,.6); }
+    .btn-logout { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); color:#fff; padding:.4rem .9rem; border-radius:6px; font-size:.78rem; cursor:pointer; transition:background .2s; }
+    .btn-logout:hover { background:rgba(255,255,255,.2); }
+    .db-notif-badge { position:relative; cursor:pointer; }
+    .db-notif-badge span { position:absolute; top:-6px; right:-6px; background:#c8102e; color:#fff; border-radius:50%; width:18px; height:18px; font-size:.65rem; display:flex; align-items:center; justify-content:center; font-weight:900; }
+
+    /* STATS */
+    .db-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:1.5rem; }
+    .db-stat  { background:#fff; border-radius:var(--r-lg); border:1px solid var(--border); padding:1.2rem 1rem; text-align:center; box-shadow:var(--shadow); }
+    .db-stat-icon  { font-size:1.8rem; margin-bottom:.4rem; }
+    .db-stat-value { font-size:1.6rem; font-weight:900; color:#1a1a2e; }
+    .db-stat-label { font-size:.72rem; color:var(--text3); margin-top:.2rem; }
+    .db-stat.urgent { border-color:#ef9a9a; background:#fff8f8; }
+    .db-stat.success{ border-color:#a5d6a7; background:#f8fff8; }
+    .db-stat.gold   { border-color:#f5c518; background:#fffde7; }
+
+    /* ONGLETS */
+    .db-tabs { display:flex; gap:.5rem; margin-bottom:1.5rem; flex-wrap:wrap; }
+    .db-tab  {
+      padding:.6rem 1.2rem; border-radius:var(--r); font-size:.85rem; font-weight:700;
+      border:2px solid transparent; cursor:pointer; transition:all .15s;
+      background:#fff; color:var(--text2); border-color:var(--border);
+    }
+    .db-tab.active { background:#1a1a2e; color:#fff; border-color:#1a1a2e; }
+    .db-tab .badge {
+      background:#c8102e; color:#fff; border-radius:100px; padding:.1rem .5rem;
+      font-size:.7rem; margin-left:.4rem;
+    }
+
+    /* SECTION */
+    .db-section { background:#fff; border-radius:var(--r-lg); border:1px solid var(--border); padding:1.5rem; margin-bottom:1.5rem; box-shadow:var(--shadow); }
+    .db-section-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1.2rem; flex-wrap:wrap; gap:.8rem; }
+    .db-section-title  { font-weight:800; font-size:1rem; color:#1a1a2e; }
+
+    /* COMMANDES */
+    .commande-card {
+      border:1.5px solid var(--border); border-radius:var(--r-lg); padding:1.2rem;
+      margin-bottom:1rem; transition:border-color .2s;
+    }
+    .commande-card.nouvelle  { border-color:#f5c518; background:#fffde7; animation:pulse-gold 2s infinite; }
+    .commande-card.accepte   { border-color:#a5d6a7; background:#f8fff8; }
+    .commande-card.prepare   { border-color:#90caf9; background:#f0f8ff; }
+    .commande-card.pret      { border-color:#ce93d8; background:#fce4ec; }
+    .commande-card.refuse    { border-color:#ef9a9a; background:#fff8f8; opacity:.7; }
+    @keyframes pulse-gold { 0%,100%{box-shadow:0 0 0 0 rgba(245,197,24,.3)} 50%{box-shadow:0 0 0 6px rgba(245,197,24,0)} }
+
+    .cmd-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:.8rem; flex-wrap:wrap; gap:.5rem; }
+    .cmd-code   { font-weight:900; font-size:.95rem; color:#1a1a2e; }
+    .cmd-statut-badge {
+      padding:.25rem .8rem; border-radius:100px; font-size:.72rem; font-weight:700;
+    }
+    .statut-en_attente { background:#fff3e0; color:#e65100; }
+    .statut-accepte    { background:#e8f5e9; color:#2e7d32; }
+    .statut-prepare    { background:#e3f2fd; color:#1565c0; }
+    .statut-pret       { background:#f3e5f5; color:#6a1b9a; }
+    .statut-refuse     { background:#ffebee; color:#c62828; }
+
+    .cmd-client { font-size:.85rem; color:var(--text2); margin-bottom:.6rem; }
+    .cmd-client strong { color:#1a1a2e; }
+
+    .cmd-articles { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.8rem; }
+    .cmd-article  { background:#f0f2f5; border-radius:6px; padding:.25rem .7rem; font-size:.78rem; color:#1a1a2e; }
+
+    .cmd-footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem; }
+    .cmd-total  { font-size:1rem; font-weight:900; color:#1a1a2e; }
+    .cmd-date   { font-size:.72rem; color:var(--text3); }
+
+    .cmd-actions { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.8rem; }
+    .btn-cmd {
+      padding:.5rem 1rem; border-radius:8px; font-size:.78rem; font-weight:700;
+      border:none; cursor:pointer; transition:all .15s; display:flex; align-items:center; gap:.3rem;
+    }
+    .btn-accepter  { background:#2e7d32; color:#fff; }
+    .btn-accepter:hover  { background:#1b5e20; }
+    .btn-preparer  { background:#1565c0; color:#fff; }
+    .btn-preparer:hover  { background:#0d47a1; }
+    .btn-pret      { background:#6a1b9a; color:#fff; }
+    .btn-pret:hover      { background:#4a148c; }
+    .btn-refuser   { background:#fff; color:#c62828; border:1.5px solid #ef9a9a; }
+    .btn-refuser:hover   { background:#ffebee; }
+    .btn-details   { background:#f0f2f5; color:var(--text2); }
+
+    /* PRODUITS */
+    .produit-row {
+      display:flex; align-items:center; gap:1rem; padding:.9rem;
+      border:1px solid var(--border); border-radius:var(--r); margin-bottom:.6rem;
+    }
+    .produit-emoji { font-size:1.8rem; flex-shrink:0; }
+    .produit-info  { flex:1; }
+    .produit-nom   { font-weight:700; font-size:.9rem; }
+    .produit-meta  { font-size:.78rem; color:var(--text2); margin-top:.1rem; }
+    .stock-badge   { padding:.2rem .6rem; border-radius:100px; font-size:.72rem; font-weight:700; }
+    .stock-ok      { background:#e8f5e9; color:#2e7d32; }
+    .stock-faible  { background:#fff3e0; color:#e65100; }
+    .stock-zero    { background:#ffebee; color:#c62828; }
+    .btn-edit-stock { background:#1a1a2e; color:#fff; border:none; border-radius:6px; padding:.4rem .8rem; font-size:.75rem; cursor:pointer; }
+
+    /* NOTIFS */
+    .notif-item {
+      display:flex; gap:.8rem; align-items:flex-start;
+      padding:.8rem; border-radius:var(--r); margin-bottom:.5rem;
+      border:1px solid var(--border); transition:background .15s;
+    }
+    .notif-item.non-lu { background:#fffde7; border-color:#f5c518; }
+    .notif-icon  { font-size:1.4rem; flex-shrink:0; }
+    .notif-titre { font-weight:700; font-size:.85rem; }
+    .notif-msg   { font-size:.8rem; color:var(--text2); margin-top:.15rem; }
+    .notif-date  { font-size:.7rem; color:var(--text3); margin-top:.2rem; }
+
+    /* VIDE */
+    .vide { text-align:center; padding:2.5rem 1rem; color:var(--text3); }
+    .vide-icon { font-size:3rem; margin-bottom:.8rem; }
+    .vide p { font-size:.88rem; }
+
+    /* MODAL DÉTAILS */
+    .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:500; align-items:center; justify-content:center; padding:1rem; }
+    .modal-overlay.open { display:flex; }
+    .modal-box { background:#fff; border-radius:var(--r-lg); padding:2rem; max-width:520px; width:100%; max-height:90vh; overflow-y:auto; }
+    .modal-title { font-family:'Playfair Display',serif; font-size:1.2rem; margin-bottom:1rem; }
+    .modal-row { display:flex; justify-content:space-between; padding:.5rem 0; border-bottom:1px solid #f0f2f5; font-size:.88rem; }
+    .modal-row:last-child { border:none; }
+
+    .spinner { display:inline-block; width:16px; height:16px; border:2px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    .loading-screen { text-align:center; padding:4rem 2rem; }
+    .loading-screen .icon { font-size:3rem; animation:pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+    @media(max-width:768px) {
+      .db-stats { grid-template-columns:1fr 1fr; }
+      .db-tabs  { gap:.3rem; }
+      .db-tab   { font-size:.78rem; padding:.5rem .9rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR FIXE -->
+<div class="db-topbar">
+  <div class="db-topbar-inner">
+    <div class="db-brand">FANKÈ<span>.</span> <span style="font-size:.75rem;font-weight:400;color:rgba(255,255,255,.6)">Espace Vendeur</span></div>
+    <div class="db-vendor-info">
+      <!-- Notifications -->
+      <div class="db-notif-badge" onclick="afficherOnglet('notifs')" title="Notifications">
+        🔔 <span id="notifCount" style="display:none">0</span>
+      </div>
+      <div class="db-avatar" id="dbAvatar">V</div>
+      <div>
+        <div class="db-vendor-name" id="dbVendeurNom">Chargement...</div>
+        <div class="db-vendor-statut" id="dbVendeurBoutique"></div>
+      </div>
+      <button class="btn-logout" onclick="seDeconnecter()">Déconnexion</button>
+    </div>
+  </div>
+</div>
+
+<div class="db-page">
+  <div class="container">
+    <div class="db-wrap">
+
+      <!-- LOADING -->
+      <div class="loading-screen" id="loadingScreen">
+        <div class="icon">🏪</div>
+        <p style="margin-top:1rem;color:var(--text2)">Chargement de votre espace...</p>
+      </div>
+
+      <!-- CONTENU PRINCIPAL (caché jusqu'au chargement) -->
+      <div id="mainContent" style="display:none">
+
+        <!-- STATS -->
+        <div class="db-stats" id="dbStats">
+          <div class="db-stat urgent">
+            <div class="db-stat-icon">🔔</div>
+            <div class="db-stat-value" id="statAttente">0</div>
+            <div class="db-stat-label">Nouvelles commandes</div>
+          </div>
+          <div class="db-stat">
+            <div class="db-stat-icon">📦</div>
+            <div class="db-stat-value" id="statTotal">0</div>
+            <div class="db-stat-label">Total commandes</div>
+          </div>
+          <div class="db-stat success">
+            <div class="db-stat-icon">💰</div>
+            <div class="db-stat-value" id="statVentes">0</div>
+            <div class="db-stat-label">FCFA vendus</div>
+          </div>
+          <div class="db-stat gold">
+            <div class="db-stat-icon">⭐</div>
+            <div class="db-stat-value" id="statNote">5.0</div>
+            <div class="db-stat-label">Note moyenne</div>
+          </div>
+        </div>
+
+        <!-- ONGLETS -->
+        <div class="db-tabs">
+          <button class="db-tab active" id="tab-commandes" onclick="afficherOnglet('commandes')">
+            🛒 Commandes <span class="badge" id="badgeAttente" style="display:none">0</span>
+          </button>
+          <button class="db-tab" id="tab-produits" onclick="afficherOnglet('produits')">
+            📦 Mes Produits
+          </button>
+          <button class="db-tab" id="tab-notifs" onclick="afficherOnglet('notifs')">
+            🔔 Notifications <span class="badge" id="badgeNotifs" style="display:none">0</span>
+          </button>
+          <button class="db-tab" id="tab-profil" onclick="afficherOnglet('profil')">
+            👤 Mon Profil
+          </button>
+        </div>
+
+        <!-- ONGLET COMMANDES -->
+        <div id="onglet-commandes">
+          <div class="db-section">
+            <div class="db-section-header">
+              <div class="db-section-title">📋 Mes Commandes</div>
+              <div style="display:flex;gap:.5rem;align-items:center">
+                <select id="filtreStatut" onchange="filtrerCommandes()" style="padding:.4rem .8rem;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem">
+                  <option value="tous">Toutes</option>
+                  <option value="en_attente">🟡 En attente</option>
+                  <option value="accepte">🟢 Acceptées</option>
+                  <option value="prepare">🔵 En préparation</option>
+                  <option value="pret">🟣 Prêtes</option>
+                  <option value="refuse">🔴 Refusées</option>
+                </select>
+                <button onclick="chargerCommandes()" style="background:#f0f2f5;border:none;border-radius:6px;padding:.4rem .8rem;cursor:pointer;font-size:.82rem">🔄 Rafraîchir</button>
+              </div>
+            </div>
+            <div id="listeCommandes">
+              <div class="vide"><div class="vide-icon">📭</div><p>Chargement...</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ONGLET PRODUITS -->
+        <div id="onglet-produits" style="display:none">
+          <div class="db-section">
+            <div class="db-section-header">
+              <div class="db-section-title">📦 Mes Produits</div>
+              <button onclick="ouvrirAjoutProduit()" style="background:#1a1a2e;color:#fff;border:none;border-radius:var(--r);padding:.5rem 1rem;font-size:.82rem;font-weight:700;cursor:pointer">
+                + Ajouter un produit
+              </button>
+            </div>
+            <div id="listeProduits">
+              <div class="vide"><div class="vide-icon">📦</div><p>Chargement...</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ONGLET NOTIFICATIONS -->
+        <div id="onglet-notifs" style="display:none">
+          <div class="db-section">
+            <div class="db-section-header">
+              <div class="db-section-title">🔔 Notifications</div>
+              <button onclick="marquerToutLu()" style="background:#f0f2f5;border:none;border-radius:var(--r);padding:.4rem .9rem;font-size:.8rem;font-weight:700;cursor:pointer">
+                ✓ Tout marquer lu
+              </button>
+            </div>
+            <div id="listeNotifs">
+              <div class="vide"><div class="vide-icon">🔔</div><p>Aucune notification</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ONGLET PROFIL -->
+        <div id="onglet-profil" style="display:none">
+          <div class="db-section">
+            <div class="db-section-title" style="margin-bottom:1.2rem">👤 Mon Profil</div>
+            <div id="profilContent"></div>
+          </div>
+        </div>
+
+      </div><!-- /mainContent -->
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DÉTAILS COMMANDE -->
+<div class="modal-overlay" id="modalCommande">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+      <div class="modal-title" id="modalCmdTitre">Détails commande</div>
+      <button onclick="fermerModal()" style="background:none;border:none;font-size:1.5rem;cursor:pointer">✕</button>
+    </div>
+    <div id="modalCmdContenu"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+var sb = window.supabase.createClient(
+  'https://xlfvlwdghjjtvlbtnnqt.supabase.co',
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhsZnZsd2RnaGpqdHZsYnRubnF0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI3Njc2MTIsImV4cCI6MjA5ODM0MzYxMn0.LVKesI8tp0gCI1QCeabpCKV_mQlrk95oHfKONJXOu8w'
+);
+</script>
+<script>
+
+let vendeurSession = null;
+let vendeurProfil  = null;
+let toutesCommandes = [];
+let realtimeChannel = null;
+
+// ── INIT ────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', async () => {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { window.location.href = 'login-vendeur.html'; return; }
+  vendeurSession = session;
+  await chargerProfil();
+});
+
+async function chargerProfil() {
+  const { data, error } = await sb
+    .from('vendeurs')
+    .select('*')
+    .eq('user_id', vendeurSession.user.id)
+    .single();
+
+  if (error || !data) { window.location.href = 'login-vendeur.html'; return; }
+  if (data.statut !== 'actif') { window.location.href = 'login-vendeur.html'; return; }
+
+  vendeurProfil = data;
+
+  // Mettre à jour l'UI
+  document.getElementById('dbAvatar').textContent       = data.nom_boutique.charAt(0).toUpperCase();
+  document.getElementById('dbVendeurNom').textContent   = data.nom;
+  document.getElementById('dbVendeurBoutique').textContent = data.nom_boutique;
+  document.getElementById('statNote').textContent       = data.note_moyenne || '5.0';
+
+  document.getElementById('loadingScreen').style.display = 'none';
+  document.getElementById('mainContent').style.display   = 'block';
+
+  // Charger données
+  await Promise.all([chargerCommandes(), chargerProduits(), chargerNotifs()]);
+  chargerProfil_onglet();
+
+  // Activer le temps réel
+  activerTempsReel();
+}
+
+// ── COMMANDES ───────────────────────────────────────────────
+async function chargerCommandes() {
+  const { data, error } = await supabase
+    .from('commandes')
+    .select('*')
+    .eq('vendeur_id', vendeurSession.user.id)
+    .order('cree_le', { ascending: false });
+
+  toutesCommandes = data || [];
+  mettreAJourStats();
+  filtrerCommandes();
+}
+
+function filtrerCommandes() {
+  const filtre = document.getElementById('filtreStatut')?.value || 'tous';
+  const liste  = filtre === 'tous' ? toutesCommandes
+    : toutesCommandes.filter(c => c.statut_vendeur === filtre);
+
+  const container = document.getElementById('listeCommandes');
+  if (!liste.length) {
+    container.innerHTML = `<div class="vide"><div class="vide-icon">📭</div><p>Aucune commande ${filtre !== 'tous' ? 'dans ce statut' : ''}</p></div>`;
+    return;
+  }
+  container.innerHTML = liste.map(c => renderCommande(c)).join('');
+}
+
+function renderCommande(c) {
+  const articles = Array.isArray(c.articles) ? c.articles : [];
+  const articlesHTML = articles.map(a =>
+    `<span class="cmd-article">${a.emoji||'📦'} ${a.nom} ×${a.qty||1}</span>`
+  ).join('');
+
+  const statutClass = 'statut-' + (c.statut_vendeur || 'en_attente');
+  const statutLabel = {
+    en_attente: '🟡 En attente',
+    accepte:    '🟢 Acceptée',
+    prepare:    '🔵 En préparation',
+    pret:       '🟣 Prête',
+    refuse:     '🔴 Refusée',
+  }[c.statut_vendeur || 'en_attente'] || '🟡 En attente';
+
+  const cardClass = c.statut_vendeur === 'en_attente' ? 'nouvelle'
+    : (c.statut_vendeur || 'en_attente');
+
+  const actionsHTML = (() => {
+    const s = c.statut_vendeur || 'en_attente';
+    if (s === 'en_attente') return `
+      <button class="btn-cmd btn-accepter" onclick="changerStatut('${c.id}','accepte')">✅ Accepter</button>
+      <button class="btn-cmd btn-refuser"  onclick="changerStatut('${c.id}','refuse')">❌ Refuser</button>
+    `;
+    if (s === 'accepte') return `
+      <button class="btn-cmd btn-preparer" onclick="changerStatut('${c.id}','prepare')">👨‍🍳 Marquer en préparation</button>
+    `;
+    if (s === 'prepare') return `
+      <button class="btn-cmd btn-pret" onclick="changerStatut('${c.id}','pret')">✅ Commande prête</button>
+    `;
+    return '';
+  })();
+
+  const date = new Date(c.cree_le).toLocaleString('fr-FR', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' });
+
+  return `
+    <div class="commande-card ${cardClass}" id="cmd-${c.id}">
+      <div class="cmd-header">
+        <div class="cmd-code">🧾 ${c.code}</div>
+        <span class="cmd-statut-badge ${statutClass}">${statutLabel}</span>
+      </div>
+      <div class="cmd-client">
+        👤 <strong>${c.client_nom}</strong> · 📞 ${c.client_tel}
+        ${c.client_adresse ? `· 📍 ${c.client_adresse}` : ''}
+      </div>
+      <div class="cmd-articles">${articlesHTML || '<span class="cmd-article">Voir détails</span>'}</div>
+      <div class="cmd-footer">
+        <div class="cmd-total">${(c.total||0).toLocaleString('fr-FR')} FCFA</div>
+        <div class="cmd-date">📅 ${date}</div>
+      </div>
+      <div class="cmd-actions">
+        ${actionsHTML}
+        <button class="btn-cmd btn-details" onclick="voirDetailsCommande('${c.id}')">📋 Détails</button>
+      </div>
+    </div>`;
+}
+
+async function changerStatut(cmdId, nouveauStatut) {
+  const { error } = await supabase
+    .from('commandes')
+    .update({ statut_vendeur: nouveauStatut, mis_a_jour_le: new Date().toISOString() })
+    .eq('id', cmdId);
+
+  if (error) { showToast('❌ Erreur: ' + error.message); return; }
+
+  const labels = { accepte:'✅ Commande acceptée !', prepare:'👨‍🍳 Mise en préparation', pret:'✅ Commande prête !', refuse:'❌ Commande refusée' };
+  showToast(labels[nouveauStatut] || 'Statut mis à jour');
+
+  // Mettre à jour localement sans recharger
+  const idx = toutesCommandes.findIndex(c => c.id == cmdId);
+  if (idx !== -1) toutesCommandes[idx].statut_vendeur = nouveauStatut;
+  mettreAJourStats();
+  filtrerCommandes();
+}
+
+function voirDetailsCommande(cmdId) {
+  const c = toutesCommandes.find(cmd => cmd.id == cmdId);
+  if (!c) return;
+
+  const articles = Array.isArray(c.articles) ? c.articles : [];
+  document.getElementById('modalCmdTitre').textContent = '🧾 Commande ' + c.code;
+  document.getElementById('modalCmdContenu').innerHTML = `
+    <div class="modal-row"><span>Client</span><strong>${c.client_nom}</strong></div>
+    <div class="modal-row"><span>Téléphone</span><strong>${c.client_tel}</strong></div>
+    <div class="modal-row"><span>Adresse</span><strong>${c.client_adresse || 'Non précisée'}</strong></div>
+    <div class="modal-row"><span>Date</span><strong>${new Date(c.cree_le).toLocaleString('fr-FR')}</strong></div>
+    <div class="modal-row"><span>Statut</span><strong>${c.statut_vendeur || 'en_attente'}</strong></div>
+    <hr style="margin:.8rem 0;border-color:#f0f2f5"/>
+    <div style="font-weight:700;margin-bottom:.6rem">Articles :</div>
+    ${articles.map(a => `
+      <div class="modal-row">
+        <span>${a.emoji||'📦'} ${a.nom}</span>
+        <strong>×${a.qty||1} — ${(a.prix||0).toLocaleString('fr-FR')} FCFA</strong>
+      </div>`).join('')}
+    <hr style="margin:.8rem 0;border-color:#f0f2f5"/>
+    <div class="modal-row"><span>TOTAL</span><strong style="color:#c8102e;font-size:1.1rem">${(c.total||0).toLocaleString('fr-FR')} FCFA</strong></div>
+  `;
+  document.getElementById('modalCommande').classList.add('open');
+}
+
+function fermerModal() { document.getElementById('modalCommande').classList.remove('open'); }
+
+// ── PRODUITS ────────────────────────────────────────────────
+async function chargerProduits() {
+  const { data, error } = await supabase
+    .from('produits')
+    .select('*')
+    .eq('vendeur_id', vendeurSession.user.id)
+    .order('nom');
+
+  const container = document.getElementById('listeProduits');
+  if (!data || !data.length) {
+    container.innerHTML = `<div class="vide"><div class="vide-icon">📦</div><p>Vous n'avez pas encore de produits.<br>Cliquez "+ Ajouter un produit" pour commencer.</p></div>`;
+    return;
+  }
+  container.innerHTML = data.map(p => `
+    <div class="produit-row">
+      <div class="produit-emoji">${p.emoji||'📦'}</div>
+      <div class="produit-info">
+        <div class="produit-nom">${p.nom}</div>
+        <div class="produit-meta">${(p.prix_sac||0).toLocaleString('fr-FR')} FCFA · ${p.categorie}</div>
+      </div>
+      <span class="stock-badge ${p.stock > 10 ? 'stock-ok' : p.stock > 0 ? 'stock-faible' : 'stock-zero'}">
+        ${p.stock > 0 ? p.stock + ' en stock' : 'Rupture'}
+      </span>
+      <button class="btn-edit-stock" onclick="modifierStock(${p.id}, ${p.stock})">✏️ Stock</button>
+    </div>`).join('');
+}
+
+async function modifierStock(produitId, stockActuel) {
+  const nouveau = prompt(`Stock actuel : ${stockActuel}\nNouveau stock :`, stockActuel);
+  if (nouveau === null || isNaN(nouveau)) return;
+
+  const { error } = await sb.from('produits').update({ stock: parseInt(nouveau) }).eq('id', produitId);
+  if (error) showToast('❌ Erreur: ' + error.message);
+  else { showToast('✅ Stock mis à jour !'); chargerProduits(); }
+}
+
+function ouvrirAjoutProduit() {
+  showToast('💡 Fonctionnalité bientôt disponible !');
+}
+
+// ── NOTIFICATIONS ───────────────────────────────────────────
+async function chargerNotifs() {
+  const { data } = await supabase
+    .from('notifications_vendeur')
+    .select('*')
+    .eq('vendeur_id', vendeurSession.user.id)
+    .order('cree_le', { ascending: false })
+    .limit(30);
+
+  const nonLues = (data || []).filter(n => !n.lu).length;
+
+  // Badges
+  if (nonLues > 0) {
+    document.getElementById('badgeNotifs').textContent = nonLues;
+    document.getElementById('badgeNotifs').style.display = 'inline';
+    document.getElementById('notifCount').textContent = nonLues;
+    document.getElementById('notifCount').style.display = 'flex';
+  }
+
+  const container = document.getElementById('listeNotifs');
+  if (!data || !data.length) {
+    container.innerHTML = `<div class="vide"><div class="vide-icon">🔔</div><p>Aucune notification</p></div>`;
+    return;
+  }
+  container.innerHTML = data.map(n => `
+    <div class="notif-item ${n.lu ? '' : 'non-lu'}" onclick="marquerLu(${n.id}, this)">
+      <div class="notif-icon">${{nouvelle_commande:'🛒',paiement:'💰',alerte_stock:'⚠️',message_admin:'📢'}[n.type]||'🔔'}</div>
+      <div>
+        <div class="notif-titre">${n.titre}</div>
+        <div class="notif-msg">${n.message}</div>
+        <div class="notif-date">${new Date(n.cree_le).toLocaleString('fr-FR')}</div>
+      </div>
+    </div>`).join('');
+}
+
+async function marquerLu(notifId, el) {
+  el.classList.remove('non-lu');
+  await sb.from('notifications_vendeur').update({ lu: true }).eq('id', notifId);
+}
+
+async function marquerToutLu() {
+  await sb.from('notifications_vendeur').update({ lu: true }).eq('vendeur_id', vendeurSession.user.id);
+  chargerNotifs();
+  showToast('✅ Toutes les notifications marquées comme lues');
+}
+
+// ── PROFIL ──────────────────────────────────────────────────
+function chargerProfil_onglet() {
+  if (!vendeurProfil) return;
+  const v = vendeurProfil;
+  document.getElementById('profilContent').innerHTML = `
+    <div style="display:grid;gap:.8rem">
+      <div class="modal-row"><span>Nom</span><strong>${v.nom}</strong></div>
+      <div class="modal-row"><span>Boutique</span><strong>${v.nom_boutique}</strong></div>
+      <div class="modal-row"><span>Téléphone</span><strong>${v.telephone}</strong></div>
+      <div class="modal-row"><span>Email</span><strong>${v.email}</strong></div>
+      <div class="modal-row"><span>Quartier</span><strong>${v.quartier||'—'}</strong></div>
+      <div class="modal-row"><span>Ville</span><strong>${v.ville||'Cotonou'}</strong></div>
+      <div class="modal-row"><span>Catégories</span><strong>${(v.categories||[]).join(', ')||'—'}</strong></div>
+      <div class="modal-row"><span>Statut</span><strong style="color:#2e7d32">✅ ${v.statut}</strong></div>
+      <div class="modal-row"><span>Membre depuis</span><strong>${new Date(v.cree_le).toLocaleDateString('fr-FR')}</strong></div>
+    </div>
+    <br>
+    <p style="font-size:.82rem;color:var(--text2)">Pour modifier vos informations, contactez FANKÈ via WhatsApp.</p>
+    <a href="https://wa.me/22955027132?text=Bonjour FANKÈ, je souhaite modifier mon profil vendeur (${v.nom_boutique})" target="_blank"
+      style="display:inline-flex;align-items:center;gap:.5rem;background:#25d366;color:#fff;padding:.7rem 1.4rem;border-radius:var(--r);font-weight:700;text-decoration:none;margin-top:.5rem;font-size:.88rem">
+      📱 Contacter FANKÈ
+    </a>`;
+}
+
+// ── STATS ───────────────────────────────────────────────────
+function mettreAJourStats() {
+  const attente = toutesCommandes.filter(c => c.statut_vendeur === 'en_attente').length;
+  const totalVentes = toutesCommandes
+    .filter(c => c.statut === 'livre')
+    .reduce((s, c) => s + (c.total || 0), 0);
+
+  document.getElementById('statAttente').textContent = attente;
+  document.getElementById('statTotal').textContent   = toutesCommandes.length;
+  document.getElementById('statVentes').textContent  = totalVentes > 0
+    ? (totalVentes / 1000).toFixed(0) + 'K' : '0';
+
+  if (attente > 0) {
+    document.getElementById('badgeAttente').textContent = attente;
+    document.getElementById('badgeAttente').style.display = 'inline';
+  }
+}
+
+// ── TEMPS RÉEL SUPABASE ─────────────────────────────────────
+function activerTempsReel() {
+  realtimeChannel = supabase
+    .channel('commandes-vendeur')
+    .on('postgres_changes', {
+      event: 'INSERT',
+      schema: 'public',
+      table: 'commandes',
+      filter: `vendeur_id=eq.${vendeurSession.user.id}`
+    }, (payload) => {
+      // Nouvelle commande reçue en temps réel !
+      const nouvelleCmd = payload.new;
+      toutesCommandes.unshift(nouvelleCmd);
+      mettreAJourStats();
+      filtrerCommandes();
+      showToast('🛒 Nouvelle commande reçue ! ' + nouvelleCmd.code);
+      // Son de notification
+      new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAA...').play().catch(()=>{});
+    })
+    .subscribe();
+}
+
+// ── ONGLETS ─────────────────────────────────────────────────
+function afficherOnglet(nom) {
+  ['commandes','produits','notifs','profil'].forEach(o => {
+    document.getElementById('onglet-' + o).style.display = o === nom ? 'block' : 'none';
+    document.getElementById('tab-'    + o).classList.toggle('active', o === nom);
+  });
+  if (nom === 'notifs') chargerNotifs();
+}
+
+// ── DÉCONNEXION ─────────────────────────────────────────────
+async function seDeconnecter() {
+  await sb.auth.signOut();
+  window.location.href = 'login-vendeur.html';
+}
+
+// ── TOAST ───────────────────────────────────────────────────
+function showToast(msg, duration = 4000) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), duration);
+}
+
+// Fermer modal en cliquant dehors
+document.getElementById('modalCommande').addEventListener('click', function(e) {
+  if (e.target === this) fermerModal();
+});
+
+</script>
+</body>
+</html>
+
+

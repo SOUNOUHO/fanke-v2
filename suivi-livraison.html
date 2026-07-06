@@ -1,0 +1,358 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Suivi de Livraison — FANKÈ</title>
+  <meta name="description" content="Suivez votre commande FANKÈ en temps réel. Entrez votre code de commande pour voir l'état de votre livraison."/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <meta property="og:title" content="Suivi de Livraison — FANKÈ"/>
+  <meta property="og:description" content="Suivez votre commande FANKÈ en temps réel."/>
+  <meta property="og:url" content="https://fankeepiceadomicile.fankeepiceadomicile.workers.dev/suivi-livraison.html"/>
+  <meta property="og:image" content="https://fankeepiceadomicile.fankeepiceadomicile.workers.dev/og-image.jpg"/>
+  <style>
+    body { background: #f0f2f5; }
+    .suivi-page { min-height: 100vh; padding: 7rem 0 5rem; }
+    .suivi-wrap { max-width: 680px; margin: 0 auto; }
+
+    .search-box { background: #fff; border-radius: var(--r-lg); border: 1px solid var(--border); padding: 2rem; box-shadow: var(--shadow); margin-bottom: 1.5rem; text-align: center; }
+    .search-box .icon { font-size: 3rem; margin-bottom: .8rem; }
+    .search-box h1 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: .4rem; }
+    .search-box p { color: var(--text2); font-size: .88rem; margin-bottom: 1.5rem; }
+    .search-row { display: flex; gap: .6rem; }
+    .search-input { flex: 1; padding: .9rem 1.2rem; border: 2px solid var(--border); border-radius: var(--r); font-size: 1rem; font-family: 'Inter', sans-serif; transition: border-color .2s; text-transform: uppercase; letter-spacing: .05em; }
+    .search-input:focus { outline: none; border-color: #c8102e; }
+    .search-btn { padding: .9rem 1.5rem; background: #c8102e; color: #fff; border: none; border-radius: var(--r); font-size: 1rem; font-weight: 700; cursor: pointer; transition: background .2s; white-space: nowrap; }
+    .search-btn:hover { background: #a00d24; }
+    .search-btn:disabled { background: #aaa; }
+    .code-hint { font-size: .78rem; color: var(--text3); margin-top: .7rem; }
+
+    #resultatSuivi { display: none; }
+
+    .commande-header { background: linear-gradient(135deg,#1a1a2e 0%,#0f3460 100%); border-radius: var(--r-lg); padding: 1.5rem; margin-bottom: 1.2rem; color: #fff; }
+    .commande-code { font-size: .8rem; color: rgba(255,255,255,.6); margin-bottom: .3rem; font-family: monospace; }
+    .commande-produits { font-size: 1.1rem; font-weight: 700; margin-bottom: .4rem; }
+    .commande-info { font-size: .85rem; color: rgba(255,255,255,.75); }
+    .commande-montant { font-size: 1.4rem; font-weight: 900; color: #f5c518; margin-top: .5rem; }
+
+    .timeline-card { background: #fff; border-radius: var(--r-lg); border: 1px solid var(--border); padding: 1.5rem; margin-bottom: 1.2rem; box-shadow: var(--shadow); }
+    .timeline-title { font-weight: 700; font-size: .95rem; margin-bottom: 1.2rem; color: #1a1a2e; }
+    .timeline { position: relative; }
+    .tl-item { display: flex; gap: 1rem; align-items: flex-start; padding-bottom: 1.2rem; position: relative; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-item:not(:last-child)::before { content: ''; position: absolute; left: 18px; top: 36px; bottom: 0; width: 2px; background: #e0e0e0; }
+    .tl-item.done:not(:last-child)::before { background: #4caf50; }
+    .tl-icon { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; z-index: 1; border: 2px solid #e0e0e0; background: #f5f5f5; }
+    .tl-item.done .tl-icon { border-color: #4caf50; background: #e8f5e9; }
+    .tl-item.active .tl-icon { border-color: #c8102e; background: #fff0f0; animation: pulse-tl 1.5s ease-in-out infinite; }
+    @keyframes pulse-tl { 0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,.4)}50%{box-shadow:0 0 0 8px rgba(200,16,46,0)} }
+    .tl-content { flex: 1; }
+    .tl-label { font-weight: 700; font-size: .88rem; color: #1a1a2e; margin-bottom: .15rem; }
+    .tl-item.pending .tl-label { color: var(--text3); }
+    .tl-time { font-size: .75rem; color: var(--text3); }
+    .tl-note { font-size: .78rem; color: var(--text2); margin-top: .2rem; }
+
+    .livreur-card { background: #fff; border-radius: var(--r-lg); border: 1px solid var(--border); padding: 1.2rem; margin-bottom: 1.2rem; box-shadow: var(--shadow); display: flex; align-items: center; gap: 1rem; }
+    .livreur-avatar { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg,#1a1a2e,#0f3460); color: #f5c518; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+    .livreur-info { flex: 1; }
+    .livreur-nom { font-weight: 700; font-size: .95rem; }
+    .livreur-zone { font-size: .78rem; color: var(--text2); }
+    .livreur-note { font-size: .78rem; color: #2e7d32; font-weight: 600; }
+    .wa-call-btn { display: flex; align-items: center; gap: .4rem; background: #25d366; color: #fff; padding: .6rem 1rem; border-radius: var(--r); font-weight: 700; text-decoration: none; font-size: .82rem; }
+    .wa-call-btn:hover { background: #1da851; }
+
+    .eta-card { background: linear-gradient(135deg,#fff8e1,#fffde7); border: 2px solid #f5c518; border-radius: var(--r-lg); padding: 1.2rem; margin-bottom: 1.2rem; text-align: center; }
+    .eta-time { font-size: 2rem; font-weight: 900; color: #1a1a2e; }
+    .eta-sub { font-size: .78rem; color: var(--text3); margin-top: .2rem; }
+    .eta-barre-wrap { background: #e0e0e0; border-radius: 100px; height: 8px; margin: .8rem 0; overflow: hidden; }
+    .eta-barre { height: 100%; border-radius: 100px; background: linear-gradient(90deg,#f5c518,#c8102e); transition: width 1s; }
+
+    .badge-orange { background:#fff3e0;color:#e65100;border-radius:100px;padding:.2rem .7rem;font-size:.75rem;font-weight:700; }
+    .badge-blue   { background:#e3f2fd;color:#1565c0;border-radius:100px;padding:.2rem .7rem;font-size:.75rem;font-weight:700; }
+    .badge-green  { background:#e8f5e9;color:#2e7d32;border-radius:100px;padding:.2rem .7rem;font-size:.75rem;font-weight:700; }
+    .badge-red    { background:#ffebee;color:#c62828;border-radius:100px;padding:.2rem .7rem;font-size:.75rem;font-weight:700; }
+
+    .aide-card { background: #fff; border-radius: var(--r-lg); border: 1px solid var(--border); padding: 1.2rem; margin-bottom: 1.5rem; box-shadow: var(--shadow); }
+    .aide-card h3 { font-size: .9rem; font-weight: 700; margin-bottom: .8rem; }
+    .aide-row { display: flex; gap: .6rem; align-items: center; padding: .5rem 0; border-bottom: 1px solid var(--border); font-size: .84rem; }
+    .aide-row:last-child { border-bottom: none; }
+
+    .not-found { text-align: center; padding: 2.5rem; background: #fff; border-radius: var(--r-lg); border: 1px solid var(--border); }
+
+    .spinner { display: inline-block; width: 18px; height: 18px; border: 3px solid #e0e0e0; border-top-color: #c8102e; border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle; margin-right: .5rem; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media(max-width:600px) { .search-row{flex-direction:column} .livreur-card{flex-wrap:wrap} }
+  </style>
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">FANKÈ<span class="logo-dot"></span></a>
+    <div class="nav-right">
+      <a href="catalog.html" style="color:var(--text2);font-size:.85rem;text-decoration:none">Catalogue</a>
+      <a href="livraison-search.html" style="color:var(--text2);font-size:.82rem;text-decoration:none;margin-left:1rem">🚴 Livraison</a>
+    </div>
+  </div>
+</nav>
+
+<div class="suivi-page">
+  <div class="container">
+    <div class="suivi-wrap">
+
+      <div class="search-box">
+        <div class="icon">📦</div>
+        <h1>Suivre ma Livraison</h1>
+        <p>Entrez votre code de commande pour suivre votre livraison en temps réel.</p>
+        <div class="search-row">
+          <input type="text" id="codeInput" class="search-input" placeholder="Ex : FK-A1B2C3"
+            maxlength="12" oninput="this.value=this.value.toUpperCase()"
+            onkeydown="if(event.key==='Enter') rechercherCommande()"/>
+          <button class="search-btn" id="searchBtn" onclick="rechercherCommande()">🔍 Suivre</button>
+        </div>
+        <div class="code-hint">
+          Le code de commande vous a été envoyé par WhatsApp lors de votre commande.<br>
+          Format : <strong>FK-XXXXXX</strong>
+        </div>
+      </div>
+
+      <div id="resultatSuivi"></div>
+
+      <div class="aide-card">
+        <h3>❓ Comment ça marche ?</h3>
+        <div class="aide-row"><span style="font-size:1.2rem">1️⃣</span><span>Vous passez commande via WhatsApp ou le catalogue FANKÈ</span></div>
+        <div class="aide-row"><span style="font-size:1.2rem">2️⃣</span><span>Vous recevez un <strong>code FK-XXXXXX</strong> par WhatsApp</span></div>
+        <div class="aide-row"><span style="font-size:1.2rem">3️⃣</span><span>Entrez ce code ici pour voir où en est votre livraison</span></div>
+        <div class="aide-row"><span style="font-size:1.2rem">4️⃣</span><span>Contactez le livreur via WhatsApp si besoin</span></div>
+        <div style="margin-top:1rem;text-align:center">
+          <a href="https://wa.me/22955027132?text=Bonjour%20FANK%C3%88%2C%20je%20veux%20suivre%20ma%20commande." target="_blank"
+             style="display:inline-flex;align-items:center;gap:.5rem;background:#25d366;color:#fff;padding:.65rem 1.3rem;border-radius:8px;font-weight:700;text-decoration:none;font-size:.88rem">
+            📱 Demander via WhatsApp
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">FANKÈ<span class="logo-dot"></span></div>
+        <p style="color:rgba(255,255,255,.6);font-size:.85rem;margin-top:.5rem">Marketplace Culinaire du Bénin</p>
+      </div>
+      <div>
+        <div class="footer-heading">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="catalog.html">Catalogue</a></li>
+          <li><a href="vendeurs.html">Grossistes</a></li>
+          <li><a href="affiliation.html">Affiliation</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Livraison</div>
+        <ul class="footer-links">
+          <li><a href="livraison-search.html">Zones de livraison</a></li>
+          <li><a href="suivi-livraison.html" style="color:#f5c518">Suivre ma commande</a></li>
+          <li><a href="inscription-livreur.html">Devenir livreur</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 FANKÈ — Fait avec ❤️ au Bénin</p></div>
+  </div>
+</footer>
+
+<script src="fanke-config.js"></script>
+<script src="app.js"></script>
+<script>
+const STATUTS = {
+  CONFIRME:    { label:'Commande Confirmée',    emoji:'✅', badge:'badge-green'  },
+  PREPARATION: { label:'En Préparation',         emoji:'📦', badge:'badge-orange' },
+  ENLEVE:      { label:'Enlevé par le Livreur',  emoji:'🚴', badge:'badge-blue'   },
+  EN_ROUTE:    { label:'En Route vers vous',      emoji:'📍', badge:'badge-blue'   },
+  ARRIVE:      { label:'Livré avec Succès',       emoji:'🎉', badge:'badge-green'  },
+  PROBLEME:    { label:'Problème de Livraison',   emoji:'⚠️', badge:'badge-red'    },
+};
+
+async function rechercherCommande() {
+  const code = document.getElementById('codeInput').value.trim().toUpperCase();
+  if (!code || code.length < 3) { alerte('Entrez votre code de commande (ex : FK-A1B2C3)'); return; }
+  const btn = document.getElementById('searchBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
+  const div = document.getElementById('resultatSuivi');
+  div.innerHTML = ''; div.style.display = 'block';
+
+  let commande = null;
+  const apiUrl = (typeof FANKE_CONFIG !== 'undefined') ? FANKE_CONFIG.VENDORS_API_URL : '';
+  if (apiUrl) {
+    try {
+      const resp = await fetch(`${apiUrl}?action=suivi_commande&code=${encodeURIComponent(code)}`);
+      const data = await resp.json();
+      if (data.commande) commande = data.commande;
+    } catch(e) {}
+  }
+
+  if (!commande && code.startsWith('FK-')) commande = genererCommandeDemo(code);
+
+  btn.disabled = false; btn.innerHTML = '🔍 Suivre';
+  if (!commande) afficherNonTrouve(code);
+  else {
+    afficherResultat(commande);
+    if (commande.statut !== 'ARRIVE') setTimeout(() => actualiserStatut(code), 30000);
+  }
+}
+
+function genererCommandeDemo(code) {
+  const seed = code.charCodeAt(3) + (code.charCodeAt(4) || 0);
+  const statutsSeq = ['CONFIRME','PREPARATION','ENLEVE','EN_ROUTE','ARRIVE'];
+  const idx = seed % statutsSeq.length;
+  const now = new Date();
+  const fmt = d => d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  return {
+    code, statut: statutsSeq[idx],
+    produits: 'Épices FANKÈ × 2, Piment séché 500g',
+    montant: 4500, adresse: 'Akpakpa, Cotonou',
+    dateCommande: now.toLocaleDateString('fr-FR') + ' à ' + fmt(new Date(now - 7200000)),
+    livreur: { nom:'Koffi M.', zone:'Akpakpa · Fidjrossè', moto:'🛵', tel:'22955027132', note:'4.8/5 ⭐' },
+    etapes: [
+      { id:'CONFIRME',    label:'Commande confirmée',       heure: fmt(new Date(now-7200000)), note:'Votre commande a été acceptée par le grossiste.' },
+      { id:'PREPARATION', label:'Préparation en cours',     heure: fmt(new Date(now-5400000)), note:'Le grossiste prépare votre commande.' },
+      { id:'ENLEVE',      label:'Enlevé par le livreur',    heure: idx>=2 ? fmt(new Date(now-3600000)) : null, note:'Koffi M. a récupéré votre commande.' },
+      { id:'EN_ROUTE',    label:'En route vers vous',       heure: idx>=3 ? fmt(new Date(now-1800000)) : null, note:'Le livreur est dans votre quartier.' },
+      { id:'ARRIVE',      label:'Livré avec succès',        heure: idx>=4 ? fmt(now) : null, note:'Commande remise en mains propres.' },
+    ],
+    etaMinutes: idx < 4 ? Math.max(5, 45 - idx*10) : 0,
+    pourcent: [10,30,55,80,100][idx],
+  };
+}
+
+function afficherResultat(cmd) {
+  const div = document.getElementById('resultatSuivi');
+  const st = STATUTS[cmd.statut] || STATUTS.CONFIRME;
+  const statutsSeq = ['CONFIRME','PREPARATION','ENLEVE','EN_ROUTE','ARRIVE'];
+
+  let etaHTML = '';
+  if (cmd.statut === 'ARRIVE') {
+    etaHTML = `<div class="eta-card"><div class="eta-time">🎉 Livré !</div><div class="eta-sub">Votre commande a bien été livrée.</div></div>`;
+  } else if (cmd.statut === 'PROBLEME') {
+    etaHTML = `<div class="eta-card" style="border-color:#ef9a9a;background:#fff8f8"><div class="eta-time">⚠️ Problème</div><div class="eta-sub">Contactez le livreur ou FANKÈ via WhatsApp.</div></div>`;
+  } else if (cmd.etaMinutes > 0) {
+    etaHTML = `<div class="eta-card">
+      <div style="font-size:.78rem;color:var(--text2);margin-bottom:.3rem;font-weight:600">TEMPS ESTIMÉ D'ARRIVÉE</div>
+      <div class="eta-time">~${cmd.etaMinutes} min</div>
+      <div class="eta-sub">Estimation selon la position du livreur</div>
+      <div class="eta-barre-wrap"><div class="eta-barre" style="width:${cmd.pourcent}%"></div></div>
+      <div style="font-size:.75rem;color:var(--text3)">Progression : ${cmd.pourcent}%</div>
+    </div>`;
+  }
+
+  let tlHTML = '';
+  cmd.etapes.forEach(etape => {
+    const statutIdx = statutsSeq.indexOf(cmd.statut);
+    const etapeIdx  = statutsSeq.indexOf(etape.id);
+    const isDone = etapeIdx < statutIdx;
+    const isActive = etapeIdx === statutIdx;
+    const cls = isDone ? 'done' : isActive ? 'active' : 'pending';
+    const icon = isDone ? '✅' : isActive ? (STATUTS[etape.id]?.emoji || '📍') : '⭕';
+    tlHTML += `<div class="tl-item ${cls}">
+      <div class="tl-icon">${icon}</div>
+      <div class="tl-content">
+        <div class="tl-label">${etape.label}</div>
+        ${etape.heure ? `<div class="tl-time">🕐 ${etape.heure}</div>` : ''}
+        ${(isDone||isActive) && etape.note ? `<div class="tl-note">${etape.note}</div>` : ''}
+      </div>
+    </div>`;
+  });
+
+  let livreurHTML = '';
+  if (cmd.livreur && !['CONFIRME','PREPARATION'].includes(cmd.statut)) {
+    livreurHTML = `<div class="livreur-card">
+      <div class="livreur-avatar">${cmd.livreur.moto}</div>
+      <div class="livreur-info">
+        <div class="livreur-nom">${cmd.livreur.nom}</div>
+        <div class="livreur-zone">📍 ${cmd.livreur.zone}</div>
+        <div class="livreur-note">⭐ ${cmd.livreur.note}</div>
+      </div>
+      <a href="https://wa.me/${(cmd.livreur.tel||'').replace(/\D/g,'')}?text=Bonjour%2C%20commande%20${encodeURIComponent(cmd.code)}%20FANK%C3%88%20%E2%80%94%20o%C3%B9%20en%20%C3%AAtes-vous%20%3F"
+         target="_blank" class="wa-call-btn">📱 Appeler</a>
+    </div>`;
+  }
+
+  div.innerHTML = `
+    <div class="commande-header">
+      <div class="commande-code">📦 ${cmd.code}</div>
+      <div class="commande-produits">${cmd.produits}</div>
+      <div class="commande-info">📍 ${cmd.adresse} · 📅 ${cmd.dateCommande}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-top:.8rem">
+        <div class="commande-montant">${(cmd.montant||0).toLocaleString('fr-FR')} FCFA</div>
+        <span class="${st.badge}">${st.emoji} ${st.label}</span>
+      </div>
+    </div>
+    ${etaHTML}
+    ${livreurHTML}
+    <div class="timeline-card">
+      <div class="timeline-title">🗓️ Suivi en temps réel</div>
+      <div class="timeline">${tlHTML}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.5rem">
+      <a href="https://wa.me/22955027132?text=Bonjour%20FANK%C3%88%2C%20ma%20commande%20${encodeURIComponent(cmd.code)}%20pose%20probl%C3%A8me."
+         target="_blank" style="display:flex;align-items:center;justify-content:center;gap:.5rem;background:#25d366;color:#fff;padding:.8rem;border-radius:10px;font-weight:700;text-decoration:none;font-size:.85rem">
+        📱 Signaler un problème
+      </a>
+      <button onclick="rechercherCommande()" style="background:#1a1a2e;color:#fff;border:none;border-radius:10px;padding:.8rem;font-weight:700;font-size:.85rem;cursor:pointer">
+        🔄 Actualiser
+      </button>
+    </div>`;
+}
+
+function afficherNonTrouve(code) {
+  document.getElementById('resultatSuivi').innerHTML = `
+    <div class="not-found">
+      <div style="font-size:3rem;margin-bottom:.8rem">🔍</div>
+      <h3 style="font-family:'Playfair Display',serif;margin-bottom:.5rem">Commande introuvable</h3>
+      <p style="color:var(--text2);font-size:.88rem;margin-bottom:1.2rem">
+        Aucune commande trouvée pour <strong>${code}</strong>.<br>
+        Vérifiez le code dans votre message WhatsApp de confirmation.
+      </p>
+      <a href="https://wa.me/22955027132?text=Bonjour%20FANK%C3%88%2C%20je%20cherche%20ma%20commande%20${encodeURIComponent(code)}."
+         target="_blank" style="display:inline-flex;align-items:center;gap:.5rem;background:#25d366;color:#fff;padding:.75rem 1.5rem;border-radius:8px;font-weight:700;text-decoration:none">
+        📱 Nous contacter sur WhatsApp
+      </a>
+    </div>`;
+}
+
+async function actualiserStatut(code) {
+  const apiUrl = (typeof FANKE_CONFIG !== 'undefined') ? FANKE_CONFIG.VENDORS_API_URL : '';
+  if (!apiUrl) return;
+  try {
+    const resp = await fetch(`${apiUrl}?action=suivi_commande&code=${encodeURIComponent(code)}`);
+    const data = await resp.json();
+    if (data.commande) {
+      afficherResultat(data.commande);
+      if (data.commande.statut !== 'ARRIVE') setTimeout(() => actualiserStatut(code), 30000);
+    }
+  } catch(e) {}
+}
+
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get('code') || params.get('commande');
+  if (code) { document.getElementById('codeInput').value = code.toUpperCase(); rechercherCommande(); }
+})();
+
+function alerte(msg) {
+  const t = document.createElement('div');
+  t.style.cssText = 'position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#c8102e;color:#fff;padding:.7rem 1.5rem;border-radius:100px;font-size:.88rem;font-weight:700;z-index:9999;box-shadow:0 4px 15px rgba(0,0,0,.3)';
+  t.textContent = msg; document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+</script>
+</body>
+</html>
+

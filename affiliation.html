@@ -1,0 +1,575 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Affiliation & Crédit — FANKÈ</title>
+  <meta name="description" content="Programme d'affiliation FANKÈ — rejoignez le réseau de revendeurs affiliés. Achetez en gros chez nos grossistes et revendez autour de vous."/>
+  <meta property="og:title" content="Programme Affilié FANKÈ — Revendez et Gagnez"/>
+  <meta property="og:description" content="Rejoignez le programme affilié FANKÈ. Achetez en gros chez nos fournisseurs et revendez autour de vous."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://fankeepiceadomicile.fankeepiceadomicile.workers.dev/affiliation.html"/>
+  <meta property="og:image" content="https://fankeepiceadomicile.fankeepiceadomicile.workers.dev/og-image.jpg"/>
+  <meta property="og:site_name" content="FANKÈ"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* ══════════════════════════════════════
+       AFFILIATION PAGE STYLES
+    ══════════════════════════════════════ */
+
+    /* Hero */
+    .aff-hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color: #fff; padding: 7rem 0 4rem; }
+    .aff-hero .section-tag { background: rgba(255,255,255,.15); color: #fff; border-color: rgba(255,255,255,.3); }
+    .aff-hero h1 { color: #fff; font-size: 2.8rem; line-height: 1.2; margin-bottom: 1rem; }
+    .aff-hero h1 span { color: #f5c518; }
+    .aff-hero p { color: rgba(255,255,255,.8); font-size: 1.1rem; max-width: 600px; margin-bottom: 2rem; }
+    .aff-hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-gold { background: #f5c518; color: #1a1a2e; padding: .85rem 2rem; border-radius: 100px; font-weight: 700; text-decoration: none; transition: var(--t); display: inline-flex; align-items: center; gap: .5rem; }
+    .btn-gold:hover { background: #e6b800; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,197,24,.4); }
+    .btn-outline-white { border: 2px solid rgba(255,255,255,.5); color: #fff; padding: .85rem 2rem; border-radius: 100px; font-weight: 700; text-decoration: none; transition: var(--t); display: inline-flex; align-items: center; gap: .5rem; }
+    .btn-outline-white:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+
+    /* Stats */
+    .aff-stats { background: #f5c518; padding: 2rem 0; }
+    .aff-stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; text-align: center; }
+    .aff-stat-val { font-size: 2rem; font-weight: 900; color: #1a1a2e; }
+    .aff-stat-label { font-size: .82rem; font-weight: 600; color: #1a1a2e; opacity: .7; }
+
+    /* Problèmes */
+    .aff-problemes { padding: 4rem 0; background: var(--cream); }
+    .aff-prob-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 1.2rem; margin-top: 2rem; }
+    .aff-prob-card { background: #fff; border: 1px solid #ffcdd2; border-radius: var(--r-lg); padding: 1.5rem; text-align: center; }
+    .aff-prob-icon { font-size: 2.5rem; margin-bottom: .8rem; }
+    .aff-prob-title { font-weight: 700; font-size: .95rem; color: var(--red); margin-bottom: .4rem; }
+    .aff-prob-desc { font-size: .82rem; color: var(--text2); line-height: 1.6; }
+
+    /* Solutions */
+    .aff-solutions { padding: 4rem 0; }
+    .aff-sol-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .aff-sol-card { background: #fff; border: 1px solid var(--border); border-radius: var(--r-lg); padding: 1.8rem; transition: var(--t); }
+    .aff-sol-card:hover { border-color: #f5c518; box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+    .aff-sol-num { width: 40px; height: 40px; background: #f5c518; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.1rem; color: #1a1a2e; margin-bottom: 1rem; }
+    .aff-sol-title { font-weight: 700; font-size: 1rem; margin-bottom: .5rem; }
+    .aff-sol-desc { font-size: .85rem; color: var(--text2); line-height: 1.7; }
+
+    /* Comment ça marche */
+    .aff-steps { padding: 4rem 0; background: var(--cream); }
+    .aff-steps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 1.5rem; margin-top: 2.5rem; position: relative; }
+    .aff-step { text-align: center; padding: 1.5rem; }
+    .aff-step-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .aff-step-num { font-size: .75rem; font-weight: 700; color: #f5c518; text-transform: uppercase; letter-spacing: 1px; margin-bottom: .4rem; }
+    .aff-step-title { font-weight: 700; margin-bottom: .4rem; }
+    .aff-step-desc { font-size: .82rem; color: var(--text2); line-height: 1.6; }
+
+    /* Score de confiance */
+    .aff-score-section { padding: 4rem 0; }
+    .aff-score-card { background: linear-gradient(135deg, #1a1a2e, #0f3460); color: #fff; border-radius: var(--r-lg); padding: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+    .aff-score-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 1rem; }
+    .aff-score-desc { color: rgba(255,255,255,.8); line-height: 1.8; margin-bottom: 1.5rem; font-size: .95rem; }
+    .aff-score-levels { display: flex; flex-direction: column; gap: .8rem; }
+    .aff-score-level { display: flex; align-items: center; gap: 1rem; }
+    .aff-score-badge { padding: .3rem .9rem; border-radius: 100px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+    .badge-or { background: #f5c518; color: #1a1a2e; }
+    .badge-argent { background: #b0bec5; color: #1a1a2e; }
+    .badge-bronze { background: #a1887f; color: #fff; }
+    .badge-nouveau { background: rgba(255,255,255,.2); color: #fff; }
+    .badge-blacklist { background: #c62828; color: #fff; }
+    .aff-score-level span:last-child { color: rgba(255,255,255,.7); font-size: .82rem; }
+
+    /* Formulaires */
+    .aff-forms { padding: 4rem 0; background: var(--cream); }
+    .aff-forms-tabs { display: flex; gap: .5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .aff-tab-btn {
+      padding: .7rem 1.5rem; border-radius: 100px; font-weight: 700; font-size: .9rem;
+      border: 2px solid var(--border); background: #fff; cursor: pointer; transition: var(--t);
+    }
+    .aff-tab-btn.active { background: #1a1a2e; color: #fff; border-color: #1a1a2e; }
+    .aff-tab-content { display: none; }
+    .aff-tab-content.active { display: block; }
+    .aff-form-card { background: #fff; border-radius: var(--r-lg); border: 1px solid var(--border); padding: 2rem; max-width: 700px; box-shadow: var(--shadow); }
+    .aff-form-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: .4rem; }
+    .aff-form-card > p { color: var(--text2); font-size: .9rem; margin-bottom: 1.5rem; }
+    .aff-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .aff-form-group { display: flex; flex-direction: column; gap: .4rem; }
+    .aff-form-group.full { grid-column: 1/-1; }
+    .aff-form-group label { font-size: .82rem; font-weight: 600; color: var(--text); }
+    .aff-form-group label span { color: var(--red); }
+    .aff-form-group input, .aff-form-group textarea, .aff-form-group select {
+      border: 1px solid var(--border); border-radius: var(--r); padding: .7rem 1rem;
+      font-size: .9rem; font-family: 'Inter', sans-serif; color: var(--text); background: #fff; transition: var(--t);
+    }
+    .aff-form-group input:focus, .aff-form-group textarea:focus, .aff-form-group select:focus {
+      outline: none; border-color: #f5c518; box-shadow: 0 0 0 3px rgba(245,197,24,.15);
+    }
+    .aff-form-group textarea { resize: vertical; min-height: 80px; }
+    .aff-submit-btn {
+      width: 100%; padding: .9rem; background: #1a1a2e; color: #fff;
+      border: none; border-radius: var(--r); font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: var(--t); margin-top: 1rem;
+    }
+    .aff-submit-btn:hover { background: #0f3460; transform: translateY(-2px); }
+    .aff-submit-btn.gold { background: #f5c518; color: #1a1a2e; }
+    .aff-submit-btn.gold:hover { background: #e6b800; }
+    .aff-success { display: none; background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: var(--r); padding: 1.2rem; text-align: center; color: #2e7d32; font-weight: 600; margin-top: 1rem; }
+
+    /* CTA */
+    .aff-cta { background: linear-gradient(135deg, #1a1a2e, #0f3460); color: #fff; padding: 4rem 0; text-align: center; }
+    .aff-cta h2 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 1rem; }
+    .aff-cta p { color: rgba(255,255,255,.8); margin-bottom: 2rem; font-size: 1rem; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .aff-hero h1 { font-size: 2rem; }
+      .aff-stats-grid { grid-template-columns: repeat(2,1fr); }
+      .aff-score-card { grid-template-columns: 1fr; }
+      .aff-form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">FANKÈ<span class="logo-dot"></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="catalog.html">Nos Produits</a></li>
+      <li><a href="vendeurs.html">Grossistes</a></li>
+      <li><a href="affiliation.html" class="active">Affiliation</a>
+      <a href="recette-ia.html" style="color:#f5c518;font-weight:700;font-size:.85rem;text-decoration:none;display:flex;align-items:center;gap:.3rem">🧠 IA Recettes</a></li>
+      <li><a href="livraison.html">Livraison</a></li>
+      <li>
+        <a href="https://wa.me/22955027132" target="_blank" class="nav-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+      </li>
+    </ul>
+    <div class="nav-right">
+      <a href="dashboard-grossiste.html" class="btn-order" style="background:#f5c518;color:#1a1a2e;margin-right:.4rem">🏪 Vendeur</a>
+      <a href="dashboard-affilie.html" class="btn-order" style="background:#0f3460;color:#fff">🤝 Affilié</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="aff-hero">
+  <div class="container">
+    <div class="section-tag">🤝 Programme Affilié FANKÈ</div>
+    <h1>Revendez les Produits<br/><span>des Grossistes FANKÈ</span></h1>
+    <p>Achetez en petite quantité chez nos grossistes vérifiés et revendez autour de vous. Crédit sécurisé, contrat numérique, score de confiance — tout est tracé.</p>
+    <div class="aff-hero-btns">
+      <a href="#inscription" class="btn-gold">🤝 Devenir Revendeur Affilié</a>
+      <a href="vendeurs.html" class="btn-outline-white">🏭 Voir les Grossistes</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="aff-stats">
+  <div class="container">
+    <div class="aff-stats-grid">
+      <div><div class="aff-stat-val">0 FCFA</div><div class="aff-stat-label">Frais d'inscription</div></div>
+      <div><div class="aff-stat-val">100%</div><div class="aff-stat-label">Traçabilité des crédits</div></div>
+      <div><div class="aff-stat-val">⚡</div><div class="aff-stat-label">Rappels automatiques</div></div>
+      <div><div class="aff-stat-val">🔒</div><div class="aff-stat-label">Contrat numérique</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLÈMES -->
+<section class="aff-problemes">
+  <div class="container">
+    <div class="section-tag">⚠️ Les Problèmes Actuels</div>
+    <h2 class="section-title">Ce que vivent les grossistes<br/>chaque jour au marché</h2>
+    <div class="aff-prob-grid">
+      <div class="aff-prob-card">
+        <div class="aff-prob-icon">🏃</div>
+        <div class="aff-prob-title">Client qui fuit</div>
+        <div class="aff-prob-desc">Le revendeur disparaît avec vos marchandises sans rembourser. Perte totale.</div>
+      </div>
+      <div class="aff-prob-card">
+        <div class="aff-prob-icon">⏰</div>
+        <div class="aff-prob-title">Délais non respectés</div>
+        <div class="aff-prob-desc">Le revendeur revient 2 semaines après la date convenue sans prévenir.</div>
+      </div>
+      <div class="aff-prob-card">
+        <div class="aff-prob-icon">💸</div>
+        <div class="aff-prob-title">Remboursement partiel</div>
+        <div class="aff-prob-desc">"Je te ramène le reste demain" — mais demain n'arrive jamais.</div>
+      </div>
+      <div class="aff-prob-card">
+        <div class="aff-prob-icon">📝</div>
+        <div class="aff-prob-title">Pas de preuve</div>
+        <div class="aff-prob-desc">Tout est verbal. En cas de dispute, impossible de prouver ce qui a été dit.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="aff-solutions">
+  <div class="container">
+    <div class="section-tag">✅ Les Solutions FANKÈ</div>
+    <h2 class="section-title">Comment FANKÈ protège<br/>votre argent</h2>
+    <div class="aff-sol-grid">
+      <div class="aff-sol-card">
+        <div class="aff-sol-num">1</div>
+        <div class="aff-sol-title">🔒 Contrat Numérique</div>
+        <div class="aff-sol-desc">Chaque accord de crédit génère automatiquement un contrat avec : produits, montant, délai de remboursement, et pénalités en cas de retard. Envoyé sur WhatsApp aux deux parties.</div>
+      </div>
+      <div class="aff-sol-card">
+        <div class="aff-sol-num">2</div>
+        <div class="aff-sol-title">⭐ Score de Confiance</div>
+        <div class="aff-sol-desc">Chaque revendeur a un score basé sur son historique : Bronze, Argent, Or. Les mauvais payeurs sont signalés. Avant de donner à crédit, vous voyez son score.</div>
+      </div>
+      <div class="aff-sol-card">
+        <div class="aff-sol-num">3</div>
+        <div class="aff-sol-title">📱 Rappels Automatiques</div>
+        <div class="aff-sol-desc">Le système envoie automatiquement un rappel WhatsApp 3 jours avant l'échéance, le jour J, et après si pas de remboursement.</div>
+      </div>
+      <div class="aff-sol-card">
+        <div class="aff-sol-num">4</div>
+        <div class="aff-sol-title">📊 Tableau de Bord</div>
+        <div class="aff-sol-desc">Voyez en temps réel : total donné à crédit, total remboursé, ce qui reste dû, les retards. Tout dans votre Google Sheet ou sur le site.</div>
+      </div>
+      <div class="aff-sol-card">
+        <div class="aff-sol-num">5</div>
+        <div class="aff-sol-title">🚫 Liste Noire</div>
+        <div class="aff-sol-desc">Un revendeur ne rembourse pas ? Signalez-le. Il est blacklisté sur toute la plateforme FANKÈ — aucun autre grossiste ne lui fera crédit.</div>
+      </div>
+      <div class="aff-sol-card">
+        <div class="aff-sol-num">6</div>
+        <div class="aff-sol-title">📈 Historique Complet</div>
+        <div class="aff-sol-desc">Chaque paiement partiel est enregistré. Vous savez toujours exactement combien il reste à rembourser, avec les dates et les montants.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMENT ÇA MARCHE -->
+<section class="aff-steps">
+  <div class="container">
+    <div class="section-tag">📋 Comment ça marche</div>
+    <h2 class="section-title">Simple comme un SMS</h2>
+    <div class="aff-steps-grid">
+      <div class="aff-step">
+        <div class="aff-step-icon">📝</div>
+        <div class="aff-step-num">Étape 1</div>
+        <div class="aff-step-title">Le revendeur s'inscrit</div>
+        <div class="aff-step-desc">Il crée son profil affilié avec ses infos. Son score commence à Nouveau.</div>
+      </div>
+      <div class="aff-step">
+        <div class="aff-step-icon">🤝</div>
+        <div class="aff-step-num">Étape 2</div>
+        <div class="aff-step-title">Le grossiste crée le crédit</div>
+        <div class="aff-step-desc">Il définit les produits, le montant total et la date de remboursement.</div>
+      </div>
+      <div class="aff-step">
+        <div class="aff-step-icon">📱</div>
+        <div class="aff-step-num">Étape 3</div>
+        <div class="aff-step-title">Contrat envoyé</div>
+        <div class="aff-step-desc">Les deux parties reçoivent le contrat sur WhatsApp. Tout est écrit.</div>
+      </div>
+      <div class="aff-step">
+        <div class="aff-step-icon">⏰</div>
+        <div class="aff-step-num">Étape 4</div>
+        <div class="aff-step-title">Rappels automatiques</div>
+        <div class="aff-step-desc">Le revendeur reçoit des rappels avant l'échéance pour ne pas oublier.</div>
+      </div>
+      <div class="aff-step">
+        <div class="aff-step-icon">💰</div>
+        <div class="aff-step-num">Étape 5</div>
+        <div class="aff-step-title">Remboursement enregistré</div>
+        <div class="aff-step-desc">Chaque paiement est noté. Le score du revendeur monte automatiquement.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCORE DE CONFIANCE -->
+<section class="aff-score-section">
+  <div class="container">
+    <div class="aff-score-card">
+      <div>
+        <div class="section-tag" style="background:rgba(245,197,24,.2);color:#f5c518;border-color:rgba(245,197,24,.3)">⭐ Score de Confiance</div>
+        <div class="aff-score-title">Sachez à qui<br/>vous faites confiance</div>
+        <div class="aff-score-desc">Avant de donner des marchandises à crédit, consultez le score du revendeur. Ce score est calculé automatiquement selon son historique de remboursement sur toute la plateforme FANKÈ.</div>
+        <a href="#inscription" class="btn-gold">Vérifier un revendeur</a>
+      </div>
+      <div class="aff-score-levels">
+        <div class="aff-score-level">
+          <span class="aff-score-badge badge-or">🥇 Or</span>
+          <span>100% de remboursements — Confiance totale</span>
+        </div>
+        <div class="aff-score-level">
+          <span class="aff-score-badge badge-argent">🥈 Argent</span>
+          <span>80-99% — Très fiable</span>
+        </div>
+        <div class="aff-score-level">
+          <span class="aff-score-badge badge-bronze">🥉 Bronze</span>
+          <span>60-79% — Correct, à surveiller</span>
+        </div>
+        <div class="aff-score-level">
+          <span class="aff-score-badge badge-nouveau">🆕 Nouveau</span>
+          <span>Pas encore d'historique</span>
+        </div>
+        <div class="aff-score-level">
+          <span class="aff-score-badge badge-blacklist">🚫 Blacklisté</span>
+          <span>Ne pas faire crédit — Signalé par des vendeurs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULAIRES -->
+<section class="aff-forms" id="inscription">
+  <div class="container">
+    <div class="section-tag">📋 Formulaires</div>
+    <h2 class="section-title">Rejoindre le Système</h2>
+
+    <div class="aff-forms-tabs">
+      <button class="aff-tab-btn active" onclick="ouvrirTab('tab-revendeur', this)">🤝 Je suis Revendeur</button>
+      <button class="aff-tab-btn" onclick="ouvrirTab('tab-credit', this)" id="tab-credit-btn">📦 Créer un Crédit</button>
+    </div>
+
+    <!-- TAB: Inscription Revendeur -->
+    <div class="aff-tab-content active" id="tab-revendeur">
+      <!-- Explication du rôle -->
+      <div style="background:linear-gradient(135deg,#f5c51822,#fff8);border:1.5px solid #f5c518;border-radius:12px;padding:1.2rem 1.5rem;margin-bottom:1.5rem;display:flex;gap:1rem;align-items:flex-start">
+        <div style="font-size:2rem;flex-shrink:0">🤝</div>
+        <div>
+          <p style="font-weight:700;color:#1a1a2e;margin:0 0 .3rem;font-size:1rem">Vous êtes un petit revendeur affilié</p>
+          <p style="color:#555;font-size:.88rem;margin:0;line-height:1.6">
+            En tant qu'affilié FANKÈ, vous <strong>achetez en petite quantité chez nos grossistes</strong> et vous revendez les produits dans votre quartier ou à vos clients.<br/>
+            Vous n'êtes pas un grossiste — si vous avez de grandes marchandises à vendre, <a href="inscription-grossiste.html" style="color:#e63946;font-weight:700">inscrivez-vous comme fournisseur →</a>
+          </p>
+        </div>
+      </div>
+      <div class="aff-form-card">
+        <h3>Inscription Revendeur Affilié</h3>
+        <p>Inscrivez-vous pour accéder aux offres de crédit des grossistes FANKÈ. Achetez en gros chez eux et revendez autour de vous. Votre profil sera vérifié avant activation.</p>
+        <div class="aff-form-grid">
+          <div class="aff-form-group">
+            <label>Nom complet <span>*</span></label>
+            <input type="text" id="rNom" placeholder="Ex: Aminata Kone"/>
+          </div>
+          <div class="aff-form-group">
+            <label>WhatsApp / Téléphone <span>*</span></label>
+            <input type="tel" id="rTel" placeholder="Ex: +229 01 23 45 67"/>
+          </div>
+          <div class="aff-form-group">
+            <label>Ville <span>*</span></label>
+            <input type="text" id="rVille" placeholder="Ex: Cotonou"/>
+          </div>
+          <div class="aff-form-group">
+            <label>Quartier</label>
+            <input type="text" id="rQuartier" placeholder="Ex: Gbégamey"/>
+          </div>
+          <div class="aff-form-group full">
+            <label>Grossiste principal (chez qui vous achetez en gros) <span>*</span></label>
+            <input type="text" id="rVendeur" placeholder="Ex: Grossiste Épices Koffi — Dantokpa"/>
+          </div>
+          <div class="aff-form-group full">
+            <label>Produits que vous revendez <span>*</span></label>
+            <input type="text" id="rProduits" placeholder="Ex: Épices, Piments, Légumes"/>
+          </div>
+          <div class="aff-form-group full">
+            <label>Référence (une personne qui vous connaît)</label>
+            <input type="text" id="rReference" placeholder="Ex: Mama Adjoua — +229 01 xx xx xx"/>
+          </div>
+        </div>
+        <div style="background:linear-gradient(135deg,#1a1a2e,#0f3460);border-radius:var(--r-lg);padding:1.5rem;margin-top:1rem;text-align:center;color:#fff">
+          <div style="font-size:2rem;margin-bottom:.5rem">🛡️</div>
+          <div style="font-weight:700;font-size:1rem;margin-bottom:.4rem">Vérification d'identité obligatoire</div>
+          <div style="font-size:.82rem;opacity:.8;margin-bottom:1rem">Pour recevoir des crédits, vous devez vérifier votre identité. C'est gratuit et prend 5 minutes.</div>
+          <a href="verification.html" style="display:inline-block;background:#f5c518;color:#1a1a2e;padding:.7rem 2rem;border-radius:100px;font-weight:700;text-decoration:none;font-size:.9rem">
+            🪪 Vérifier mon identité maintenant →
+          </a>
+        </div>
+        <div class="aff-success" id="rSuccess">
+          🎉 Demande envoyée ! Vous recevrez une confirmation sur WhatsApp dans 24h.
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Créer un Crédit -->
+    <div class="aff-tab-content" id="tab-credit" id="creer-credit">
+      <div class="aff-form-card">
+        <h3>Créer un Accord de Crédit</h3>
+        <p>Enregistrez un crédit que vous accordez à un revendeur. Un contrat WhatsApp sera généré automatiquement.</p>
+        <div class="aff-form-grid">
+          <div class="aff-form-group">
+            <label>Votre nom (grossiste) <span>*</span></label>
+            <input type="text" id="cVendeur" placeholder="Ex: Koffi Dosseh"/>
+          </div>
+          <div class="aff-form-group">
+            <label>Votre WhatsApp <span>*</span></label>
+            <input type="tel" id="cVendeurTel" placeholder="Ex: +229 55 02 71 32"/>
+          </div>
+          <div class="aff-form-group">
+            <label>Nom du revendeur <span>*</span></label>
+            <input type="text" id="cRevendeur" placeholder="Ex: Aminata Kone"/>
+          </div>
+          <div class="aff-form-group">
+            <label>WhatsApp du revendeur <span>*</span></label>
+            <input type="tel" id="cRevendeurTel" placeholder="Ex: +229 01 23 45 67"/>
+          </div>
+          <div class="aff-form-group full">
+            <label>Produits donnés à crédit <span>*</span></label>
+            <input type="text" id="cProduits" placeholder="Ex: 10 sacs de piment rouge, 5 kg de gombo séché"/>
+          </div>
+          <div class="aff-form-group">
+            <label>Montant total dû (FCFA) <span>*</span></label>
+            <input type="number" id="cMontant" placeholder="Ex: 150000"/>
+          </div>
+          <div class="aff-form-group">
+            <label>Date de remboursement <span>*</span></label>
+            <input type="date" id="cEcheance"/>
+          </div>
+          <div class="aff-form-group full">
+            <label>Conditions particulières (optionnel)</label>
+            <textarea id="cConditions" placeholder="Ex: Remboursement en 2 fois. 50% dans 15 jours, 50% dans 30 jours."></textarea>
+          </div>
+        </div>
+        <button class="aff-submit-btn" onclick="creerCredit()" style="background:#1a1a2e">
+          📝 Créer le Contrat & Envoyer sur WhatsApp
+        </button>
+        <div class="aff-success" id="cSuccess">
+          ✅ Contrat créé et enregistré ! WhatsApp va s'ouvrir pour envoyer le contrat au revendeur.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="aff-cta">
+  <div class="container">
+    <h2>Votre argent mérite d'être protégé 🔒</h2>
+    <p>Rejoignez le système d'affiliation FANKÈ — vendez plus, perdez moins.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="#inscription" class="btn-gold">🤝 S'inscrire maintenant</a>
+      <a href="dashboard-affilie.html" class="btn-outline-white">👤 Mon Espace Affilié</a>
+      <a href="dashboard-grossiste.html" class="btn-outline-white">🏪 Mon Espace Vendeur</a>
+    </div>
+  </div>
+</section>
+
+<script src="fanke-config.js"></script>
+<script src="app.js"></script>
+<script>
+
+// ── Tabs ──
+function ouvrirTab(tabId, btn) {
+  document.querySelectorAll('.aff-tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.aff-tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── Inscrire un revendeur ──
+async function inscrireRevendeur() {
+  const nom      = document.getElementById('rNom').value.trim();
+  const tel      = document.getElementById('rTel').value.trim();
+  const ville    = document.getElementById('rVille').value.trim();
+  const quartier = document.getElementById('rQuartier').value.trim();
+  const vendeur  = document.getElementById('rVendeur').value.trim();
+  const produits = document.getElementById('rProduits').value.trim();
+  const ref      = document.getElementById('rReference').value.trim();
+
+  if (!nom || !tel || !ville || !vendeur || !produits) {
+    alert('Veuillez remplir tous les champs obligatoires (*)');
+    return;
+  }
+
+  const data = {
+    action: 'inscrire_affilie',
+    nom, telephone: tel, ville, quartier,
+    vendeur_principal: vendeur, produits, reference: ref,
+  };
+
+  // Enregistrer dans Google Sheets
+  const apiUrl = (typeof FANKE_CONFIG !== 'undefined') ? FANKE_CONFIG.VENDORS_API_URL : '';
+  if (apiUrl) {
+    try {
+      await fetch(apiUrl, { method: 'POST', body: JSON.stringify(data) });
+    } catch(e) { console.log('API:', e); }
+  }
+
+  // Message WhatsApp à l'admin
+  const msg = `🤝 *NOUVELLE INSCRIPTION REVENDEUR AFFILIÉ — FANKÈ*\n\n`
+    + `👤 *Nom :* ${nom}\n📱 *Tel :* ${tel}\n📍 *Ville :* ${quartier ? quartier+', ' : ''}${ville}\n`
+    + `🏪 *Vendeur chez :* ${vendeur}\n📦 *Produits :* ${produits}\n`
+    + (ref ? `👥 *Référence :* ${ref}\n` : '')
+    + `\n_Inscription via FANKÈ Affiliation_`;
+
+  window.open('https://wa.me/22955027132?text=' + encodeURIComponent(msg), '_blank');
+  document.getElementById('rSuccess').style.display = 'block';
+}
+
+// ── Créer un accord de crédit ──
+async function creerCredit() {
+  const vendeur     = document.getElementById('cVendeur').value.trim();
+  const vendeurTel  = document.getElementById('cVendeurTel').value.trim();
+  const revendeur   = document.getElementById('cRevendeur').value.trim();
+  const revTel      = document.getElementById('cRevendeurTel').value.trim();
+  const produits    = document.getElementById('cProduits').value.trim();
+  const montant     = document.getElementById('cMontant').value.trim();
+  const echeance    = document.getElementById('cEcheance').value;
+  const conditions  = document.getElementById('cConditions').value.trim();
+
+  if (!vendeur || !vendeurTel || !revendeur || !revTel || !produits || !montant || !echeance) {
+    alert('Veuillez remplir tous les champs obligatoires (*)');
+    return;
+  }
+
+  // Formater la date
+  const dateEch = new Date(echeance).toLocaleDateString('fr-FR', {day:'2-digit', month:'long', year:'numeric'});
+
+  const data = {
+    action: 'creer_credit',
+    vendeur_nom: vendeur, vendeur_telephone: vendeurTel,
+    revendeur_nom: revendeur, revendeur_telephone: revTel,
+    produits, montant_total: montant, date_echeance: echeance,
+    conditions,
+  };
+
+  // Enregistrer dans Google Sheets
+  const apiUrl = (typeof FANKE_CONFIG !== 'undefined') ? FANKE_CONFIG.VENDORS_API_URL : '';
+  if (apiUrl) {
+    try {
+      await fetch(apiUrl, { method: 'POST', body: JSON.stringify(data) });
+    } catch(e) { console.log('API:', e); }
+  }
+
+  // Contrat WhatsApp pour le revendeur
+  const contrat = `📋 *CONTRAT DE CRÉDIT — FANKÈ*\n`
+    + `━━━━━━━━━━━━━━━━━━━━━\n\n`
+    + `📌 *Vendeur :* ${vendeur}\n`
+    + `📌 *Revendeur :* ${revendeur}\n\n`
+    + `📦 *Marchandises données à crédit :*\n${produits}\n\n`
+    + `💰 *Montant total dû :* ${parseInt(montant).toLocaleString('fr-FR')} FCFA\n`
+    + `📅 *Date de remboursement :* ${dateEch}\n`
+    + (conditions ? `\n📝 *Conditions :* ${conditions}\n` : '')
+    + `\n━━━━━━━━━━━━━━━━━━━━━\n`
+    + `✅ En recevant ces marchandises, le revendeur s'engage à rembourser la totalité avant la date indiquée.\n\n`
+    + `_Contrat généré via FANKÈ — ${new Date().toLocaleDateString('fr-FR')}_`;
+
+  const revTelClean = revTel.replace(/[^0-9]/g, '');
+  window.open('https://wa.me/' + revTelClean + '?text=' + encodeURIComponent(contrat), '_blank');
+
+  document.getElementById('cSuccess').style.display = 'block';
+}
+
+</script>
+</body>
+</html>
+
+

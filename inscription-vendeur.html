@@ -1,0 +1,495 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Devenir Vendeur — FANKÈ Marketplace</title>
+  <meta name="description" content="Inscrivez-vous comme vendeur sur FANKÈ et gérez vos commandes directement depuis votre espace personnel."/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    body { background:#f0f2f5; }
+    .insc-page { min-height:100vh; padding:7rem 0 5rem; }
+    .insc-wrap { max-width:640px; margin:0 auto; }
+
+    .insc-hero {
+      background:linear-gradient(135deg,#1a1a2e,#0f3460);
+      border-radius:var(--r-lg); padding:2rem; margin-bottom:1.8rem;
+      text-align:center; color:#fff;
+    }
+    .insc-hero h1 { font-family:'Playfair Display',serif; font-size:1.8rem; margin-bottom:.5rem; }
+    .insc-hero p  { color:rgba(255,255,255,.75); font-size:.9rem; }
+
+    .avantages {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.8rem;
+    }
+    .avantage {
+      background:#fff; border-radius:var(--r-lg); border:1px solid var(--border);
+      padding:1rem; text-align:center; box-shadow:var(--shadow);
+    }
+    .avantage-icon  { font-size:1.8rem; margin-bottom:.4rem; }
+    .avantage-label { font-size:.78rem; font-weight:700; color:#1a1a2e; }
+    .avantage-sub   { font-size:.72rem; color:var(--text3); margin-top:.2rem; }
+
+    .form-card {
+      background:#fff; border-radius:var(--r-lg); border:1px solid var(--border);
+      padding:2rem; box-shadow:var(--shadow);
+    }
+    .form-section-title {
+      font-weight:800; font-size:.85rem; color:#1a1a2e; text-transform:uppercase;
+      letter-spacing:.05em; margin:1.5rem 0 1rem; padding-bottom:.5rem;
+      border-bottom:2px solid #f0f2f5; display:flex; align-items:center; gap:.5rem;
+    }
+    .form-section-title:first-child { margin-top:0; }
+
+    .form-group { margin-bottom:1.1rem; }
+    .form-label {
+      display:block; font-size:.82rem; font-weight:700; color:#1a1a2e; margin-bottom:.35rem;
+    }
+    .form-label span { color:#c8102e; margin-left:.2rem; }
+    .form-input {
+      width:100%; padding:.85rem 1rem; border:2px solid #e8e8e8; border-radius:var(--r);
+      font-size:.95rem; font-family:'Inter',sans-serif; box-sizing:border-box;
+      transition:border-color .2s, box-shadow .2s; background:#fff;
+    }
+    .form-input:focus { outline:none; border-color:#1a1a2e; box-shadow:0 0 0 3px rgba(26,26,46,.08); }
+    .form-input.error { border-color:#c8102e; }
+    .form-input::placeholder { color:#bbb; }
+
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+
+    .form-textarea {
+      resize:vertical; min-height:90px;
+    }
+
+    /* CATÉGORIES */
+    .cats-grid {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:.6rem; margin-top:.4rem;
+    }
+    .cat-check {
+      display:flex; align-items:center; gap:.5rem;
+      border:2px solid #e8e8e8; border-radius:var(--r); padding:.6rem .8rem;
+      cursor:pointer; transition:all .15s; font-size:.82rem; user-select:none;
+    }
+    .cat-check input { display:none; }
+    .cat-check.checked { border-color:#1a1a2e; background:#f0f2f5; font-weight:700; }
+    .cat-check:hover   { border-color:#1a1a2e; }
+
+    /* MOT DE PASSE */
+    .pwd-wrap { position:relative; }
+    .pwd-toggle {
+      position:absolute; right:12px; top:50%; transform:translateY(-50%);
+      background:none; border:none; cursor:pointer; font-size:1.1rem; color:var(--text3);
+    }
+    .pwd-strength { margin-top:.4rem; height:4px; border-radius:2px; background:#eee; overflow:hidden; }
+    .pwd-strength-bar { height:100%; border-radius:2px; transition:width .3s, background .3s; width:0; }
+    .pwd-hint { font-size:.72rem; color:var(--text3); margin-top:.3rem; }
+
+    /* CGU */
+    .cgu-check {
+      display:flex; align-items:flex-start; gap:.8rem;
+      background:#f8f9fa; border-radius:var(--r); padding:1rem;
+      border:1.5px solid #e8e8e8; margin-top:.5rem; cursor:pointer;
+    }
+    .cgu-check input[type=checkbox] { width:18px; height:18px; flex-shrink:0; margin-top:1px; cursor:pointer; }
+    .cgu-text { font-size:.82rem; color:var(--text2); line-height:1.5; }
+    .cgu-text a { color:#c8102e; font-weight:700; }
+
+    /* BOUTON SUBMIT */
+    .btn-inscrire {
+      width:100%; padding:1rem; background:linear-gradient(135deg,#1a1a2e,#0f3460);
+      color:#fff; border:none; border-radius:var(--r); font-size:1rem; font-weight:700;
+      cursor:pointer; margin-top:1.5rem; transition:opacity .2s;
+      display:flex; align-items:center; justify-content:center; gap:.6rem;
+    }
+    .btn-inscrire:hover    { opacity:.9; }
+    .btn-inscrire:disabled { background:#aaa; cursor:not-allowed; opacity:1; }
+
+    /* SUCCÈS */
+    .succes-card {
+      background:linear-gradient(135deg,#e8f5e9,#c8e6c9);
+      border:1.5px solid #a5d6a7; border-radius:var(--r-lg);
+      padding:2.5rem 2rem; text-align:center; display:none;
+    }
+    .succes-icon  { font-size:4rem; margin-bottom:1rem; }
+    .succes-title { font-family:'Playfair Display',serif; font-size:1.5rem; color:#1b5e20; margin-bottom:.5rem; }
+    .succes-sub   { color:#2e7d32; font-size:.9rem; line-height:1.6; }
+
+    .spinner { display:inline-block; width:18px; height:18px; border:3px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    .error-msg { font-size:.75rem; color:#c8102e; margin-top:.3rem; display:none; }
+
+    @media(max-width:600px) {
+      .avantages { grid-template-columns:1fr; }
+      .form-row  { grid-template-columns:1fr; }
+      .cats-grid { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">FANKÈ<span class="logo-dot"></span></a>
+    <div class="nav-right" style="display:flex;gap:1rem;align-items:center">
+      <a href="login-vendeur.html" style="color:var(--text2);font-size:.85rem;text-decoration:none">Déjà vendeur ? Se connecter →</a>
+    </div>
+  </div>
+</nav>
+
+<div class="insc-page">
+  <div class="container">
+    <div class="insc-wrap">
+
+      <!-- HERO -->
+      <div class="insc-hero">
+        <div style="font-size:3rem;margin-bottom:.8rem">🏪</div>
+        <h1>Devenez Vendeur FANKÈ</h1>
+        <p>Rejoignez notre marketplace et gérez vos commandes directement depuis votre espace personnel. Validation sous 24h.</p>
+      </div>
+
+      <!-- AVANTAGES -->
+      <div class="avantages">
+        <div class="avantage">
+          <div class="avantage-icon">📦</div>
+          <div class="avantage-label">Gérez vos produits</div>
+          <div class="avantage-sub">Ajoutez et modifiez votre catalogue</div>
+        </div>
+        <div class="avantage">
+          <div class="avantage-icon">🔔</div>
+          <div class="avantage-label">Commandes en temps réel</div>
+          <div class="avantage-sub">Notification instantanée</div>
+        </div>
+        <div class="avantage">
+          <div class="avantage-icon">📊</div>
+          <div class="avantage-label">Vos statistiques</div>
+          <div class="avantage-sub">Ventes, revenus, performance</div>
+        </div>
+      </div>
+
+      <!-- FORMULAIRE -->
+      <div class="form-card" id="formCard">
+
+        <div class="form-section-title">👤 Informations personnelles</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Nom complet <span>*</span></label>
+            <input type="text" id="nom" class="form-input" placeholder="Ex: Kouassi Amavi"/>
+            <div class="error-msg" id="err-nom">Champ requis</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Téléphone <span>*</span></label>
+            <input type="tel" id="telephone" class="form-input" placeholder="+229 XX XX XX XX"/>
+            <div class="error-msg" id="err-tel">Numéro invalide</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Adresse email <span>*</span></label>
+          <input type="email" id="email" class="form-input" placeholder="votre@email.com"/>
+          <div class="error-msg" id="err-email">Email invalide</div>
+        </div>
+
+        <div class="form-section-title">🏪 Votre boutique</div>
+
+        <div class="form-group">
+          <label class="form-label">Nom de votre boutique <span>*</span></label>
+          <input type="text" id="nomBoutique" class="form-input" placeholder="Ex: Épices du Marché Dantokpa"/>
+          <div class="error-msg" id="err-boutique">Champ requis</div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Quartier / Marché <span>*</span></label>
+            <input type="text" id="quartier" class="form-input" placeholder="Ex: Dantokpa, Akpakpa..."/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ville</label>
+            <select id="ville" class="form-input">
+              <option value="Cotonou">Cotonou</option>
+              <option value="Porto-Novo">Porto-Novo</option>
+              <option value="Parakou">Parakou</option>
+              <option value="Abomey-Calavi">Abomey-Calavi</option>
+              <option value="Bohicon">Bohicon</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Description de votre boutique</label>
+          <textarea id="description" class="form-input form-textarea"
+            placeholder="Décrivez ce que vous vendez, votre expérience, vos spécialités..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Catégories de produits que vous vendez <span>*</span></label>
+          <div class="cats-grid" id="catsGrid">
+            <div class="cat-check" data-val="epices" onclick="toggleCat(this)">
+              🌶️ Épices & Piments
+            </div>
+            <div class="cat-check" data-val="legumes" onclick="toggleCat(this)">
+              🥬 Légumes Frais
+            </div>
+            <div class="cat-check" data-val="condiments" onclick="toggleCat(this)">
+              🫙 Condiments
+            </div>
+            <div class="cat-check" data-val="cereales" onclick="toggleCat(this)">
+              🌾 Céréales & Farines
+            </div>
+            <div class="cat-check" data-val="legumineuses" onclick="toggleCat(this)">
+              🫘 Légumineuses
+            </div>
+            <div class="cat-check" data-val="seches" onclick="toggleCat(this)">
+              🐟 Produits Séchés
+            </div>
+          </div>
+          <div class="error-msg" id="err-cats">Sélectionnez au moins une catégorie</div>
+        </div>
+
+        <div class="form-section-title">🔐 Sécurité du compte</div>
+
+        <div class="form-group">
+          <label class="form-label">Mot de passe <span>*</span></label>
+          <div class="pwd-wrap">
+            <input type="password" id="motdepasse" class="form-input"
+              placeholder="Minimum 8 caractères" oninput="evaluerPwd(this.value)"/>
+            <button type="button" class="pwd-toggle" onclick="togglePwd('motdepasse',this)">👁️</button>
+          </div>
+          <div class="pwd-strength"><div class="pwd-strength-bar" id="pwdBar"></div></div>
+          <div class="pwd-hint" id="pwdHint">Utilisez lettres, chiffres et symboles</div>
+          <div class="error-msg" id="err-pwd">Minimum 8 caractères</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Confirmer le mot de passe <span>*</span></label>
+          <div class="pwd-wrap">
+            <input type="password" id="confirmPwd" class="form-input" placeholder="Répétez votre mot de passe"/>
+            <button type="button" class="pwd-toggle" onclick="togglePwd('confirmPwd',this)">👁️</button>
+          </div>
+          <div class="error-msg" id="err-confirm">Les mots de passe ne correspondent pas</div>
+        </div>
+
+        <!-- CGU -->
+        <label class="cgu-check">
+          <input type="checkbox" id="cguCheck"/>
+          <div class="cgu-text">
+            J'accepte les <a href="cgu.html" target="_blank">Conditions Générales d'Utilisation</a> de FANKÈ
+            et je certifie que les informations fournies sont exactes.
+            Je comprends que mon compte sera examiné avant activation (sous 24h).
+          </div>
+        </label>
+
+        <div id="globalError" style="display:none;background:#ffebee;border:1px solid #ef9a9a;border-radius:var(--r);padding:.8rem 1rem;font-size:.85rem;color:#c62828;margin-top:1rem"></div>
+
+        <button class="btn-inscrire" id="btnInscrire" onclick="inscrireVendeur()">
+          🚀 Soumettre ma candidature
+        </button>
+
+        <p style="text-align:center;font-size:.78rem;color:var(--text3);margin-top:1rem">
+          Déjà inscrit ? <a href="login-vendeur.html" style="color:#c8102e;font-weight:700">Se connecter →</a>
+        </p>
+
+      </div>
+
+      <!-- SUCCÈS -->
+      <div class="succes-card" id="succesCard">
+        <div class="succes-icon">🎉</div>
+        <div class="succes-title">Candidature envoyée !</div>
+        <div class="succes-sub">
+          Votre demande a bien été reçue. L'équipe FANKÈ va examiner votre profil
+          et vous enverrez un email de confirmation sous <strong>24 heures</strong>.<br><br>
+          En attendant, vérifiez votre boîte email pour confirmer votre adresse.
+        </div>
+        <br>
+        <a href="index.html" style="display:inline-block;background:#1a1a2e;color:#fff;padding:.8rem 2rem;border-radius:var(--r);font-weight:700;text-decoration:none;margin-top:.5rem">
+          ← Retour à l'accueil
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+// Initialisation directe Supabase dans cette page
+const _SB_URL = 'https://xlfvlwdghjjtvlbtnnqt.supabase.co';
+const _SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhsZnZsd2RnaGpqdHZsYnRubnF0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI3Njc2MTIsImV4cCI6MjA5ODM0MzYxMn0.LVKesI8tp0gCI1QCeabpCKV_mQlrk95oHfKONJXOu8w';
+const sb = window.supabase.createClient(_SB_URL, _SB_KEY);
+</script>
+<script>
+
+const catsSelectionnees = new Set();
+
+function toggleCat(el) {
+  const valeur = el.dataset.val;
+  const estSelectionne = catsSelectionnees.has(valeur);
+  if (estSelectionne) {
+    catsSelectionnees.delete(valeur);
+    el.classList.remove('checked');
+  } else {
+    catsSelectionnees.add(valeur);
+    el.classList.add('checked');
+  }
+  // Cacher l'erreur si au moins une catégorie sélectionnée
+  if (catsSelectionnees.size > 0) {
+    document.getElementById('err-cats').style.display = 'none';
+  }
+}
+
+function togglePwd(id, btn) {
+  const inp = document.getElementById(id);
+  if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
+  else { inp.type = 'password'; btn.textContent = '👁️'; }
+}
+
+function evaluerPwd(val) {
+  const bar = document.getElementById('pwdBar');
+  const hint = document.getElementById('pwdHint');
+  let score = 0;
+  if (val.length >= 8)  score++;
+  if (/[A-Z]/.test(val)) score++;
+  if (/[0-9]/.test(val)) score++;
+  if (/[^A-Za-z0-9]/.test(val)) score++;
+
+  const couleurs = ['#ef5350','#ff9800','#fdd835','#66bb6a'];
+  const labels   = ['Très faible','Faible','Moyen','Fort'];
+  bar.style.width  = (score * 25) + '%';
+  bar.style.background = couleurs[score - 1] || '#eee';
+  hint.textContent = score > 0 ? labels[score - 1] : 'Utilisez lettres, chiffres et symboles';
+}
+
+function valider() {
+  let ok = true;
+  const champs = [
+    { id:'nom',        err:'err-nom',     test: v => v.length >= 2 },
+    { id:'telephone',  err:'err-tel',     test: v => v.replace(/\s/g,'').length >= 8 },
+    { id:'email',      err:'err-email',   test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+    { id:'nomBoutique',err:'err-boutique',test: v => v.length >= 2 },
+    { id:'motdepasse', err:'err-pwd',     test: v => v.length >= 8 },
+  ];
+
+  champs.forEach(({ id, err, test }) => {
+    const val = document.getElementById(id).value.trim();
+    const valid = test(val);
+    document.getElementById(id).classList.toggle('error', !valid);
+    document.getElementById(err).style.display = valid ? 'none' : 'block';
+    if (!valid) ok = false;
+  });
+
+  // Confirm password
+  const pwd = document.getElementById('motdepasse').value;
+  const cpwd = document.getElementById('confirmPwd').value;
+  const pwdMatch = pwd === cpwd;
+  document.getElementById('confirmPwd').classList.toggle('error', !pwdMatch);
+  document.getElementById('err-confirm').style.display = pwdMatch ? 'none' : 'block';
+  if (!pwdMatch) ok = false;
+
+  // Catégories
+  const catsOk = catsSelectionnees.size > 0;
+  document.getElementById('err-cats').style.display = catsOk ? 'none' : 'block';
+  if (!catsOk) ok = false;
+
+  // CGU
+  if (!document.getElementById('cguCheck').checked) {
+    afficherErreur('Vous devez accepter les CGU pour continuer.');
+    ok = false;
+  }
+
+  return ok;
+}
+
+function afficherErreur(msg) {
+  const el = document.getElementById('globalError');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+async function inscrireVendeur() {
+  document.getElementById('globalError').style.display = 'none';
+  if (!valider()) return;
+
+  const btn = document.getElementById('btnInscrire');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Envoi en cours...';
+
+  const email    = document.getElementById('email').value.trim();
+  const password = document.getElementById('motdepasse').value;
+  const nom      = document.getElementById('nom').value.trim();
+
+  try {
+    // 1. Créer le compte Auth Supabase
+    const { data: authData, error: authError } = await sb.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { nom, role: 'vendeur' }
+      }
+    });
+
+    if (authError) throw new Error(authError.message);
+
+    const userId = authData.user?.id;
+    if (!userId) throw new Error('Erreur création compte — vérifiez votre email');
+
+    // 2. Créer le profil vendeur dans la table vendeurs
+    const { error: profileError } = await sb.from('vendeurs').insert([{
+      user_id:      userId,
+      nom:          nom,
+      nom_boutique: document.getElementById('nomBoutique').value.trim(),
+      telephone:    document.getElementById('telephone').value.trim(),
+      email:        email,
+      adresse:      document.getElementById('quartier').value.trim(),
+      quartier:     document.getElementById('quartier').value.trim(),
+      ville:        document.getElementById('ville').value,
+      description:  document.getElementById('description').value.trim(),
+      categories:   Array.from(catsSelectionnees),
+      statut:       'en_attente',
+    }]);
+
+    if (profileError) throw new Error(profileError.message);
+
+    // 3. Notifier FANKÈ par WhatsApp automatiquement
+    const nomBoutique = document.getElementById('nomBoutique').value.trim();
+    const telephone   = document.getElementById('telephone').value.trim();
+    const quartier    = document.getElementById('quartier').value.trim();
+    const ville       = document.getElementById('ville').value;
+    const categories  = Array.from(catsSelectionnees).join(', ');
+    const lienAdmin   = 'https://fankeepiceadomicile.fankeepiceadomicile.workers.dev/dashboard-admin.html';
+
+    const msgAdmin =
+      '*NOUVELLE DEMANDE VENDEUR - FANKE*\n\n' +
+      '*Nom :* ' + nom + '\n' +
+      '*Boutique :* ' + nomBoutique + '\n' +
+      '*Tel :* ' + telephone + '\n' +
+      '*Email :* ' + email + '\n' +
+      '*Lieu :* ' + quartier + ', ' + ville + '\n' +
+      '*Categories :* ' + categories + '\n\n' +
+      'Valider ici : ' + lienAdmin;
+
+    window.open('https://wa.me/22955027132?text=' + encodeURIComponent(msgAdmin), '_blank');
+
+    // 4. Afficher succès
+    document.getElementById('formCard').style.display   = 'none';
+    document.getElementById('succesCard').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  } catch(e) {
+    console.error(e);
+    let msg = e.message;
+    if (msg.includes('already registered')) msg = 'Cet email est déjà utilisé. Connectez-vous plutôt.';
+    if (msg.includes('password'))           msg = 'Mot de passe trop faible (minimum 6 caractères).';
+    afficherErreur('❌ ' + msg);
+    btn.disabled = false;
+    btn.innerHTML = '🚀 Soumettre ma candidature';
+  }
+}
+
+</script>
+</body>
+</html>
+

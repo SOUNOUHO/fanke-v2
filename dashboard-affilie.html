@@ -1,0 +1,549 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Espace Affilié — FANKÈ</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    body { background:#f0f2f5; }
+    .db-page { min-height:100vh; padding:7rem 0 4rem; }
+    .db-wrap { max-width:900px; margin:0 auto; }
+
+    /* LOGIN */
+    .db-login { background:#fff; border-radius:var(--r-lg); border:1px solid var(--border); padding:2.5rem; box-shadow:var(--shadow); max-width:480px; margin:0 auto; text-align:center; }
+    .db-login .icon { font-size:3rem; margin-bottom:1rem; }
+    .db-login h2 { font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:.4rem; }
+    .db-login p { color:var(--text2); font-size:.88rem; margin-bottom:1.5rem; }
+    .db-input { width:100%; padding:.9rem 1.2rem; border:2px solid var(--border); border-radius:var(--r); font-size:1rem; font-family:'Inter',sans-serif; box-sizing:border-box; transition:var(--t); margin-bottom:1rem; }
+    .db-input:focus { outline:none; border-color:#0f3460; }
+    .db-btn { width:100%; padding:.95rem; background:#0f3460; color:#fff; border:none; border-radius:var(--r); font-size:1rem; font-weight:700; cursor:pointer; transition:var(--t); }
+    .db-btn:hover { background:#1a1a2e; }
+    .db-btn:disabled { background:#aaa; }
+
+    /* PROFIL */
+    .profil-card {
+      background:linear-gradient(135deg,#1a1a2e 0%,#0f3460 100%);
+      border-radius:var(--r-lg); padding:1.8rem; margin-bottom:1.5rem;
+      display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap;
+    }
+    .profil-avatar { width:64px; height:64px; border-radius:50%; background:#f5c518; color:#1a1a2e; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1.4rem; flex-shrink:0; }
+    .profil-info { flex:1; }
+    .profil-nom   { color:#fff; font-size:1.3rem; font-weight:700; margin-bottom:.2rem; }
+    .profil-sub   { color:rgba(255,255,255,.7); font-size:.85rem; }
+    .profil-score { text-align:center; }
+    .score-label  { color:rgba(255,255,255,.6); font-size:.72rem; margin-bottom:.3rem; }
+    .score-badge-big { font-size:2rem; }
+    .score-txt    { color:#f5c518; font-weight:700; font-size:.9rem; }
+    .verif-badge  {
+      background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3);
+      color:#fff; border-radius:100px; padding:.3rem .9rem; font-size:.78rem; font-weight:600;
+      display:inline-flex; align-items:center; gap:.4rem; margin-top:.5rem;
+    }
+
+    /* STATS */
+    .db-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.5rem; }
+    .db-stat-card { background:#fff; border-radius:var(--r-lg); border:1px solid var(--border); padding:1.2rem 1rem; text-align:center; box-shadow:var(--shadow); }
+    .db-stat-icon  { font-size:1.8rem; margin-bottom:.4rem; }
+    .db-stat-value { font-size:1.5rem; font-weight:900; color:#1a1a2e; }
+    .db-stat-label { font-size:.75rem; color:var(--text3); margin-top:.2rem; }
+    .db-stat-card.credit  { border-color:#f5c518; background:#fffde7; }
+    .db-stat-card.danger  { border-color:#ef9a9a; background:#fff8f8; }
+    .db-stat-card.success { border-color:#a5d6a7; background:#f8fff8; }
+
+    /* SECTION */
+    .db-section { background:#fff; border-radius:var(--r-lg); border:1px solid var(--border); padding:1.5rem; margin-bottom:1.5rem; box-shadow:var(--shadow); }
+    .db-section-title { font-weight:700; font-size:1rem; margin-bottom:1.2rem; }
+
+    /* CRÉDIT CARD */
+    .credit-item { border:1px solid var(--border); border-radius:var(--r-lg); padding:1.2rem; margin-bottom:1rem; }
+    .credit-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:.8rem; flex-wrap:wrap; gap:.5rem; }
+    .credit-vendeur { font-weight:700; }
+    .credit-produits { font-size:.82rem; color:var(--text2); margin-bottom:.8rem; }
+    .credit-barre-wrap { background:#f0f0f0; border-radius:100px; height:10px; margin-bottom:.5rem; overflow:hidden; }
+    .credit-barre { height:100%; border-radius:100px; background:linear-gradient(90deg,#2e7d32,#4caf50); transition:width .5s; }
+    .credit-montants { display:flex; justify-content:space-between; font-size:.78rem; color:var(--text3); }
+    .credit-montants span.rouge { color:#c62828; font-weight:700; }
+    .credit-montants span.vert  { color:#2e7d32; font-weight:700; }
+    .credit-echeance { font-size:.78rem; margin-top:.5rem; color:var(--text3); }
+    .credit-echeance.urgent { color:#c62828; font-weight:700; }
+
+    /* PRODUITS */
+    .produits-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:.8rem; }
+    .produit-card { background:var(--cream); border-radius:var(--r); padding:.8rem; text-align:center; border:1px solid var(--border); }
+    .produit-emoji { font-size:1.8rem; margin-bottom:.3rem; }
+    .produit-nom   { font-size:.78rem; font-weight:700; }
+
+    /* HISTORIQUE */
+    .histo-item { display:flex; align-items:center; gap:1rem; padding:.7rem 0; border-bottom:1px solid var(--border); font-size:.85rem; }
+    .histo-item:last-child { border-bottom:none; }
+    .histo-icon { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+    .histo-icon.credit { background:#e3f2fd; }
+    .histo-icon.paiement { background:#e8f5e9; }
+    .histo-text { flex:1; }
+    .histo-montant { font-weight:700; }
+    .histo-montant.negatif { color:#c62828; }
+    .histo-montant.positif { color:#2e7d32; }
+
+    .statut-pill { display:inline-block; border-radius:100px; padding:.2rem .7rem; font-size:.75rem; font-weight:700; }
+    .statut-encours   { background:#e3f2fd; color:#1565c0; }
+    .statut-retard    { background:#ffebee; color:#c62828; }
+    .statut-rembourse { background:#e8f5e9; color:#2e7d32; }
+
+    .wa-btn { display:flex; align-items:center; justify-content:center; gap:.5rem; background:#25d366; color:#fff; padding:.7rem 1.2rem; border-radius:var(--r); font-weight:700; text-decoration:none; font-size:.88rem; }
+    .wa-btn:hover { background:#1da851; }
+
+    .empty-state { text-align:center; padding:2rem; color:var(--text3); }
+    .spinner { display:inline-block; width:18px; height:18px; border:3px solid #e0e0e0; border-top-color:#0f3460; border-radius:50%; animation:spin .7s linear infinite; vertical-align:middle; margin-right:.5rem; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    @media(max-width:600px) {
+      .db-stats { grid-template-columns:1fr 1fr; }
+      .profil-card { flex-direction:column; text-align:center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">FANKÈ<span class="logo-dot"></span></a>
+    <div class="nav-right">
+      <a href="affiliation.html" style="color:var(--text2);font-size:.85rem;text-decoration:none">← Affiliation</a>
+      <a href="dashboard-grossiste.html" style="color:var(--text2);font-size:.82rem;text-decoration:none;margin-left:1rem">🏪 Espace Vendeur</a>
+    </div>
+  </div>
+</nav>
+
+<div class="db-page">
+  <div class="container">
+    <div class="db-wrap">
+
+      <!-- LOGIN -->
+      <div id="loginSection">
+        <div class="db-login">
+          <div class="icon">🤝</div>
+          <h2>Mon Espace Affilié</h2>
+          <p>Entrez votre numéro WhatsApp pour accéder à votre espace personnel et suivre vos crédits.</p>
+          <input type="tel" id="loginTel" class="db-input" placeholder="Ex: +229 01 23 45 67" onkeydown="if(event.key==='Enter') seConnecter()"/>
+          <button class="db-btn" id="loginBtn" onclick="seConnecter()">🔓 Accéder à mon espace</button>
+          <p style="font-size:.78rem;color:var(--text3);margin-top:1rem">
+            Pas encore affilié ? <a href="affiliation.html" style="color:#0f3460;font-weight:700">Rejoindre le programme →</a>
+          </p>
+          <p style="font-size:.78rem;color:var(--text3);margin-top:.3rem">
+            Pas encore vérifié ? <a href="verification.html" style="color:#0f3460;font-weight:700">Vérifier mon identité →</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div id="dashboardSection" style="display:none">
+
+        <!-- PROFIL -->
+        <div class="profil-card">
+          <div class="profil-avatar" id="affilieInitiales">MA</div>
+          <div class="profil-info">
+            <div class="profil-nom" id="affilieNomAffiche">Chargement...</div>
+            <div class="profil-sub" id="affilieVilleAffiche">Affilié FANKÈ</div>
+            <div class="verif-badge" id="verificationBadge">⏳ En attente de vérification</div>
+          </div>
+          <div class="profil-score">
+            <div class="score-label">MON SCORE</div>
+            <div class="score-badge-big" id="scoreEmoji">🆕</div>
+            <div class="score-txt" id="scoreTexte">Nouveau</div>
+          </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="db-stats">
+          <div class="db-stat-card credit">
+            <div class="db-stat-icon">💳</div>
+            <div class="db-stat-value" id="statCreditDispo">0</div>
+            <div class="db-stat-label">Crédit disponible (FCFA)</div>
+          </div>
+          <div class="db-stat-card danger">
+            <div class="db-stat-icon">⏰</div>
+            <div class="db-stat-value" id="statADoit">0</div>
+            <div class="db-stat-label">À rembourser (FCFA)</div>
+          </div>
+          <div class="db-stat-card success">
+            <div class="db-stat-icon">✅</div>
+            <div class="db-stat-value" id="statRembourse">0</div>
+            <div class="db-stat-label">Total remboursé (FCFA)</div>
+          </div>
+        </div>
+
+        <!-- MES CRÉDITS -->
+        <div class="db-section">
+          <div class="db-section-title">💳 Mes Crédits en Cours</div>
+          <div id="mesCredits">
+            <div class="empty-state">
+              <div style="font-size:2.5rem;margin-bottom:.5rem">💳</div>
+              <div>Aucun crédit actif pour l'instant</div>
+              <p style="font-size:.82rem;margin-top:.4rem">Contactez un vendeur FANKÈ pour demander un crédit et commencer à revendre.</p>
+              <a href="vendeurs.html" style="display:inline-block;margin-top:.8rem;background:#0f3460;color:#fff;padding:.6rem 1.2rem;border-radius:8px;text-decoration:none;font-size:.85rem;font-weight:700">Voir les vendeurs →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUITS À REVENDRE -->
+        <div class="db-section">
+          <div class="db-section-title">📦 Produits que je Revends</div>
+          <div id="mesProduits">
+            <div class="empty-state">
+              <div style="font-size:2.5rem;margin-bottom:.5rem">📦</div>
+              <div>Aucun produit pour l'instant</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HISTORIQUE -->
+        <div class="db-section">
+          <div class="db-section-title">📜 Mon Historique</div>
+          <div id="monHistorique">
+            <div class="empty-state">Aucune transaction enregistrée</div>
+          </div>
+        </div>
+
+        <!-- MON LIEN DE PARRAINAGE -->
+        <div class="db-section">
+          <div class="db-section-title">🔗 Mon Lien de Parrainage</div>
+          <div style="background:linear-gradient(135deg,#fffde7,#fff8e1);border:1px solid #f5c518;border-radius:12px;padding:1.2rem;margin-bottom:1rem">
+            <div style="font-size:.82rem;color:var(--text2);margin-bottom:.6rem">Partagez ce lien — chaque achat via votre lien vous rapporte une <strong>commission de 5%</strong> !</div>
+            <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
+              <input type="text" id="lienParrainage" readonly style="flex:1;min-width:180px;padding:.65rem .9rem;border:1px solid #e0c830;border-radius:8px;background:#fff;font-size:.78rem;font-family:monospace;color:#1a1a2e" value="Chargement..."/>
+              <button onclick="copierLienParrainage()" style="background:#f5c518;border:none;border-radius:8px;padding:.65rem 1rem;font-weight:700;font-size:.82rem;cursor:pointer">📋 Copier</button>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-bottom:1rem">
+            <div style="text-align:center;background:#f9f9f9;border-radius:10px;padding:.9rem">
+              <div style="font-size:1.4rem;font-weight:900;color:#1a1a2e" id="statClics">—</div>
+              <div style="font-size:.72rem;color:var(--text3)">Clics</div>
+            </div>
+            <div style="text-align:center;background:#f9f9f9;border-radius:10px;padding:.9rem">
+              <div style="font-size:1.4rem;font-weight:900;color:#2e7d32" id="statVentes">—</div>
+              <div style="font-size:.72rem;color:var(--text3)">Ventes</div>
+            </div>
+            <div style="text-align:center;background:#fffde7;border-radius:10px;padding:.9rem;border:1px solid #f5c518">
+              <div style="font-size:1.4rem;font-weight:900;color:#e0a800" id="statCommission">—</div>
+              <div style="font-size:.72rem;color:var(--text3)">Commission FCFA</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.7rem">
+            <button onclick="partagerLienWA()" style="background:#25d366;color:#fff;border:none;border-radius:10px;padding:.8rem;font-weight:700;font-size:.85rem;cursor:pointer">📱 Partager sur WhatsApp</button>
+            <button onclick="partagerLienAutre()" style="background:#1a1a2e;color:#fff;border:none;border-radius:10px;padding:.8rem;font-weight:700;font-size:.85rem;cursor:pointer">📤 Autres apps</button>
+          </div>
+        </div>
+
+        <!-- CONTACT VENDEUR -->
+        <div class="db-section" id="contactVendeurSection" style="display:none">
+          <div class="db-section-title">📱 Contacter mon Vendeur</div>
+          <div id="contactVendeurInfo"></div>
+        </div>
+
+        <!-- ACTIONS -->
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem">
+          <a href="https://wa.me/22955027132" target="_blank" class="wa-btn" style="flex:1">
+            📱 Contacter l'équipe FANKÈ
+          </a>
+          <a href="statut-verification.html" style="flex:1;display:flex;align-items:center;justify-content:center;gap:.5rem;background:#1a1a2e;color:#fff;padding:.7rem 1.2rem;border-radius:var(--r);font-weight:700;text-decoration:none;font-size:.88rem;">
+            🔍 Vérifier mon statut
+          </a>
+        </div>
+
+        <!-- DÉCONNEXION -->
+        <div style="text-align:center">
+          <button onclick="seDeconnecter()" style="background:none;border:none;color:var(--text3);font-size:.85rem;cursor:pointer;text-decoration:underline">🚪 Se déconnecter</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="fanke-config.js"></script>
+<script src="app.js"></script>
+<script>
+
+let affilieActuel = null;
+let creditsAffilié = [];
+
+// ── Connexion ──
+async function seConnecter() {
+  const tel = document.getElementById('loginTel').value.trim();
+  if (!tel) { alert('Entrez votre numéro WhatsApp.'); return; }
+
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Recherche...';
+
+  const apiUrl = (typeof FANKE_CONFIG !== 'undefined') ? FANKE_CONFIG.VENDORS_API_URL : '';
+  let trouve = false;
+
+  if (apiUrl) {
+    try {
+      const resp = await fetch(`${apiUrl}?action=dashboard_affilie&tel=${encodeURIComponent(tel)}`);
+      const data = await resp.json();
+      if (data.affilie) {
+        affilieActuel  = data.affilie;
+        creditsAffilié = data.credits || [];
+        trouve = true;
+      }
+    } catch(e) {}
+  }
+
+  // Demo data si pas trouvé via API
+  if (!trouve) {
+    affilieActuel = {
+      nom: 'Mama Adjoua',
+      tel: tel,
+      ville: 'Cotonou',
+      score: 'Or',
+      statut: 'Actif',
+      verifie: true,
+      vendeurNom: 'Godfry Yeye',
+      vendeurTel: '22955027132',
+    };
+    creditsAffilié = [
+      {
+        vendeurNom: 'FANKÈ Épices', vendeurTel: '22955027132',
+        produits: 'Épices locales, Condiments', montant: 150000,
+        rembourse: 75000, restant: 75000, echeance: '2026-06-15', statut: 'En cours'
+      }
+    ];
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = '🔓 Accéder à mon espace';
+  afficherDashboard();
+}
+
+// ── Afficher dashboard ──
+function afficherDashboard() {
+  document.getElementById('loginSection').style.display     = 'none';
+  document.getElementById('dashboardSection').style.display = 'block';
+
+  const a = affilieActuel;
+  const nom = a.nom || 'Affilié';
+  const initiales = nom.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+
+  document.getElementById('affilieInitiales').textContent  = initiales;
+  document.getElementById('affilieNomAffiche').textContent = nom;
+  document.getElementById('affilieVilleAffiche').textContent = a.ville ? `📍 ${a.ville}` : 'Affilié FANKÈ';
+
+  // Badge vérification
+  const badge = document.getElementById('verificationBadge');
+  if (a.verifie) { badge.textContent = '✅ Identité Vérifiée'; badge.style.background = 'rgba(46,125,50,.3)'; badge.style.borderColor = '#4caf50'; }
+  else           { badge.textContent = '⏳ Vérification en attente'; }
+
+  // Score
+  const scores = { Or:['🥇','Or'], Argent:['🥈','Argent'], Bronze:['🥉','Bronze'], Nouveau:['🆕','Nouveau'], Blacklisté:['🚫','Blacklisté'] };
+  const [emoji, texte] = scores[a.score] || ['🆕','Nouveau'];
+  document.getElementById('scoreEmoji').textContent  = emoji;
+  document.getElementById('scoreTexte').textContent  = texte;
+
+  // Stats
+  const totalDonne    = creditsAffilié.reduce((s,c) => s + (c.montant||0), 0);
+  const totalADoit    = creditsAffilié.filter(c=>c.statut!=='Remboursé').reduce((s,c) => s + (c.restant||0), 0);
+  const totalRembourse= creditsAffilié.reduce((s,c) => s + (c.rembourse||0), 0);
+  // Calcul réel du crédit disponible selon le score (via fanke-config.js)
+  const creditDispo = (typeof calculerCreditDispo !== 'undefined')
+    ? calculerCreditDispo(creditsAffilié, totalADoit, a.score || 'Nouveau')
+    : Math.max(0, totalDonne * 0.5 - totalADoit);
+
+  document.getElementById('statCreditDispo').textContent = formaterMontant(creditDispo);
+  document.getElementById('statADoit').textContent       = formaterMontant(totalADoit);
+  document.getElementById('statRembourse').textContent   = formaterMontant(totalRembourse);
+
+  afficherCredits();
+  afficherProduits();
+  afficherHistorique();
+  afficherContactVendeur();
+  genererLienParrainage();
+}
+
+// ── Lien de parrainage ──
+function genererLienParrainage() {
+  const a = affilieActuel;
+  if (!a) return;
+
+  // Générer un ID affilié stable basé sur le téléphone
+  const affId = 'AFF-' + (a.tel||'').replace(/\D/g,'').slice(-8);
+  const baseUrl = window.location.origin + '/catalog.html';
+  const lien = baseUrl + '?ref=' + affId;
+
+  document.getElementById('lienParrainage').value = lien;
+
+  // Sauvegarder dans localStorage pour tracking
+  try { localStorage.setItem('fanke_ref', affId); } catch(e) {}
+
+  // Stats réelles : lire depuis l'objet affilié (renvoyé par l'API) ou depuis localStorage
+  const clics      = a.stats_clics    || parseInt(localStorage.getItem('fanke_clics_' + affId) || '0');
+  const ventes     = a.stats_ventes   || parseInt(localStorage.getItem('fanke_ventes_' + affId) || '0');
+  const commBase   = a.commission_fcfa || 0;
+  // Si l'API ne renvoie pas de commission, on calcule depuis les crédits remboursés
+  const taux = (typeof FANKE_CONFIG !== 'undefined') ? FANKE_CONFIG.COMMISSION_AFFILIÉ : 0.05;
+  const commCalculee = commBase || Math.round(totalRembourse * taux);
+
+  document.getElementById('statClics').textContent      = clics.toLocaleString('fr-FR');
+  document.getElementById('statVentes').textContent     = ventes.toLocaleString('fr-FR');
+  document.getElementById('statCommission').textContent = commCalculee.toLocaleString('fr-FR');
+}
+
+function copierLienParrainage() {
+  const lien = document.getElementById('lienParrainage').value;
+  navigator.clipboard.writeText(lien)
+    .then(() => showToast('✅ Lien copié !'))
+    .catch(() => { document.getElementById('lienParrainage').select(); document.execCommand('copy'); showToast('✅ Lien copié !'); });
+}
+
+function partagerLienWA() {
+  const lien = document.getElementById('lienParrainage').value;
+  const nom  = affilieActuel?.nom || 'un affilié FANKÈ';
+  const msg  = encodeURIComponent(
+    `🌶️ *Boutique FANKÈ — Épices & Condiments*\n\n` +
+    `Achetez les meilleures épices du Bénin ! Produits authentiques, livraison rapide.\n\n` +
+    `👉 ${lien}\n\n` +
+    `Recommandé par ${nom}`
+  );
+  window.open(`https://wa.me/?text=${msg}`, '_blank');
+}
+
+function partagerLienAutre() {
+  const lien = document.getElementById('lienParrainage').value;
+  if (navigator.share) {
+    navigator.share({ title: 'FANKÈ — Épices du Bénin', url: lien });
+  } else {
+    copierLienParrainage();
+  }
+}
+
+// ── Crédits ──
+function afficherCredits() {
+  const div = document.getElementById('mesCredits');
+  if (!creditsAffilié.length) return;
+
+  let html = '';
+  creditsAffilié.forEach(c => {
+    const pct = c.montant ? Math.round(c.rembourse/c.montant*100) : 0;
+    const statutCls = {'En cours':'statut-encours','En retard':'statut-retard','Remboursé':'statut-rembourse'}[c.statut]||'statut-encours';
+    const dateObj = c.echeance ? new Date(c.echeance) : null;
+    const auj = new Date();
+    const urgent = dateObj && (dateObj - auj) < 7*24*60*60*1000 && c.statut !== 'Remboursé';
+
+    html += `
+      <div class="credit-item">
+        <div class="credit-header">
+          <div>
+            <div class="credit-vendeur">🏪 ${c.vendeurNom}</div>
+            <div class="credit-produits">📦 ${c.produits}</div>
+          </div>
+          <span class="statut-pill ${statutCls}">${c.statut}</span>
+        </div>
+        <div class="credit-barre-wrap">
+          <div class="credit-barre" style="width:${pct}%"></div>
+        </div>
+        <div class="credit-montants">
+          <span>Total : <strong>${formaterMontant(c.montant)} F</strong></span>
+          <span class="vert">Remboursé : ${formaterMontant(c.rembourse)} F (${pct}%)</span>
+          <span class="rouge">Restant : ${formaterMontant(c.restant)} F</span>
+        </div>
+        ${c.echeance ? `<div class="credit-echeance ${urgent?'urgent':''}">
+          ${urgent ? '⚠️ Urgent — ' : '📅 '}Échéance : ${new Date(c.echeance).toLocaleDateString('fr-FR')}
+        </div>` : ''}
+        <div style="margin-top:.8rem">
+          <a href="https://wa.me/${(c.vendeurTel||'').replace(/[^0-9]/g,'')}" target="_blank" class="wa-btn" style="font-size:.8rem;padding:.5rem 1rem">
+            📱 Payer / Contacter le vendeur
+          </a>
+        </div>
+      </div>`;
+  });
+
+  div.innerHTML = html;
+}
+
+// ── Produits ──
+function afficherProduits() {
+  const div = document.getElementById('mesProduits');
+  const produits = [];
+  creditsAffilié.forEach(c => {
+    if (c.produits) {
+      c.produits.split(',').forEach(p => {
+        const nom = p.trim();
+        if (nom) produits.push(nom);
+      });
+    }
+  });
+
+  if (!produits.length) return;
+
+  const emojis = ['🌶️','🧅','🧄','🫚','🌿','🌾','🥫','🫛','🧂','🍋'];
+  let html = '<div class="produits-grid">';
+  produits.forEach((p, i) => {
+    html += `<div class="produit-card"><div class="produit-emoji">${emojis[i%emojis.length]}</div><div class="produit-nom">${p}</div></div>`;
+  });
+  html += '</div>';
+  div.innerHTML = html;
+}
+
+// ── Historique ──
+function afficherHistorique() {
+  const div = document.getElementById('monHistorique');
+  const histo = [];
+
+  creditsAffilié.forEach(c => {
+    histo.push({ type:'credit', texte:`Crédit reçu de ${c.vendeurNom}`, montant:c.montant, date: 'Récent' });
+    if (c.rembourse > 0) histo.push({ type:'paiement', texte:`Paiement à ${c.vendeurNom}`, montant:c.rembourse, date: 'Récent' });
+  });
+
+  if (!histo.length) { div.innerHTML = '<div class="empty-state">Aucune transaction enregistrée</div>'; return; }
+
+  div.innerHTML = histo.map(h => `
+    <div class="histo-item">
+      <div class="histo-icon ${h.type}">${h.type==='credit'?'📥':'📤'}</div>
+      <div class="histo-text">
+        <div style="font-weight:600">${h.texte}</div>
+        <div style="font-size:.75rem;color:var(--text3)">${h.date}</div>
+      </div>
+      <div class="histo-montant ${h.type==='credit'?'negatif':'positif'}">
+        ${h.type==='credit'?'-':'+'}${formaterMontant(h.montant)} F
+      </div>
+    </div>`).join('');
+}
+
+// ── Contact vendeur ──
+function afficherContactVendeur() {
+  const a = affilieActuel;
+  if (!a.vendeurNom) return;
+
+  document.getElementById('contactVendeurSection').style.display = 'block';
+  document.getElementById('contactVendeurInfo').innerHTML = `
+    <div style="display:flex;align-items:center;gap:1rem;padding:.8rem;background:var(--cream);border-radius:var(--r)">
+      <div style="font-size:2rem">🏪</div>
+      <div style="flex:1">
+        <div style="font-weight:700">${a.vendeurNom}</div>
+        <div style="font-size:.82rem;color:var(--text2)">Mon vendeur FANKÈ</div>
+      </div>
+      <a href="https://wa.me/${(a.vendeurTel||'').replace(/[^0-9]/g,'')}" target="_blank" class="wa-btn" style="flex-shrink:0;font-size:.82rem;padding:.5rem 1rem">
+        📱 WhatsApp
+      </a>
+    </div>`;
+}
+
+function seDeconnecter() {
+  affilieActuel = null;
+  document.getElementById('dashboardSection').style.display = 'none';
+  document.getElementById('loginSection').style.display     = 'block';
+  document.getElementById('loginTel').value = '';
+}
+
+function formaterMontant(n) {
+  return (n||0).toLocaleString('fr-FR');
+}
+
+</script>
+</body>
+</html>
+

@@ -1,0 +1,633 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Devenir Livreur — FANKÈ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+  <script src="fanke-config.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:#0d1117;color:#e0e0e0;min-height:100vh}
+
+    /* NAV */
+    nav{background:rgba(13,17,23,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(245,197,24,.2);padding:1rem 0;position:sticky;top:0;z-index:100}
+    .nav-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between}
+    .nav-logo{font-family:'Playfair Display',serif;color:#f5c518;font-size:1.6rem;text-decoration:none}
+    .nav-links{display:flex;gap:1.5rem;list-style:none}
+    .nav-links a{color:rgba(255,255,255,.7);text-decoration:none;font-size:.9rem;transition:color .2s}
+    .nav-links a:hover{color:#f5c518}
+
+    /* HERO */
+    .hero{background:linear-gradient(135deg,#0d1117 0%,#1a1a2e 60%,#16213e 100%);padding:4rem 1.5rem 3rem;text-align:center;border-bottom:1px solid rgba(245,197,24,.15)}
+    .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(245,197,24,.1);color:#f5c518;border:1px solid rgba(245,197,24,.3);border-radius:100px;padding:.4rem 1rem;font-size:.82rem;font-weight:700;margin-bottom:1.2rem}
+    .hero h1{font-family:'Playfair Display',serif;font-size:2.4rem;color:#fff;margin-bottom:.8rem}
+    .hero p{color:rgba(255,255,255,.6);font-size:1rem;max-width:560px;margin:0 auto 2rem;line-height:1.7}
+    .hero-avantages{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap}
+    .avantage{display:flex;align-items:center;gap:.5rem;color:rgba(255,255,255,.7);font-size:.88rem}
+    .avantage span{font-size:1.2rem}
+
+    /* NIVEAUX CAUTION */
+    .niveaux{max-width:900px;margin:2.5rem auto;padding:0 1.5rem}
+    .niveaux h2{color:#f5c518;font-size:1.1rem;margin-bottom:1rem;text-align:center}
+    .niveaux-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+    .niveau-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1.2rem;text-align:center}
+    .niveau-card.actif{border-color:rgba(245,197,24,.5);background:rgba(245,197,24,.06)}
+    .niveau-emoji{font-size:1.8rem;margin-bottom:.5rem}
+    .niveau-nom{font-weight:700;color:#fff;font-size:.9rem;margin-bottom:.3rem}
+    .niveau-caution{color:#f5c518;font-weight:900;font-size:1rem;margin-bottom:.3rem}
+    .niveau-limite{color:rgba(255,255,255,.5);font-size:.78rem}
+
+    /* FORMULAIRE */
+    .form-container{max-width:720px;margin:0 auto;padding:0 1.5rem 4rem}
+
+    .etape-indicator{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:2.5rem}
+    .etape-dot{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;color:rgba(255,255,255,.4);transition:all .3s}
+    .etape-dot.actif{background:#f5c518;border-color:#f5c518;color:#1a1a2e}
+    .etape-dot.fait{background:#2e7d32;border-color:#2e7d32;color:#fff}
+    .etape-line{width:60px;height:2px;background:rgba(255,255,255,.1)}
+    .etape-line.fait{background:#2e7d32}
+
+    .etape-panel{display:none}
+    .etape-panel.visible{display:block}
+
+    .etape-titre{color:#fff;font-size:1.3rem;font-weight:700;margin-bottom:.4rem}
+    .etape-sous{color:rgba(255,255,255,.5);font-size:.9rem;margin-bottom:1.8rem}
+
+    .form-group{margin-bottom:1.2rem}
+    .form-group label{display:block;color:rgba(255,255,255,.7);font-size:.85rem;font-weight:600;margin-bottom:.5rem}
+    .form-group label .req{color:#f5c518}
+    .form-control{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:.85rem 1rem;color:#fff;font-size:.95rem;outline:none;transition:border-color .2s;font-family:'Inter',sans-serif}
+    .form-control:focus{border-color:rgba(245,197,24,.5);background:rgba(255,255,255,.08)}
+    .form-control::placeholder{color:rgba(255,255,255,.3)}
+    select.form-control option{background:#1a1a2e;color:#fff}
+
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+    .upload-zone{border:2px dashed rgba(255,255,255,.2);border-radius:12px;padding:2rem;text-align:center;cursor:pointer;transition:all .3s;position:relative}
+    .upload-zone:hover,.upload-zone.drag{border-color:#f5c518;background:rgba(245,197,24,.05)}
+    .upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+    .upload-zone .icon{font-size:2.5rem;margin-bottom:.5rem}
+    .upload-zone p{color:rgba(255,255,255,.5);font-size:.85rem}
+    .upload-zone .preview{width:100%;max-height:200px;object-fit:cover;border-radius:8px;margin-top:1rem;display:none}
+
+    .code-box{background:rgba(245,197,24,.1);border:2px solid rgba(245,197,24,.4);border-radius:12px;padding:1.5rem;text-align:center;margin-bottom:1.5rem}
+    .code-box .code-num{font-size:3rem;font-weight:900;color:#f5c518;letter-spacing:.3rem}
+    .code-box p{color:rgba(255,255,255,.6);font-size:.82rem;margin-top:.5rem}
+
+    .caution-box{background:rgba(255,193,7,.08);border:1px solid rgba(255,193,7,.3);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem}
+    .caution-box h3{color:#ffc107;font-size:1rem;margin-bottom.8rem}
+    .caution-amount{font-size:2rem;font-weight:900;color:#f5c518;margin:.5rem 0}
+    .caution-box p{color:rgba(255,255,255,.6);font-size:.85rem;line-height:1.6}
+    .caution-steps{list-style:none;margin-top:1rem}
+    .caution-steps li{display:flex;align-items:flex-start;gap:.6rem;color:rgba(255,255,255,.7);font-size:.85rem;margin-bottom:.6rem}
+    .caution-steps li::before{content:'';width:20px;height:20px;border-radius:50%;background:rgba(245,197,24,.2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.7rem}
+
+    .regles-box{background:rgba(255,59,48,.06);border:1px solid rgba(255,59,48,.2);border-radius:12px;padding:1.2rem;margin-bottom:1.5rem}
+    .regles-box h3{color:#ff6b6b;font-size:.95rem;margin-bottom.8rem}
+    .regle{display:flex;align-items:flex-start;gap:.7rem;margin-bottom:.7rem;font-size:.85rem;color:rgba(255,255,255,.7)}
+    .regle-icon{font-size:1rem;flex-shrink:0;margin-top:.05rem}
+
+    .btn{width:100%;padding:1rem;border:none;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;transition:all .3s;font-family:'Inter',sans-serif}
+    .btn-primary{background:linear-gradient(135deg,#f5c518,#e0a800);color:#1a1a2e}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(245,197,24,.35)}
+    .btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
+    .btn-secondary{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15);margin-bottom:.8rem}
+    .btn-secondary:hover{background:rgba(255,255,255,.12)}
+
+    .success-screen{display:none;text-align:center;padding:3rem 1rem}
+    .success-screen.visible{display:block}
+    .success-icon{font-size:5rem;margin-bottom:1rem}
+    .success-screen h2{color:#fff;font-size:1.8rem;margin-bottom:1rem;font-family:'Playfair Display',serif}
+    .success-screen p{color:rgba(255,255,255,.6);line-height:1.7;margin-bottom:.5rem}
+    .success-id{background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.3);border-radius:8px;padding:.8rem 1.2rem;color:#f5c518;font-weight:700;margin:1.5rem 0;font-size:1.1rem}
+    .next-steps{background:rgba(255,255,255,.04);border-radius:12px;padding:1.5rem;text-align:left;margin-top:1.5rem}
+    .next-steps h3{color:#f5c518;font-size:.95rem;margin-bottom:1rem}
+    .step-item{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:.8rem}
+    .step-num{width:24px;height:24px;border-radius:50%;background:#f5c518;color:#1a1a2e;font-weight:900;font-size:.75rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .step-text{color:rgba(255,255,255,.7);font-size:.85rem;line-height:1.5}
+
+    .error-msg{color:#ff6b6b;font-size:.82rem;margin-top:.4rem;display:none}
+    .error-msg.visible{display:block}
+
+    .vehicule-selector{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:.5rem}
+    .vehicule-option{background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.1);border-radius:10px;padding:1rem;text-align:center;cursor:pointer;transition:all .2s}
+    .vehicule-option:hover{border-color:rgba(245,197,24,.4)}
+    .vehicule-option.selected{border-color:#f5c518;background:rgba(245,197,24,.08)}
+    .vehicule-option .v-icon{font-size:2rem;margin-bottom:.3rem}
+    .vehicule-option .v-nom{font-size:.82rem;color:rgba(255,255,255,.8);font-weight:600}
+    .vehicule-option .v-caution{font-size:.75rem;color:rgba(245,197,24,.8)}
+
+    @media(max-width:600px){
+      .niveaux-grid{grid-template-columns:repeat(2,1fr)}
+      .form-row{grid-template-columns:1fr}
+      .vehicule-selector{grid-template-columns:repeat(3,1fr);gap:.5rem}
+      .hero h1{font-size:1.8rem}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">FANKÈ</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="livraison.html">Livraison</a></li>
+      <li><a href="livreur-dashboard.html">Mon GPS</a></li>
+      <li><a href="affiliation.html" style="color:#f5c518;font-weight:700">💰 Affiliation</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🛵 NOUVEAU · Rejoignez le réseau</div>
+  <h1>Devenez Livreur FANKÈ</h1>
+  <p>Gagnez de l'argent en livrant les produits FANKÈ dans votre ville. Inscription gratuite, caution remboursable.</p>
+  <div class="hero-avantages">
+    <div class="avantage"><span>💰</span> Caution remboursable</div>
+    <div class="avantage"><span>🗺️</span> GPS intégré</div>
+    <div class="avantage"><span>📱</span> Paiement après livraison</div>
+    <div class="avantage"><span>🏆</span> Score et récompenses</div>
+  </div>
+</div>
+
+<!-- NIVEAUX -->
+<div class="niveaux">
+  <h2>🏆 Système de Score & Caution</h2>
+  <div class="niveaux-grid">
+    <div class="niveau-card actif">
+      <div class="niveau-emoji">🆕</div>
+      <div class="niveau-nom">Nouveau</div>
+      <div class="niveau-caution">2 000 FCFA</div>
+      <div class="niveau-limite">Max 10 000 FCFA</div>
+    </div>
+    <div class="niveau-card">
+      <div class="niveau-emoji">🥉</div>
+      <div class="niveau-nom">Bronze</div>
+      <div class="niveau-caution">5 000 FCFA</div>
+      <div class="niveau-limite">Max 25 000 FCFA · 5 courses</div>
+    </div>
+    <div class="niveau-card">
+      <div class="niveau-emoji">🥈</div>
+      <div class="niveau-nom">Argent</div>
+      <div class="niveau-caution">10 000 FCFA</div>
+      <div class="niveau-limite">Max 75 000 FCFA · 20 courses</div>
+    </div>
+    <div class="niveau-card">
+      <div class="niveau-emoji">🥇</div>
+      <div class="niveau-nom">Or</div>
+      <div class="niveau-caution">20 000 FCFA</div>
+      <div class="niveau-limite">Max 200 000 FCFA · 50 courses</div>
+    </div>
+  </div>
+</div>
+
+<!-- FORMULAIRE MULTI-ÉTAPES -->
+<div class="form-container">
+
+  <!-- Indicateur étapes -->
+  <div class="etape-indicator" id="etapeIndicator">
+    <div class="etape-dot actif" id="dot1">1</div>
+    <div class="etape-line" id="line1"></div>
+    <div class="etape-dot" id="dot2">2</div>
+    <div class="etape-line" id="line2"></div>
+    <div class="etape-dot" id="dot3">3</div>
+    <div class="etape-line" id="line3"></div>
+    <div class="etape-dot" id="dot4">4</div>
+  </div>
+
+  <!-- ═══ ÉTAPE 1 : Informations personnelles ═══ -->
+  <div class="etape-panel visible" id="etape1">
+    <div class="etape-titre">👤 Vos informations</div>
+    <div class="etape-sous">Renseignez vos données personnelles</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Prénom <span class="req">*</span></label>
+        <input class="form-control" id="prenom" placeholder="Ex: Kofi" maxlength="50"/>
+      </div>
+      <div class="form-group">
+        <label>Nom <span class="req">*</span></label>
+        <input class="form-control" id="nom" placeholder="Ex: Mensah" maxlength="50"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>WhatsApp <span class="req">*</span></label>
+        <input class="form-control" id="telephone" placeholder="+229 01 XX XX XX XX" type="tel"/>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input class="form-control" id="email" placeholder="votre@email.com" type="email"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Ville <span class="req">*</span></label>
+      <select class="form-control" id="ville">
+        <option value="">Choisir votre ville</option>
+        <option>Cotonou</option>
+        <option>Porto-Novo</option>
+        <option>Parakou</option>
+        <option>Abomey-Calavi</option>
+        <option>Bohicon</option>
+        <option>Kandi</option>
+        <option>Autre</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Numéro CNI / Passeport <span class="req">*</span></label>
+      <input class="form-control" id="numeroCNI" placeholder="Ex: BJ-123456789" maxlength="30"/>
+    </div>
+
+    <div class="form-group">
+      <label>Photo de votre pièce d'identité <span class="req">*</span></label>
+      <div class="upload-zone" id="uploadCNI">
+        <input type="file" id="fileCNI" accept="image/*"/>
+        <div class="icon">🪪</div>
+        <p>Cliquez ou glissez votre CNI / Passeport ici<br/><small>JPG, PNG — max 5 Mo</small></p>
+        <img class="preview" id="previewCNI"/>
+      </div>
+    </div>
+
+    <div id="erreur1" class="error-msg"></div>
+    <button class="btn btn-primary" onclick="allerEtape(2)">Continuer →</button>
+  </div>
+
+  <!-- ═══ ÉTAPE 2 : Véhicule + Parrain ═══ -->
+  <div class="etape-panel" id="etape2">
+    <div class="etape-titre">🛵 Votre véhicule</div>
+    <div class="etape-sous">Choisissez votre moyen de livraison</div>
+
+    <div class="form-group">
+      <label>Type de véhicule <span class="req">*</span></label>
+      <div class="vehicule-selector">
+        <div class="vehicule-option selected" data-v="moto" onclick="selectionnerVehicule(this)">
+          <div class="v-icon">🛵</div>
+          <div class="v-nom">Moto</div>
+          <div class="v-caution">2 000 FCFA</div>
+        </div>
+        <div class="vehicule-option" data-v="velo" onclick="selectionnerVehicule(this)">
+          <div class="v-icon">🚲</div>
+          <div class="v-nom">Vélo</div>
+          <div class="v-caution">2 000 FCFA</div>
+        </div>
+        <div class="vehicule-option" data-v="voiture" onclick="selectionnerVehicule(this)">
+          <div class="v-icon">🚗</div>
+          <div class="v-nom">Voiture</div>
+          <div class="v-caution">5 000 FCFA</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Plaque d'immatriculation <span class="req">*</span></label>
+      <input class="form-control" id="plaque" placeholder="Ex: BJ-1234-AB ou sans plaque si vélo"/>
+    </div>
+
+    <hr style="border-color:rgba(255,255,255,.08);margin:1.5rem 0"/>
+
+    <div class="etape-titre" style="font-size:1rem;margin-bottom:.3rem">🤝 Votre Parrain</div>
+    <div class="etape-sous" style="margin-bottom:1rem">Quelqu'un qui vous connaît et répond de vous (ami, collègue, voisin)</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nom du parrain <span class="req">*</span></label>
+        <input class="form-control" id="parrainNom" placeholder="Nom complet"/>
+      </div>
+      <div class="form-group">
+        <label>WhatsApp parrain <span class="req">*</span></label>
+        <input class="form-control" id="parrainTel" placeholder="+229 01 XX XX XX XX" type="tel"/>
+      </div>
+    </div>
+
+    <div id="erreur2" class="error-msg"></div>
+    <button class="btn btn-secondary" onclick="allerEtape(1)">← Retour</button>
+    <button class="btn btn-primary" onclick="allerEtape(3)">Continuer →</button>
+  </div>
+
+  <!-- ═══ ÉTAPE 3 : Code anti-IA + règles ═══ -->
+  <div class="etape-panel" id="etape3">
+    <div class="etape-titre">🔐 Vérification anti-fraude</div>
+    <div class="etape-sous">Pour prouver que vous êtes une vraie personne</div>
+
+    <div class="code-box">
+      <div>Lisez ce code à voix haute dans votre vidéo :</div>
+      <div class="code-num" id="codeSecret">----</div>
+      <p>Ce code change à chaque inscription. Une IA ne peut pas le connaître à l'avance.</p>
+    </div>
+
+    <div class="form-group">
+      <label>Vidéo de présentation <span class="req">*</span></label>
+      <div class="upload-zone" id="uploadVideo">
+        <input type="file" id="fileVideo" accept="video/*"/>
+        <div class="icon">🎥</div>
+        <p>Filmez-vous en disant :<br/><strong style="color:#f5c518">"Je suis [Prénom Nom], livreur FANKÈ, mon code est [<span id="codeInVideo">----</span>]"</strong><br/><small>MP4 ou MOV — max 30 Mo</small></p>
+      </div>
+      <div id="videoNom" style="margin-top:.5rem;color:rgba(255,255,255,.6);font-size:.82rem"></div>
+    </div>
+
+    <div class="regles-box">
+      <h3 style="color:#ff6b6b;font-size:.95rem;margin-bottom:.8rem">⚠️ Règles anti-fraude FANKÈ</h3>
+      <div class="regle"><span class="regle-icon">🚫</span><span>Si vous fuyez avec une marchandise, votre <strong>caution est confisquée</strong> et vous êtes <strong>blacklisté publiquement</strong></span></div>
+      <div class="regle"><span class="regle-icon">👮</span><span>Votre parrain sera contacté. S'il ne coopère pas, son profil FANKÈ est aussi suspendu</span></div>
+      <div class="regle"><span class="regle-icon">📸</span><span>Vous devez <strong>photographier chaque livraison</strong> et soumettre la photo pour recevoir votre paiement</span></div>
+      <div class="regle"><span class="regle-icon">🔢</span><span>Le client vous donnera un <strong>code à 4 chiffres</strong> — sans ce code, pas de paiement</span></div>
+      <div class="regle"><span class="regle-icon">📍</span><span>Votre GPS est actif pendant les courses. L'itinéraire est enregistré</span></div>
+    </div>
+
+    <div class="form-group">
+      <label style="display:flex;align-items:flex-start;gap:.8rem;cursor:pointer">
+        <input type="checkbox" id="accepteRegles" style="margin-top:.2rem;accent-color:#f5c518;width:18px;height:18px"/>
+        <span style="color:rgba(255,255,255,.7);font-size:.85rem;line-height:1.5">J'ai lu et j'accepte les règles FANKÈ. Je comprends que la fraude entraîne la perte de ma caution et un signalement public.</span>
+      </label>
+    </div>
+
+    <div id="erreur3" class="error-msg"></div>
+    <button class="btn btn-secondary" onclick="allerEtape(2)">← Retour</button>
+    <button class="btn btn-primary" onclick="allerEtape(4)">Voir le récapitulatif →</button>
+  </div>
+
+  <!-- ═══ ÉTAPE 4 : Récap + Envoi ═══ -->
+  <div class="etape-panel" id="etape4">
+    <div class="etape-titre">📋 Récapitulatif</div>
+    <div class="etape-sous">Vérifiez vos informations avant d'envoyer</div>
+
+    <div id="recapContent" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem"></div>
+
+    <div class="caution-box" id="cautionBox">
+      <h3 style="color:#ffc107;font-size:1rem;margin-bottom:.5rem">💰 Caution à payer</h3>
+      <div class="caution-amount" id="cautionMontant">2 000 FCFA</div>
+      <p>La caution prouve votre engagement. Elle est <strong>100% remboursable</strong> si vous arrêtez proprement.</p>
+      <ul class="caution-steps">
+        <li>📱 Après envoi, vous recevrez un message WhatsApp avec les instructions de paiement (Mobile Money)</li>
+        <li>✅ Votre dossier sera activé dès réception de la caution</li>
+        <li>🔄 Caution remboursée si vous arrêtez sans litige actif</li>
+      </ul>
+    </div>
+
+    <div id="erreur4" class="error-msg"></div>
+    <button class="btn btn-secondary" onclick="allerEtape(3)">← Modifier</button>
+    <button class="btn btn-primary" id="btnSoumettre" onclick="soumettre()">🛵 Envoyer ma candidature</button>
+  </div>
+
+  <!-- SUCCÈS -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">🛵</div>
+    <h2>Candidature envoyée !</h2>
+    <p>Nous avons bien reçu votre dossier.</p>
+    <p>L'équipe FANKÈ va le vérifier sous <strong>24–48h</strong>.</p>
+    <div class="success-id" id="successId">LVR-XXXXXXXX</div>
+    <div class="next-steps">
+      <h3>📋 Prochaines étapes</h3>
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-text">Payez votre caution via Mobile Money (instructions sur WhatsApp)</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-text">L'équipe FANKÈ vérifie votre CNI et votre vidéo (24–48h)</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-text">Dossier approuvé → vous pouvez activer votre GPS et commencer</div>
+      </div>
+    </div>
+    <a href="livreur-dashboard.html" style="display:inline-block;margin-top:1.5rem;background:#f5c518;color:#1a1a2e;padding:.9rem 2rem;border-radius:10px;font-weight:700;text-decoration:none">
+      🗺️ Tableau de bord Livreur
+    </a>
+  </div>
+
+</div><!-- /form-container -->
+
+<script>
+const API_URL = typeof FANKE_CONFIG !== 'undefined' ? FANKE_CONFIG.VENDORS_API_URL : '';
+let vehiculeSelectionne = 'moto';
+let codeSecretGenere    = '';
+
+// ── Génération du code anti-IA ──
+function genererCode() {
+  codeSecretGenere = String(Math.floor(100000 + Math.random() * 900000));
+  document.getElementById('codeSecret').textContent    = codeSecretGenere;
+  document.getElementById('codeInVideo').textContent   = codeSecretGenere;
+}
+
+// ── Sélection du véhicule ──
+function selectionnerVehicule(el) {
+  document.querySelectorAll('.vehicule-option').forEach(v => v.classList.remove('selected'));
+  el.classList.add('selected');
+  vehiculeSelectionne = el.dataset.v;
+  const caution = vehiculeSelectionne === 'voiture' ? '5 000' : '2 000';
+  document.getElementById('cautionMontant').textContent = caution + ' FCFA';
+}
+
+// ── Upload CNI preview ──
+document.getElementById('fileCNI').addEventListener('change', function() {
+  if (this.files[0]) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = document.getElementById('previewCNI');
+      img.src = e.target.result;
+      img.style.display = 'block';
+      document.querySelector('#uploadCNI .icon').style.display = 'none';
+    };
+    reader.readAsDataURL(this.files[0]);
+  }
+});
+
+// ── Upload vidéo nom ──
+document.getElementById('fileVideo').addEventListener('change', function() {
+  if (this.files[0]) {
+    document.getElementById('videoNom').textContent = '📹 ' + this.files[0].name + ' (' + (this.files[0].size / 1024 / 1024).toFixed(1) + ' Mo)';
+  }
+});
+
+// ── Navigation entre étapes ──
+function allerEtape(num) {
+  const errId = 'erreur' + (num - 1);
+  const errEl = document.getElementById(errId);
+
+  // Validation
+  if (num === 2) {
+    const prenom    = document.getElementById('prenom').value.trim();
+    const nom       = document.getElementById('nom').value.trim();
+    const telephone = document.getElementById('telephone').value.trim();
+    const ville     = document.getElementById('ville').value;
+    const numeroCNI = document.getElementById('numeroCNI').value.trim();
+    const fileCNI   = document.getElementById('fileCNI').files[0];
+
+    if (!prenom || !nom || !telephone || !ville || !numeroCNI) {
+      afficherErreur('erreur1', 'Veuillez remplir tous les champs obligatoires.');
+      return;
+    }
+    if (!fileCNI) {
+      afficherErreur('erreur1', 'Veuillez uploader votre pièce d\'identité.');
+      return;
+    }
+    masquerErreur('erreur1');
+  }
+
+  if (num === 3) {
+    const plaque    = document.getElementById('plaque').value.trim();
+    const parrainNom = document.getElementById('parrainNom').value.trim();
+    const parrainTel = document.getElementById('parrainTel').value.trim();
+
+    if (!plaque || !parrainNom || !parrainTel) {
+      afficherErreur('erreur2', 'Veuillez remplir tous les champs obligatoires.');
+      return;
+    }
+    masquerErreur('erreur2');
+    genererCode();
+  }
+
+  if (num === 4) {
+    const fileVideo   = document.getElementById('fileVideo').files[0];
+    const accepte     = document.getElementById('accepteRegles').checked;
+
+    if (!fileVideo) {
+      afficherErreur('erreur3', 'Veuillez enregistrer votre vidéo de présentation.');
+      return;
+    }
+    if (!accepte) {
+      afficherErreur('erreur3', 'Vous devez accepter les règles FANKÈ pour continuer.');
+      return;
+    }
+    masquerErreur('erreur3');
+    genererRecap();
+  }
+
+  // Cacher tous les panneaux
+  document.querySelectorAll('.etape-panel').forEach(p => p.classList.remove('visible'));
+  document.getElementById('etape' + num).classList.add('visible');
+
+  // Mettre à jour les dots
+  for (let i = 1; i <= 4; i++) {
+    const dot  = document.getElementById('dot' + i);
+    dot.classList.remove('actif', 'fait');
+    if (i < num)      dot.classList.add('fait');
+    else if (i === num) dot.classList.add('actif');
+  }
+  for (let i = 1; i <= 3; i++) {
+    const line = document.getElementById('line' + i);
+    line.classList.toggle('fait', i < num);
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function afficherErreur(id, msg) {
+  const el = document.getElementById(id);
+  el.textContent = '⚠️ ' + msg;
+  el.classList.add('visible');
+}
+function masquerErreur(id) {
+  document.getElementById(id).classList.remove('visible');
+}
+
+// ── Récapitulatif ──
+function genererRecap() {
+  const caution = vehiculeSelectionne === 'voiture' ? 5000 : 2000;
+  document.getElementById('cautionMontant').textContent = caution.toLocaleString('fr-FR') + ' FCFA';
+
+  const vehiculeEmojis = { moto: '🛵', velo: '🚲', voiture: '🚗' };
+  const html = `
+    <table style="width:100%;border-collapse:collapse">
+      ${ligneRecap('👤 Prénom', document.getElementById('prenom').value)}
+      ${ligneRecap('👤 Nom', document.getElementById('nom').value)}
+      ${ligneRecap('📱 Téléphone', document.getElementById('telephone').value)}
+      ${ligneRecap('📧 Email', document.getElementById('email').value || '—')}
+      ${ligneRecap('🏙️ Ville', document.getElementById('ville').value)}
+      ${ligneRecap('🪪 N° CNI', document.getElementById('numeroCNI').value)}
+      ${ligneRecap(vehiculeEmojis[vehiculeSelectionne] + ' Véhicule', vehiculeSelectionne.charAt(0).toUpperCase() + vehiculeSelectionne.slice(1))}
+      ${ligneRecap('🔢 Plaque', document.getElementById('plaque').value)}
+      ${ligneRecap('🤝 Parrain', document.getElementById('parrainNom').value + ' · ' + document.getElementById('parrainTel').value)}
+      ${ligneRecap('🔐 Code CNI', codeSecretGenere)}
+    </table>`;
+  document.getElementById('recapContent').innerHTML = html;
+}
+
+function ligneRecap(label, val) {
+  return `<tr style="border-bottom:1px solid rgba(255,255,255,.06)">
+    <td style="padding:.6rem .5rem;color:rgba(255,255,255,.5);font-size:.82rem;white-space:nowrap">${label}</td>
+    <td style="padding:.6rem .5rem;color:#fff;font-size:.88rem;font-weight:600">${val}</td>
+  </tr>`;
+}
+
+// ── Soumission ──
+async function soumettre() {
+  const btn = document.getElementById('btnSoumettre');
+  btn.disabled = true;
+  btn.textContent = '⏳ Envoi en cours...';
+
+  try {
+    const payload = {
+      action:      'inscrire_livreur',
+      prenom:      document.getElementById('prenom').value.trim(),
+      nom:         document.getElementById('nom').value.trim(),
+      telephone:   document.getElementById('telephone').value.trim(),
+      email:       document.getElementById('email').value.trim(),
+      ville:       document.getElementById('ville').value,
+      numeroCNI:   document.getElementById('numeroCNI').value.trim(),
+      vehicule:    vehiculeSelectionne,
+      plaque:      document.getElementById('plaque').value.trim(),
+      parrainNom:  document.getElementById('parrainNom').value.trim(),
+      parrainTel:  document.getElementById('parrainTel').value.trim(),
+      codeCNI:     codeSecretGenere,
+    };
+
+    let id = 'LVR-' + Date.now();
+    let caution = vehiculeSelectionne === 'voiture' ? 5000 : 2000;
+
+    if (API_URL) {
+      try {
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const result = await resp.json();
+        if (result.id) id = result.id;
+        if (result.caution) caution = result.caution;
+        if (result.error) throw new Error(result.error);
+      } catch(apiErr) {
+        console.warn('API indisponible, sauvegarde locale.', apiErr.message);
+      }
+    }
+
+    // Envoyer message WhatsApp à FANKÈ
+    const msgWA = encodeURIComponent(
+      `🛵 *NOUVELLE CANDIDATURE LIVREUR*\n\n` +
+      `👤 *${payload.prenom} ${payload.nom}*\n` +
+      `📱 Tél : ${payload.telephone}\n` +
+      `🏙️ Ville : ${payload.ville}\n` +
+      `${vehiculeSelectionne === 'voiture' ? '🚗' : vehiculeSelectionne === 'velo' ? '🚲' : '🛵'} Véhicule : ${payload.vehicule} · Plaque : ${payload.plaque}\n` +
+      `🤝 Parrain : ${payload.parrainNom} (${payload.parrainTel})\n` +
+      `🪪 CNI : ${payload.numeroCNI}\n` +
+      `🔐 Code CNI : ${payload.codeCNI}\n` +
+      `💰 Caution : ${caution.toLocaleString('fr-FR')} FCFA\n` +
+      `🆔 ID : ${id}`
+    );
+    const waNum = typeof FANKE_CONFIG !== 'undefined' ? FANKE_CONFIG.WHATSAPP : '22955027132';
+    window.open(`https://wa.me/${waNum}?text=${msgWA}`, '_blank');
+
+    // Afficher succès
+    document.querySelectorAll('.etape-panel').forEach(p => p.classList.remove('visible'));
+    document.getElementById('etapeIndicator').style.display = 'none';
+    document.getElementById('successScreen').classList.add('visible');
+    document.getElementById('successId').textContent = id;
+
+  } catch(err) {
+    afficherErreur('erreur4', 'Erreur lors de l\'envoi : ' + err.message);
+    btn.disabled = false;
+    btn.textContent = '🛵 Envoyer ma candidature';
+  }
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', genererCode);
+</script>
+</body>
+</html>

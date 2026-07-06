@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Catalogue — FANKÈ | Produits Culinaires Locaux du Bénin</title>
+  <meta name="description" content="Parcourez le catalogue FANKÈ : épices, légumes, condiments, céréales, légumineuses, produits séchés et herbes aromatiques. Commandez via WhatsApp."/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">FANKÈ<span class="logo-dot"></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="about.html">À Propos</a></li>
+      <li><a href="catalog.html" class="active">Nos Produits</a></li>
+      <li><a href="vendeurs.html">Grossistes</a></li>
+      <li><a href="livraison.html">Livraison</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a href="affiliation.html" style="color:#f5c518;font-weight:700">💰 Affiliation</a>
+      <a href="recette-ia.html" style="color:#f5c518;font-weight:700;font-size:.85rem;text-decoration:none;display:flex;align-items:center;gap:.3rem">🧠 IA Recettes</a></li>
+      <li>
+        <a href="https://wa.me/22955027132" target="_blank" class="nav-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+      </li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-cart-btn" id="cartNavBtn" onclick="toggleCart()">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a href="https://wa.me/22955027132" target="_blank" class="btn-order">Commander</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>🛒 Mon Panier</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty" id="cartEmpty">
+      <div style="font-size:3rem;margin-bottom:1rem">🛒</div>
+      <p>Votre panier est vide</p>
+      <p style="font-size:.85rem;color:#999;margin-top:.5rem">Ajoutez des produits pour commander</p>
+    </div>
+    <div id="cartItems"></div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">0 FCFA</span>
+    </div>
+    <div class="cart-info">
+      <input type="text" id="cartName"    placeholder="Votre nom *"              class="cart-input"/>
+      <input type="text" id="cartPhone"   placeholder="Téléphone / WhatsApp *"   class="cart-input"/>
+      <input type="text" id="cartAddress" placeholder="Quartier / Ville de livraison" class="cart-input"/>
+    </div>
+    <button class="btn-wa-full" onclick="orderViaWhatsApp()">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Commander via WhatsApp
+    </button>
+    <button class="btn-clear-cart" onclick="clearCart()">Vider le panier</button>
+  </div>
+</div>
+
+<!-- MODAL PRODUIT -->
+<div class="modal-overlay" id="productModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-media" id="modalMedia"></div>
+    <div class="modal-content">
+      <div class="modal-meta">
+        <span class="modal-badge" id="modalBadge"></span>
+        <span class="modal-stock" id="modalStock"></span>
+      </div>
+      <h2 id="modalName"></h2>
+      <p id="modalDesc"></p>
+      <div class="modal-details">
+        <div class="modal-detail-row">
+          <strong>Origine</strong>
+          <span id="modalOrigin"></span>
+        </div>
+        <div class="modal-detail-row">
+          <strong>Conservation</strong>
+          <span id="modalConserv"></span>
+        </div>
+      </div>
+      <div class="modal-usages-section">
+        <h4>Utilisations</h4>
+        <div class="modal-usages" id="modalUsages"></div>
+      </div>
+      <!-- Options dynamiques Maison / Commerce générées par JS -->
+      <div id="modalOptions"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container">
+    <h1>Nos Produits</h1>
+    <p>Tous vos produits culinaires — épices, légumes, céréales, condiments, séchés & herbes</p>
+  </div>
+</div>
+
+<!-- CATALOG MAIN -->
+<section class="catalog-section">
+  <div class="container">
+
+    <!-- TOGGLE MODE -->
+    <div class="mode-toggle-wrap">
+      <div class="mode-toggle">
+        <button class="mode-btn active" data-mode="maison" onclick="setMode('maison',this)">
+          🏠 Usage Maison
+          <span class="mode-sub">¼ sac · ½ sac · 1 sac</span>
+        </button>
+        <button class="mode-btn" data-mode="commerce" onclick="setMode('commerce',this)">
+          🏪 Commerce & Revente
+          <span class="mode-sub">2 sacs · 3 sacs · 4 sacs…</span>
+        </button>
+      </div>
+      <div class="prix-maj">
+        📅 Prix mis à jour le : <strong id="prixMajDate"></strong>
+      </div>
+    </div>
+
+    <!-- BARRE DE RECHERCHE -->
+    <div class="search-bar-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Rechercher un produit… (piment, ail, gingembre…)"/>
+      <button class="search-clear" id="searchClear" title="Effacer">✕</button>
+    </div>
+
+    <div class="catalog-layout">
+
+      <!-- SIDEBAR FILTERS -->
+      <aside class="catalog-sidebar">
+        <div class="filter-box">
+          <h4>Catégories</h4>
+          <div class="filter-btns" id="categoryFilters">
+            <button class="filter-btn active" data-cat="all">🛒 Tous les produits</button>
+            <button class="filter-btn" data-cat="epices">🌶️ Épices & Piments</button>
+            <button class="filter-btn" data-cat="legumes">🥬 Légumes Frais</button>
+            <button class="filter-btn" data-cat="condiments">🫙 Condiments</button>
+            <button class="filter-btn" data-cat="cereales">🌾 Céréales & Farines</button>
+            <button class="filter-btn" data-cat="legumineuses">🥜 Légumineuses</button>
+            <button class="filter-btn" data-cat="seches">🐟 Séchés & Fumés</button>
+            <button class="filter-btn" data-cat="herbes">🌿 Herbes Aromatiques</button>
+          </div>
+        </div>
+        <div class="filter-box">
+          <h4>Prix max (FCFA/kg)</h4>
+          <div class="price-range">
+            <div class="price-labels">
+              <span>0</span><span id="priceMaxLabel">5 000</span>
+            </div>
+            <input type="range" id="priceRange" min="0" max="5000" value="5000" step="100" class="range-input"/>
+          </div>
+        </div>
+        <div class="filter-box">
+          <h4>Disponibilité</h4>
+          <label class="check-label">
+            <input type="checkbox" id="stockFilter" checked/> En stock seulement
+          </label>
+        </div>
+        <div class="filter-box sidebar-contact">
+          <p>Une question ?</p>
+          <a href="https://wa.me/22955027132" target="_blank" class="btn-wa-sm">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Nous écrire
+          </a>
+        </div>
+      </aside>
+
+      <!-- PRODUCTS GRID -->
+      <div class="catalog-main">
+        <div class="catalog-topbar">
+          <span id="productCount">5 produits</span>
+          <div class="sort-wrap">
+            <label>Trier par :</label>
+            <select id="sortSelect" class="sort-select">
+              <option value="default">Par défaut</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+              <option value="name">Nom A–Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMMANDE PERSONNALISÉE -->
+<section class="custom-order-section">
+  <div class="container">
+    <div class="custom-order-box">
+      <div class="co-left slide-left">
+        <div class="co-icon">🔍</div>
+        <h2>Vous ne trouvez pas ce que vous cherchez ?</h2>
+        <p>Décrivez le produit que vous souhaitez — épice, légume, ingrédient local — et nous vous répondons en moins de 5 minutes sur WhatsApp.</p>
+        <ul class="co-promises">
+          <li>✅ Toutes les épices et légumes locaux du Bénin</li>
+          <li>✅ Vente en gros et au détail</li>
+          <li>✅ Réponse garantie sous 5 minutes</li>
+          <li>✅ Livraison dans tout le Bénin</li>
+        </ul>
+      </div>
+      <div class="co-right slide-right">
+        <div class="co-form-card">
+          <h3>📝 Décrire ma commande</h3>
+          <div class="co-form">
+            <div class="co-field">
+              <label>Produit recherché *</label>
+              <input type="text" id="coProduit" placeholder="Ex : Poivre noir, Curcuma, Gombo séché…"/>
+            </div>
+            <div class="co-field">
+              <label>Quantité souhaitée *</label>
+              <input type="text" id="coQuantite" placeholder="Ex : 2 sacs, ½ sac, 5 kg…"/>
+            </div>
+            <div class="co-field">
+              <label>Usage</label>
+              <div class="co-usage-btns">
+                <button class="co-usage-btn active" onclick="selectUsage(this,'🏠 Usage Maison')">🏠 Maison</button>
+                <button class="co-usage-btn" onclick="selectUsage(this,'🏪 Commerce & Revente')">🏪 Commerce</button>
+              </div>
+            </div>
+            <div class="co-field">
+              <label>Détails supplémentaires</label>
+              <textarea id="coDetails" rows="3" placeholder="Qualité souhaitée, fréquence de commande, zone de livraison…"></textarea>
+            </div>
+            <div class="co-field">
+              <label>Votre nom *</label>
+              <input type="text" id="coNom" placeholder="Votre prénom et nom"/>
+            </div>
+            <button class="co-submit" onclick="envoyerCommandePerso()">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Envoyer sur WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">FANKÈ</div>
+        <p class="footer-slogan">La qualité qui parle d'elle-même</p>
+        <p class="footer-desc">Épices locales premium — Bénin.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="about.html">À Propos</a></li>
+          <li><a href="catalog.html">Catalogue</a></li>
+          <li><a href="livraison.html">Livraison</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Produits</h4>
+        <ul>
+          <li><a href="catalog.html">Piment rouge</a></li>
+          <li><a href="catalog.html">Ail local</a></li>
+          <li><a href="catalog.html">Oignon</a></li>
+          <li><a href="catalog.html">Gingembre</a></li>
+          <li><a href="catalog.html">Tomate séchée</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>+229 55 02 71 32</p>
+        <p>WhatsApp 7j/7</p>
+        <p>Cotonou, Bénin</p>
+        <a href="https://wa.me/22955027132" target="_blank" class="footer-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Nous contacter
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 FANKÈ. Tous droits réservés. Fondé par Godfry Yeye — Bénin.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<button class="back-to-top" id="backToTop" title="Retour en haut">↑</button>
+
+<!-- Supabase CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="fanke-config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="products.js"></script>
+<script src="app.js"></script>
+<script>
+  // Sauvegarder le code affilié si présent dans l'URL
+  (function() {
+    const ref = new URLSearchParams(window.location.search).get('ref');
+    if (ref) { try { localStorage.setItem('fanke_ref', ref); } catch(e) {} }
+  })();
+
+  /* ── État ── */
+  let activeCategory = 'all';
+  let maxPrice       = 200000;
+  let stockOnly      = true;
+  let sortMode       = 'default';
+  let currentMode    = 'maison'; // 'maison' | 'commerce'
+
+  const cardFraction = {};
+  const cardSacs     = {};
+
+  /* ── Charger produits depuis Supabase (avec fallback statique) ── */
+  async function chargerProduits() {
+    try {
+      const data = await getProduits();
+      if (data && data.length > 0) {
+        // Convertir format Supabase → format PRODUCTS attendu par app.js
+        window.PRODUCTS = data.map(p => ({
+          id:           p.id,
+          name:         p.nom,
+          image:        p.image || `images/produits/${p.nom.toLowerCase().replace(/\s+/g,'-')}.jpg`,
+          gallery:      p.galerie || [p.image],
+          emoji:        p.emoji  || '📦',
+          badge:        p.badge,
+          category:     p.categorie,
+          stock:        p.stock,
+          prixSac:      p.prix_sac,
+          price:        p.prix_sac,
+          desc:         p.description,
+          descLong:     p.desc_longue,
+          origin:       p.origine,
+          conservation: p.conservation,
+          usages:       p.usages || [],
+          tags:         p.tags   || [],
+        }));
+        console.log(`✅ Supabase — ${window.PRODUCTS.length} produits chargés`);
+      } else {
+        console.warn('⚠️ Supabase vide — fallback données statiques');
+      }
+    } catch(e) {
+      console.warn('⚠️ Supabase indisponible — fallback données statiques:', e.message);
+    }
+    // Initialiser après chargement
+    PRODUCTS.forEach(p => { cardFraction[p.id] = 1; cardSacs[p.id] = 2; });
+    renderProducts();
+    document.getElementById('prixMajDate').textContent = new Date().toLocaleDateString('fr-FR');
+  }
+
+  /* ── Afficher la date de mise à jour ── */
+  document.getElementById('prixMajDate').textContent = typeof PRIX_MAJ !== 'undefined' ? PRIX_MAJ : '—';
+
+  /* ── Basculer mode Maison / Commerce ── */
+  function setMode(mode, btn) {
+    currentMode = mode;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts();
+  }
+
+  /* ── Filtrage & tri ── */
+  function getFiltered() {
+    const q = (window.searchQuery || '').toLowerCase();
+    let list = PRODUCTS.filter(p => {
+      if (activeCategory !== 'all' && p.category !== activeCategory) return false;
+      if (stockOnly && p.stock === 0) return false;
+      if (p.prixSac > maxPrice) return false;
+      if (q && !p.name.toLowerCase().includes(q) && !p.desc.toLowerCase().includes(q)
+             && !(p.tags||[]).some(t => t.toLowerCase().includes(q))) return false;
+      return true;
+    });
+    if (sortMode === 'price-asc')  list.sort((a,b) => a.prixSac - b.prixSac);
+    if (sortMode === 'price-desc') list.sort((a,b) => b.prixSac - a.prixSac);
+    if (sortMode === 'name')       list.sort((a,b) => a.name.localeCompare(b.name));
+    return list;
+  }
+
+  /* ── Rendu carte en mode MAISON ── */
+  function renderMaisonOptions(p) {
+    const f = cardFraction[p.id] || 1;
+    const options = [
+      { label: '¼ sac', value: 0.25, price: Math.round(p.prixSac * 0.25) },
+      { label: '½ sac', value: 0.5,  price: Math.round(p.prixSac * 0.5)  },
+      { label: '1 sac', value: 1,    price: p.prixSac                      },
+    ];
+    return `
+      <div class="maison-options" id="maison-${p.id}">
+        ${options.map(o => `
+          <button class="fraction-btn ${o.value === f ? 'active' : ''}"
+            onclick="selectFraction(${p.id}, ${o.value})">
+            <span class="fb-label">${o.label}</span>
+            <span class="fb-price">${o.price.toLocaleString('fr-FR')} FCFA</span>
+          </button>`).join('')}
+      </div>
+      <div class="selected-price" id="selPrice-${p.id}">
+        <span class="price-main">${Math.round(p.prixSac * f).toLocaleString('fr-FR')} FCFA</span>
+        <span class="price-unit"> — ${f === 0.25 ? '¼ sac' : f === 0.5 ? '½ sac' : '1 sac'}</span>
+      </div>
+      <button class="btn-add-full ${p.stock===0?'disabled':''}"
+        onclick="${p.stock>0?`addToCart(${p.id},'maison',cardFraction[${p.id}])`:'void(0)'}"
+        ${p.stock===0?'disabled':''}>
+        ${p.stock>0?'🛒 Ajouter au panier':'Indisponible'}
+      </button>`;
+  }
+
+  /* ── Rendu carte en mode COMMERCE ── */
+  function renderCommerceOptions(p) {
+    const nb = cardSacs[p.id] || 2;
+    const total = p.prixSac * nb;
+    return `
+      <div class="commerce-options">
+        <div class="commerce-label">Prix 1 sac : <strong>${p.prixSac.toLocaleString('fr-FR')} FCFA</strong></div>
+        <div class="sac-counter">
+          <button class="sac-btn" onclick="changeSacs(${p.id},-1)">−</button>
+          <div class="sac-display">
+            <span class="sac-num" id="sacNum-${p.id}">${nb}</span>
+            <span class="sac-text">sacs</span>
+          </div>
+          <button class="sac-btn" onclick="changeSacs(${p.id},1)">+</button>
+        </div>
+        <div class="sac-total" id="sacTotal-${p.id}">
+          Total : <strong>${total.toLocaleString('fr-FR')} FCFA</strong>
+        </div>
+      </div>
+      <button class="btn-add-full commerce-add ${p.stock===0?'disabled':''}"
+        onclick="${p.stock>0?`addToCart(${p.id},'commerce',cardSacs[${p.id}])`:'void(0)'}"
+        ${p.stock===0?'disabled':''}>
+        ${p.stock>0?'🛒 Ajouter au panier':'Indisponible'}
+      </button>`;
+  }
+
+  /* ── Rendu principal ── */
+  function renderProducts() {
+    const list = getFiltered();
+    const grid = document.getElementById('productsGrid');
+    document.getElementById('productCount').textContent = `${list.length} produit${list.length > 1 ? 's' : ''}`;
+
+    if (list.length === 0) {
+      grid.innerHTML = '<div class="no-products"><div style="font-size:3rem">🔍</div><p>Aucun produit trouvé</p></div>';
+      return;
+    }
+
+    grid.innerHTML = list.map(p => {
+      const mediaHtml = p.image
+        ? `<img src="${p.image}" alt="${p.name}" class="pcf-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+        : '';
+      const emojiHtml = `<div class="pcf-emoji-fb" style="${p.image?'display:none':''}">${p.emoji}</div>`;
+
+      return `
+      <div class="product-card-full">
+        <div class="pcf-media">${mediaHtml}${emojiHtml}</div>
+        <div class="pcf-top" style="padding:.75rem .9rem .3rem">
+          ${p.badge ? `<span class="pcf-badge">${p.badge}</span>` : ''}
+          <span class="pcf-stock ${p.stock > 0 ? 'in' : 'out'}">${p.stock > 0 ? '● En stock' : '● Rupture'}</span>
+        </div>
+        <div class="pcf-body">
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <div class="pcf-tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
+        </div>
+        <div class="pcf-footer">
+          ${currentMode === 'maison' ? renderMaisonOptions(p) : renderCommerceOptions(p)}
+          <button class="btn-details" onclick="openModal(${p.id})" style="margin-top:.5rem">Voir les détails →</button>
+          <a href="https://wa.me/22955027132?text=${encodeURIComponent(`Bonjour FANKÈ ! Je souhaite commander : ${p.name}. Prix sac : ${p.prixSac.toLocaleString('fr-FR')} FCFA`)}"
+             target="_blank" class="btn-wa-product">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Commander direct
+          </a>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  /* ── Changer fraction (maison) ── */
+  function selectFraction(id, fraction) {
+    cardFraction[id] = fraction;
+    const p = PRODUCTS.find(p => p.id === id);
+    // Mettre à jour les boutons
+    document.querySelectorAll(`#maison-${id} .fraction-btn`).forEach(btn => {
+      btn.classList.toggle('active', parseFloat(btn.querySelector('.fb-price').dataset?.fraction) === fraction);
+    });
+    document.querySelectorAll(`#maison-${id} .fraction-btn`).forEach(btn => {
+      const val = [0.25,0.5,1][[...document.querySelectorAll(`#maison-${id} .fraction-btn`)].indexOf(btn)];
+      btn.classList.toggle('active', val === fraction);
+    });
+    // Mettre à jour le prix sélectionné
+    const priceEl = document.getElementById(`selPrice-${id}`);
+    if (priceEl && p) {
+      const label = fraction===0.25?'¼ sac':fraction===0.5?'½ sac':'1 sac';
+      priceEl.innerHTML = `<span class="price-main">${Math.round(p.prixSac*fraction).toLocaleString('fr-FR')} FCFA</span><span class="price-unit"> — ${label}</span>`;
+    }
+  }
+
+  /* ── Changer nombre de sacs (commerce) ── */
+  function changeSacs(id, delta) {
+    cardSacs[id] = Math.max(2, (cardSacs[id] || 2) + delta);
+    const p     = PRODUCTS.find(p => p.id === id);
+    const numEl = document.getElementById(`sacNum-${id}`);
+    const totEl = document.getElementById(`sacTotal-${id}`);
+    if (numEl) numEl.textContent = cardSacs[id];
+    if (totEl && p) totEl.innerHTML = `Total : <strong>${(p.prixSac * cardSacs[id]).toLocaleString('fr-FR')} FCFA</strong>`;
+  }
+
+  /* ── Filtres ── */
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCategory = btn.dataset.cat;
+      renderProducts();
+    });
+  });
+  document.getElementById('priceRange').addEventListener('input', function() {
+    maxPrice = +this.value;
+    document.getElementById('priceMaxLabel').textContent = (+this.value).toLocaleString('fr-FR');
+    renderProducts();
+  });
+  document.getElementById('stockFilter').addEventListener('change', function() {
+    stockOnly = this.checked;
+    renderProducts();
+  });
+  document.getElementById('sortSelect').addEventListener('change', function() {
+    sortMode = this.value;
+    renderProducts();
+  });
+
+  // Adapter le filtre prix au max actuel
+  document.getElementById('priceRange').max   = 200000;
+  document.getElementById('priceRange').value = 200000;
+  document.getElementById('priceMaxLabel').textContent = '200 000';
+
+  // Charger depuis Supabase (avec fallback statique automatique)
+  chargerProduits();
+</script>
+</body>
+</html>

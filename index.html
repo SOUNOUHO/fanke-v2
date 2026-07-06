@@ -1,0 +1,450 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FANKÈ — Produits Culinaires Locaux du Bénin | Livraison Cotonou</title>
+  <meta name="description" content="FANKÈ vous livre tous vos produits culinaires : épices, légumes, céréales, condiments, herbes et produits séchés du Bénin. Commande via WhatsApp."/>
+  <meta name="keywords" content="épices Bénin, légumes locaux, céréales, condiments, gari, haricot, piment, ail, gingembre, livraison Cotonou, FANKÈ"/>
+  <meta property="og:title" content="FANKÈ — Marketplace Culinaire du Bénin"/>
+  <meta property="og:description" content="Épices, légumes, céréales et condiments du Bénin livrés chez vous. Commandez via WhatsApp. Grossistes, affiliés et livreurs bienvenus."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://fankeepiceadomicile.fankeepiceadomicile.workers.dev/"/>
+  <meta property="og:image" content="https://fankeepiceadomicile.fankeepiceadomicile.workers.dev/og-image.jpg"/>
+  <meta property="og:locale" content="fr_BJ"/>
+  <meta property="og:site_name" content="FANKÈ"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="FANKÈ — Marketplace Culinaire du Bénin"/>
+  <meta name="twitter:description" content="Épices, légumes et condiments du Bénin livrés chez vous via WhatsApp."/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">FANKÈ<span class="logo-dot"></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Accueil</a></li>
+      <li><a href="about.html">À Propos</a></li>
+      <li><a href="catalog.html">Nos Produits</a></li>
+      <li><a href="vendeurs.html">Grossistes</a></li>
+      <li><a href="livraison.html">Livraison</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a href="affiliation.html" style="color:#f5c518;font-weight:700">💰 Affiliation</a>
+      <a href="recette-ia.html" style="color:#f5c518;font-weight:700;font-size:.85rem;text-decoration:none;display:flex;align-items:center;gap:.3rem">🧠 IA Recettes</a></li>
+      <li>
+        <a href="https://wa.me/22955027132" target="_blank" class="nav-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+      </li>
+    </ul>
+    <div class="nav-right">
+      <a href="catalog.html" class="nav-cart-btn" id="cartNavBtn">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <a href="catalog.html" class="btn-order">Commander</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-home">
+  <div class="hero-home-inner">
+    <div class="hero-home-content">
+      <div class="hero-tag slide-up">🛒 Plateforme Culinaire Locale — Bénin</div>
+      <h1 class="slide-up delay-1">Tous Vos Produits<br/><span class="text-red">Culinaires Locaux !</span></h1>
+      <p class="slide-up delay-2">Épices, légumes, céréales, condiments, herbes aromatiques et produits séchés du Bénin. Frais, authentiques, livrés rapidement chez vous.</p>
+      <div class="hero-btns slide-up delay-3">
+        <a href="catalog.html" class="btn-primary-lg">Voir le Catalogue</a>
+        <a href="https://wa.me/22955027132" target="_blank" class="btn-wa-lg">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Commander via WhatsApp
+        </a>
+      </div>
+      <div class="hero-stats slide-up delay-4">
+        <div class="hstat"><span class="hstat-n" data-target="300" data-suffix="+">300+</span><span class="hstat-l">Clients satisfaits</span></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><span class="hstat-n" data-target="25" data-suffix="+">25+</span><span class="hstat-l">Produits disponibles</span></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><span class="hstat-n">7j/7</span><span class="hstat-l">Support WhatsApp</span></div>
+      </div>
+    </div>
+    <div class="hero-home-visual">
+      <div class="hero-card-stack">
+        <div class="hcard hcard-1">
+          <span class="hcard-emoji">🌶️</span>
+          <div><strong>Piment Rouge</strong><span>3 500 FCFA/kg</span></div>
+          <span class="hcard-badge">Bestseller</span>
+        </div>
+        <div class="hcard hcard-2">
+          <span class="hcard-emoji">🧄</span>
+          <div><strong>Ail Blanc</strong><span>2 500 FCFA/kg</span></div>
+        </div>
+        <div class="hcard hcard-3">
+          <span class="hcard-emoji">🧅</span>
+          <div><strong>Oignon Frais</strong><span>1 800 FCFA/kg</span></div>
+        </div>
+        <div class="hcard-delivery">
+          <span>🚚</span> Livraison rapide — Cotonou & villes du Bénin
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUITS VEDETTES — juste après le héro -->
+<section class="featured-section" id="produits">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div class="section-tag">📦 Mis à jour chaque semaine</div>
+      <h2>Nos Produits du Moment</h2>
+      <p>Épices & légumes locaux sélectionnés directement auprès des producteurs béninois</p>
+    </div>
+    <div class="feat-grid" id="featGrid"></div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <a href="catalog.html" class="btn-primary-lg">Voir le catalogue complet →</a>
+    </div>
+  </div>
+</section>
+
+<!-- GROS & DÉTAIL -->
+<section class="gros-detail-section">
+  <div class="container">
+    <div class="gd-header fade-in">
+      <div class="section-tag">Comment acheter chez FANKÈ ?</div>
+      <h2>Vente en Gros & en Détail</h2>
+      <p>Que vous cuisiniez pour votre famille ou que vous revendiez, nous avons la formule pour vous</p>
+    </div>
+    <div class="gd-grid">
+      <div class="gd-card slide-left">
+        <div class="gd-icon">🏠</div>
+        <div class="gd-tag">Pour les particuliers</div>
+        <h3>Vente au Détail</h3>
+        <p>Achetez la quantité exacte dont vous avez besoin pour votre cuisine quotidienne.</p>
+        <ul class="gd-list">
+          <li>✅ ¼ de sac — petite quantité</li>
+          <li>✅ ½ sac — quantité moyenne</li>
+          <li>✅ 1 sac complet</li>
+        </ul>
+        <div class="gd-example">
+          Ex : ¼ sac de piment = <strong>5 750 FCFA</strong>
+        </div>
+        <a href="catalog.html" class="gd-btn">Commander au détail →</a>
+      </div>
+      <div class="gd-divider">
+        <span>OU</span>
+      </div>
+      <div class="gd-card gd-card-commerce slide-right">
+        <div class="gd-icon">🏪</div>
+        <div class="gd-tag gd-tag-commerce">Pour les revendeurs</div>
+        <h3>Vente en Gros</h3>
+        <p>Approvisionnez votre commerce ou revendez avec une belle marge. Prix de gros avantageux.</p>
+        <ul class="gd-list">
+          <li>✅ 2 sacs minimum</li>
+          <li>✅ 3, 4, 5, 6 sacs… illimité</li>
+          <li>✅ Prix par sac complet</li>
+        </ul>
+        <div class="gd-example">
+          Ex : 5 sacs de piment = <strong>115 000 FCFA</strong>
+        </div>
+        <a href="catalog.html" class="gd-btn gd-btn-commerce">Commander en gros →</a>
+      </div>
+    </div>
+    <div class="gd-note fade-in">
+      📅 Les prix sont mis à jour <strong>chaque semaine</strong> selon le marché · 📦 Livraison partout au Bénin · 💬 WhatsApp 7j/7
+    </div>
+  </div>
+</section>
+
+<!-- WHY FANKÈ -->
+<section class="why-section">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div class="section-tag">Pourquoi FANKÈ ?</div>
+      <h2>Qualité, Sécurité & Rapidité</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card slide-up delay-1">
+        <div class="why-icon">✅</div>
+        <h3>Qualité Garantie</h3>
+        <p>Chaque produit est sélectionné, trié, séché et conditionné pour garantir une qualité irréprochable.</p>
+      </div>
+      <div class="why-card slide-up delay-2">
+        <div class="why-icon">🚚</div>
+        <h3>Livraison Rapide</h3>
+        <p>Livraison à domicile ou au bureau à Cotonou et dans les grandes villes du Bénin.</p>
+      </div>
+      <div class="why-card slide-up delay-3">
+        <div class="why-icon">🔒</div>
+        <h3>Paiement Sécurisé</h3>
+        <p>MTN Money, Moov ou paiement à la livraison. Vos transactions sont 100% sécurisées.</p>
+      </div>
+      <div class="why-card slide-up delay-4">
+        <div class="why-icon">💬</div>
+        <h3>Support 7j/7</h3>
+        <p>Notre équipe est disponible sur WhatsApp 7 jours sur 7 pour répondre à vos questions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div class="section-tag">Comment ça marche ?</div>
+      <h2>Commander en 3 Étapes Simples</h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-step slide-up delay-1">
+        <div class="how-num">01</div>
+        <div class="how-icon">🛒</div>
+        <h3>Choisissez vos Produits</h3>
+        <p>Parcourez notre catalogue, sélectionnez vos épices et ajoutez-les au panier avec la quantité souhaitée.</p>
+      </div>
+      <div class="how-arrow">→</div>
+      <div class="how-step slide-up delay-2">
+        <div class="how-num">02</div>
+        <div class="how-icon">📱</div>
+        <h3>Contactez via WhatsApp</h3>
+        <p>Envoyez votre commande directement via WhatsApp. Nous confirmons sous 5 minutes.</p>
+      </div>
+      <div class="how-arrow">→</div>
+      <div class="how-step slide-up delay-3">
+        <div class="how-num">03</div>
+        <div class="how-icon">🎁</div>
+        <h3>Recevez votre Commande</h3>
+        <p>Livraison à domicile ou point de retrait. Paiement à la livraison ou Mobile Money.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div class="section-tag">Témoignages</div>
+      <h2>Ce que disent nos clients</h2>
+      <p>Plus de 300 familles et restaurants nous font confiance chaque mois</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card slide-up delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Le piment rouge de FANKÈ est d'une qualité exceptionnelle ! Bien séché, bien parfumé, exactement comme on l'aime. La livraison était rapide et l'emballage soigné. Je recommande !"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AM</div>
+          <div>
+            <div class="testi-name">Adèle M.</div>
+            <div class="testi-loc">Ménagère · Cotonou</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card slide-up delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Grâce à FANKÈ, je m'approvisionne en épices sans me déplacer au marché. L'ail est toujours frais, les prix sont corrects et Godfry répond très vite sur WhatsApp. Excellent service !"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">KB</div>
+          <div>
+            <div class="testi-name">Koffi B.</div>
+            <div class="testi-loc">Restaurateur · Porto-Novo</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card slide-up delay-3">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"J'ai commandé 5 kg de gingembre pour mon activité de jus. Produit frais, livré le jour même ! Le prix au kilo est vraiment compétitif. Je passe commande chaque semaine désormais."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">FS</div>
+          <div>
+            <div class="testi-name">Fatou S.</div>
+            <div class="testi-loc">Entrepreneur · Cotonou</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div class="section-tag">Questions Fréquentes</div>
+      <h2>Vous avez des questions ?</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question">Quelle est votre zone de livraison ?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Nous livrons principalement à Cotonou et ses environs (Calavi, Akpakpa, Fidjrossè…). Nous livrons également dans les grandes villes du Bénin (Porto-Novo, Parakou, Abomey-Calavi) sur demande. Contactez-nous sur WhatsApp pour les délais selon votre zone.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Quel est le délai de livraison ?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">À Cotonou : livraison le jour même ou sous 24h selon l'heure de commande. Pour les autres villes : 1 à 3 jours. Nous confirmons toujours le délai exact sur WhatsApp après réception de votre commande.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Comment payer ma commande ?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Nous acceptons : le paiement à la livraison (cash), MTN Mobile Money, et Moov Money. Aucun paiement en avance n'est requis pour les commandes standard. Pour les grosses commandes (10 kg et plus), un acompte peut être demandé.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Quelle est la quantité minimale de commande ?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Il n'y a pas de minimum strict. Vous pouvez commander dès 500g. Cependant, pour les petites quantités (moins de 1 kg), les frais de livraison peuvent s'appliquer. Les commandes de 5 kg et plus bénéficient souvent de tarifs préférentiels.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Vos produits sont-ils 100% naturels ?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Oui, absolument. Tous nos produits sont sourcés directement chez des producteurs béninois. Aucun conservateur, aucun additif. Le séchage est effectué naturellement au soleil. Ce que vous recevez, c'est la nature brute, bien triée et bien conditionnée.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Comment passer une commande ?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Très simple ! Ajoutez vos produits au panier sur cette page, puis cliquez "Commander via WhatsApp". Votre commande sera envoyée automatiquement avec tous les détails. Vous pouvez aussi nous écrire directement sur WhatsApp au +229 55 02 71 32.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-inner">
+      <div>
+        <h2>Prêt à commander ?</h2>
+        <p>Contactez-nous maintenant et recevez vos épices rapidement.</p>
+      </div>
+      <div class="cta-btns">
+        <a href="catalog.html" class="btn-primary-lg">Voir le Catalogue</a>
+        <a href="https://wa.me/22955027132" target="_blank" class="btn-wa-lg">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">FANKÈ</div>
+        <p class="footer-slogan">La qualité qui parle d'elle-même</p>
+        <p class="footer-desc">Épices locales premium & hub digital des commerçants béninois.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="about.html">À Propos</a></li>
+          <li><a href="catalog.html">Catalogue</a></li>
+          <li><a href="vendeurs.html">Grossistes</a></li>
+          <li><a href="affiliation.html">Affiliation</a>
+      <a href="recette-ia.html" style="color:#f5c518;font-weight:700;font-size:.85rem;text-decoration:none;display:flex;align-items:center;gap:.3rem">🧠 IA Recettes</a></li>
+          <li><a href="livraison.html">Livraison</a></li>
+          <li><a href="suivi-livraison.html">🚴 Suivre ma commande</a></li>
+          <li><a href="cgu.html">CGU & Confidentialité</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Produits</h4>
+        <ul>
+          <li><a href="catalog.html">Piment rouge</a></li>
+          <li><a href="catalog.html">Ail local</a></li>
+          <li><a href="catalog.html">Oignon frais</a></li>
+          <li><a href="catalog.html">Gingembre</a></li>
+          <li><a href="catalog.html">Tomate séchée</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>+229 55 02 71 32</p>
+        <p>WhatsApp 7j/7</p>
+        <p>Cotonou, Bénin</p>
+        <a href="https://wa.me/22955027132" target="_blank" class="footer-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Nous contacter
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 FANKÈ. Tous droits réservés. Fondé par Godfry Yeye — Bénin. · <a href="cgu.html" style="color:rgba(255,255,255,.5)">CGU</a></div>
+  </div>
+</footer>
+
+<!-- TOAST & BACK TO TOP -->
+<div class="toast" id="toast"></div>
+<button class="back-to-top" id="backToTop" title="Retour en haut">↑</button>
+
+<!-- Supabase CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="fanke-config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="products.js"></script>
+<script src="app.js"></script>
+<script>
+  // ── Affichage des produits sur la page d'accueil ──
+  const grid = document.getElementById('featGrid');
+  if (grid && typeof PRODUCTS !== 'undefined') {
+    PRODUCTS.forEach((p, i) => {
+      const delay = (i % 4) + 1;
+
+      // Créer la carte via DOM (évite les problèmes de quotes dans innerHTML)
+      const card = document.createElement('div');
+      card.className = 'feat-card slide-up delay-' + delay;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'feat-img-wrap';
+
+      if (p.image) {
+        const img = document.createElement('img');
+        img.src = p.image;
+        img.alt = p.name;
+        img.className = 'feat-photo';
+        img.onerror = function() {
+          const fb = document.createElement('div');
+          fb.className = 'feat-emoji-fb';
+          fb.textContent = p.emoji;
+          this.parentNode.replaceChild(fb, this);
+        };
+        wrap.appendChild(img);
+      } else {
+        const fb = document.createElement('div');
+        fb.className = 'feat-emoji-fb';
+        fb.textContent = p.emoji;
+        wrap.appendChild(fb);
+      }
+
+      const info = document.createElement('div');
+      info.className = 'feat-info';
+      const h3 = document.createElement('h3');
+      h3.textContent = p.name;
+      info.appendChild(h3);
+
+      card.appendChild(wrap);
+      card.appendChild(info);
+      grid.appendChild(card);
+    });
+  }
+</script>
+
+<!-- ══ BANNIÈRE AFFILIATION ACCUEIL ══ -->
+<div style="background:#f5c518;padding:1.2rem 1rem;text-align:center">
+  <div style="max-width:700px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap">
+    <span style="font-size:1.5rem">💰</span>
+    <span style="font-weight:700;font-size:1rem;color:#1a1a2e">
+      Revendez nos produits et gagnez des commissions — Système de crédit disponible !
+    </span>
+    <a href="affiliation.html" style="background:#1a1a2e;color:#f5c518;padding:.6rem 1.5rem;border-radius:8px;font-weight:700;text-decoration:none;font-size:.9rem;white-space:nowrap">
+      Devenir Affilié →
+    </a>
+      <a href="recette-ia.html" style="color:#f5c518;font-weight:700;font-size:.85rem;text-decoration:none;display:flex;align-items:center;gap:.3rem">🧠 IA Recettes</a>
+  </div>
+</div>
+
+</body>
+</html>
+

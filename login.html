@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FANKÈ — Connexion</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(232,115,10,.08), transparent 50%),
+        radial-gradient(circle at 85% 80%, rgba(214,40,40,.06), transparent 50%),
+        var(--cream);
+      padding: 2rem 1rem;
+    }
+
+    .auth-box {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 24px 70px rgba(26,10,0,.1);
+      overflow: hidden;
+    }
+
+    .auth-header {
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      padding: 2rem 2rem 1.6rem;
+      text-align: center;
+    }
+
+    .auth-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: .02em;
+    }
+
+    .auth-logo .logo-dot { color: var(--orange); }
+
+    .auth-tagline {
+      color: rgba(255,255,255,.8);
+      font-size: .82rem;
+      margin-top: .35rem;
+    }
+
+    .auth-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 1rem;
+      text-align: center;
+      font-weight: 600;
+      font-size: .9rem;
+      color: var(--text3);
+      cursor: pointer;
+      background: var(--cream);
+      border: none;
+      font-family: 'Inter', sans-serif;
+      transition: all .2s;
+      position: relative;
+    }
+
+    .auth-tab.active {
+      background: #fff;
+      color: var(--red);
+    }
+
+    .auth-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--red);
+    }
+
+    .auth-body { padding: 1.8rem 2rem 2rem; }
+
+    .auth-form { display: none; flex-direction: column; gap: 1rem; }
+    .auth-form.active { display: flex; }
+
+    .form-group label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: .35rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: .7rem .9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: .9rem;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      outline: none;
+      transition: border-color .2s;
+      box-sizing: border-box;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--red);
+      background: #fff;
+    }
+
+    .btn-auth-submit {
+      width: 100%;
+      padding: .85rem;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: .95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s;
+      margin-top: .4rem;
+    }
+
+    .btn-auth-submit:hover { background: var(--red-dark); }
+    .btn-auth-submit:disabled { opacity: .6; cursor: not-allowed; }
+
+    .auth-msg {
+      font-size: .82rem;
+      padding: .65rem .85rem;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .auth-msg.error { background: rgba(214,40,40,.08); color: var(--red-dark); display: block; }
+    .auth-msg.success { background: rgba(37,211,102,.1); color: #1a7a45; display: block; }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .6rem;
+    }
+
+    .role-option {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: .65rem .5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all .15s;
+      font-size: .78rem;
+      color: var(--text2);
+      background: var(--cream);
+    }
+
+    .role-option.selected {
+      border-color: var(--red);
+      background: var(--red-light);
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .role-option .remoji { font-size: 1.3rem; display: block; margin-bottom: .2rem; }
+
+    .auth-footer-link {
+      text-align: center;
+      font-size: .8rem;
+      color: var(--text3);
+      margin-top: 1.2rem;
+    }
+
+    .auth-footer-link a { color: var(--red); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<div class="auth-page">
+  <div class="auth-box">
+    <div class="auth-header">
+      <div class="auth-logo">FANKÈ<span class="logo-dot">.</span></div>
+      <div class="auth-tagline">Connectez-vous à votre marché digital</div>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Connexion</button>
+      <button class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Inscription</button>
+    </div>
+
+    <div class="auth-body">
+
+      <div id="authMsg" class="auth-msg"></div>
+
+      <!-- FORMULAIRE CONNEXION -->
+      <form class="auth-form active" id="formLogin" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Adresse email</label>
+          <input type="email" id="loginEmail" placeholder="vous@exemple.com" required/>
+        </div>
+        <div class="form-group">
+          <label>Mot de passe</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required/>
+        </div>
+        <button type="submit" class="btn-auth-submit" id="btnLogin">Se connecter</button>
+      </form>
+
+      <!-- FORMULAIRE INSCRIPTION -->
+      <form class="auth-form" id="formSignup" onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label>Nom complet</label>
+          <input type="text" id="signupNom" placeholder="Ex : Akpovi Sossou" required/>
+        </div>
+        <div class="form-group">
+          <label>Adresse email</label>
+          <input type="email" id="signupEmail" placeholder="vous@exemple.com" required/>
+        </div>
+        <div class="form-group">
+          <label>Téléphone</label>
+          <input type="tel" id="signupTelephone" placeholder="+229 XX XX XX XX"/>
+        </div>
+        <div class="form-group">
+          <label>Mot de passe</label>
+          <input type="password" id="signupPassword" placeholder="6 caractères minimum" minlength="6" required/>
+        </div>
+        <div class="form-group">
+          <label>Vous êtes…</label>
+          <div class="role-grid">
+            <div class="role-option selected" data-role="client" onclick="selectRole(this)">
+              <span class="remoji">👤</span>Client
+            </div>
+            <div class="role-option" data-role="grossiste" onclick="selectRole(this)">
+              <span class="remoji">🏪</span>Grossiste
+            </div>
+            <div class="role-option" data-role="affilie" onclick="selectRole(this)">
+              <span class="remoji">🤝</span>Affilié
+            </div>
+            <div class="role-option" data-role="livreur" onclick="selectRole(this)">
+              <span class="remoji">🛵</span>Livreur
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn-auth-submit" id="btnSignup">Créer mon compte</button>
+      </form>
+
+      <div class="auth-footer-link">
+        <a href="index.html">← Retour à l'accueil</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="fanke-config.js"></script>
+<script>
+
+let selectedRole = 'client';
+
+// ── Si déjà connecté, rediriger direct vers la messagerie ────
+(async function checkSession() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return;
+
+  // Vérifier que le profil existe vraiment avant de rediriger,
+  // sinon on créerait une boucle avec messagerie.html (session OK
+  // mais profil manquant → fankeRequireAuth ne redirige plus ici,
+  // mais on garde cette vérification par sécurité).
+  const { data: profil } = await sb
+    .from('utilisateurs')
+    .select('id')
+    .eq('id', session.user.id)
+    .maybeSingle();
+
+  if (profil) window.location.href = 'messagerie.html';
+})();
+
+function switchTab(tab) {
+  document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+  document.getElementById('tabSignup').classList.toggle('active', tab === 'signup');
+  document.getElementById('formLogin').classList.toggle('active', tab === 'login');
+  document.getElementById('formSignup').classList.toggle('active', tab === 'signup');
+  hideMsg();
+}
+
+function selectRole(el) {
+  document.querySelectorAll('.role-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedRole = el.dataset.role;
+}
+
+function showMsg(text, type) {
+  const msg = document.getElementById('authMsg');
+  msg.textContent = text;
+  msg.className = 'auth-msg ' + type;
+}
+
+function hideMsg() {
+  document.getElementById('authMsg').className = 'auth-msg';
+}
+
+// ── CONNEXION ──────────────────────────────────────────────
+async function handleLogin(e) {
+  e.preventDefault();
+  hideMsg();
+
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const btn = document.getElementById('btnLogin');
+
+  btn.disabled = true;
+  btn.textContent = 'Connexion…';
+
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+
+  btn.disabled = false;
+  btn.textContent = 'Se connecter';
+
+  if (error) {
+    showMsg('Email ou mot de passe incorrect.', 'error');
+    return;
+  }
+
+  showMsg('Connexion réussie ! Redirection…', 'success');
+  setTimeout(() => window.location.href = 'messagerie.html', 800);
+}
+
+// ── INSCRIPTION ────────────────────────────────────────────
+async function handleSignup(e) {
+  e.preventDefault();
+  hideMsg();
+
+  const nom = document.getElementById('signupNom').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const telephone = document.getElementById('signupTelephone').value.trim();
+  const password = document.getElementById('signupPassword').value;
+  const btn = document.getElementById('btnSignup');
+
+  btn.disabled = true;
+  btn.textContent = 'Création…';
+
+  // 1. Créer le compte Auth (le trigger SQL crée automatiquement le profil)
+  const { data, error } = await sb.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { nom, role: selectedRole }
+    }
+  });
+
+  if (error) {
+    btn.disabled = false;
+    btn.textContent = 'Créer mon compte';
+    showMsg(error.message.includes('already registered') ? 'Cet email est déjà utilisé.' : 'Erreur : ' + error.message, 'error');
+    return;
+  }
+
+  // 2. Mettre à jour le téléphone si fourni (le trigger ne gère que nom + role)
+  if (telephone && data.user) {
+    await sb.from('utilisateurs').update({ telephone }).eq('id', data.user.id);
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Créer mon compte';
+
+  if (data.session) {
+    // Confirmation email désactivée → connecté direct
+    showMsg('Compte créé ! Redirection…', 'success');
+    setTimeout(() => window.location.href = 'messagerie.html', 800);
+  } else {
+    // Confirmation email activée → message d'attente
+    showMsg('Compte créé ! Vérifiez votre email pour confirmer.', 'success');
+  }
+}
+
+</script>
+</body>
+</html>

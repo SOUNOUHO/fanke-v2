@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Page introuvable — FANKÈ</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    body { background:#f4f4f6; display:flex; flex-direction:column; min-height:100vh; }
+    .err-wrap {
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:4rem 1.5rem;
+    }
+    .err-box {
+      text-align:center;
+      max-width:520px;
+    }
+    .err-code {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(5rem,18vw,9rem);
+      font-weight:900;
+      color:#1a1a2e;
+      line-height:1;
+      margin-bottom:.5rem;
+      display:inline-block;
+    }
+    .err-code span { color:#e63946; }
+    .err-emoji { font-size:3.5rem; margin-bottom:1rem; display:block; }
+    .err-title {
+      font-family:'Playfair Display',serif;
+      font-size:1.7rem;
+      color:#1a1a2e;
+      margin-bottom:.7rem;
+    }
+    .err-desc { color:#777; font-size:.97rem; line-height:1.7; margin-bottom:2rem; }
+    .err-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+    .err-btn-primary {
+      background:#e63946; color:#fff; padding:.9rem 2rem;
+      border-radius:10px; font-weight:700; text-decoration:none; font-size:.95rem;
+      transition:background .2s;
+    }
+    .err-btn-primary:hover { background:#c1121f; }
+    .err-btn-secondary {
+      background:#fff; color:#1a1a2e; padding:.9rem 2rem; border-radius:10px;
+      font-weight:700; text-decoration:none; font-size:.95rem;
+      border:2px solid #e0e0e0; transition:all .2s;
+    }
+    .err-btn-secondary:hover { border-color:#1a1a2e; }
+    .err-links { margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid #e0e0e0; }
+    .err-links p { font-size:.82rem; color:#aaa; margin-bottom:.8rem; }
+    .err-links-grid { display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap; }
+    .err-link {
+      font-size:.82rem; color:#555; text-decoration:none; padding:.4rem .9rem;
+      border-radius:7px; background:#fff; border:1px solid #e0e0e0; transition:all .2s;
+    }
+    .err-link:hover { border-color:#e63946; color:#e63946; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">FANKÈ<span class="logo-dot"></span></a>
+    <div class="nav-right">
+      <a href="catalog.html" class="nav-cart-btn">🛒</a>
+    </div>
+  </div>
+</nav>
+
+<div class="err-wrap">
+  <div class="err-box">
+    <span class="err-emoji">🫙</span>
+    <div class="err-code">4<span>0</span>4</div>
+    <h1 class="err-title">Cette page est introuvable</h1>
+    <p class="err-desc">
+      On dirait que cette page a été déplacée, supprimée ou n'a jamais existé.<br/>
+      Pas de panique — nos épices, elles, sont bien là. 🌶️
+    </p>
+    <div class="err-btns">
+      <a href="index.html" class="err-btn-primary">🏠 Retour à l'accueil</a>
+      <a href="catalog.html" class="err-btn-secondary">🛒 Voir le catalogue</a>
+    </div>
+    <div class="err-links">
+      <p>Ou accéder directement à :</p>
+      <div class="err-links-grid">
+        <a href="vendeurs.html" class="err-link">🏭 Grossistes</a>
+        <a href="affiliation.html" class="err-link">💰 Affiliation</a>
+        <a href="livraison.html" class="err-link">🛵 Livraison</a>
+        <a href="about.html" class="err-link">ℹ️ À Propos</a>
+        <a href="https://wa.me/22955027132" target="_blank" class="err-link">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer style="text-align:center;padding:1.5rem;color:#aaa;font-size:.78rem;background:#fff;border-top:1px solid #f0f0f0">
+  © 2025 FANKÈ — Marketplace culinaire du Bénin. Fondé par Godfry Yeye.
+</footer>
+
+</body>
+</html>

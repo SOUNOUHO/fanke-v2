@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FANKÈ — Messagerie Sécurisée</title>
+  <meta name="description" content="Communiquez et négociez en toute sécurité sur FANKÈ. Toutes les transactions sont protégées par la plateforme."/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ── MESSAGERIE LAYOUT ─────────────────────────────────── */
+    :root {
+      --msg-sidebar: 320px;
+      --msg-header: 64px;
+      --msg-input: 80px;
+      --trust-gold: #F5A623;
+      --trust-green: #25D366;
+      --trust-bg: #FFFBF2;
+    }
+
+    .msg-page {
+      display: flex;
+      height: calc(100vh - 70px);
+      margin-top: 70px;
+      background: var(--cream);
+      overflow: hidden;
+    }
+
+    /* ── SIDEBAR CONVERSATIONS ─────────────────────────────── */
+    .msg-sidebar {
+      width: var(--msg-sidebar);
+      min-width: var(--msg-sidebar);
+      background: #fff;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .msg-sidebar-header {
+      padding: 1rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--cream);
+    }
+
+    .msg-sidebar-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 .6rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .msg-search {
+      position: relative;
+    }
+
+    .msg-search input {
+      width: 100%;
+      padding: .5rem .85rem .5rem 2.2rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: .85rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      box-sizing: border-box;
+      transition: border-color .2s;
+    }
+
+    .msg-search input:focus { border-color: var(--red); }
+
+    .msg-search svg {
+      position: absolute;
+      left: .7rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text3);
+      width: 14px;
+      height: 14px;
+    }
+
+    .msg-conv-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: .4rem 0;
+    }
+
+    .msg-conv-item {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      padding: .85rem 1.2rem;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(214,40,40,.06);
+      transition: background .15s;
+      position: relative;
+    }
+
+    .msg-conv-item:hover { background: var(--cream); }
+    .msg-conv-item.active { background: var(--red-light); border-left: 3px solid var(--red); }
+
+    .conv-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), var(--orange));
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .conv-avatar-badge {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      font-size: .6rem;
+      background: #fff;
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+    }
+
+    .conv-info { flex: 1; min-width: 0; }
+
+    .conv-name {
+      font-weight: 600;
+      font-size: .9rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      margin-bottom: .15rem;
+    }
+
+    .conv-role-badge {
+      font-size: .65rem;
+      padding: .1rem .4rem;
+      border-radius: 100px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+
+    .badge-grossiste { background: rgba(245,166,35,.15); color: #b07a00; }
+    .badge-affilie   { background: rgba(37,211,102,.15); color: #1a7a45; }
+    .badge-client    { background: rgba(214,40,40,.1);  color: var(--red); }
+    .badge-admin     { background: #110600; color: #fff; }
+
+    .conv-preview {
+      font-size: .8rem;
+      color: var(--text3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .conv-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: .3rem;
+      flex-shrink: 0;
+    }
+
+    .conv-time { font-size: .72rem; color: var(--text3); }
+
+    .conv-unread {
+      background: var(--red);
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 700;
+      padding: .15rem .45rem;
+      border-radius: 100px;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    /* ── ZONE PRINCIPALE CHAT ──────────────────────────────── */
+    .msg-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--cream2);
+    }
+
+    /* header conversation active */
+    .chat-header {
+      height: var(--msg-header);
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 1.5rem;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+
+    .chat-header-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), var(--orange));
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .95rem;
+      flex-shrink: 0;
+    }
+
+    .chat-header-info { flex: 1; }
+    .chat-header-name { font-weight: 700; font-size: .95rem; color: var(--text); display: flex; align-items: center; gap: .5rem; }
+    .chat-header-sub  { font-size: .78rem; color: var(--text3); }
+
+    .online-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--trust-green);
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .4; }
+    }
+
+    .chat-header-actions { display: flex; gap: .5rem; }
+
+    .chat-action-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .2s;
+      color: var(--text2);
+    }
+
+    .chat-action-btn:hover { background: var(--red-light); border-color: var(--red); color: var(--red); }
+
+    /* ── TRUST BANNER (Trade Assurance style) ──────────────── */
+    .trust-banner {
+      background: linear-gradient(135deg, #FFFBF2, #FFF8E8);
+      border-bottom: 1px solid rgba(245,166,35,.25);
+      padding: .6rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      font-size: .8rem;
+      color: #8a6000;
+      flex-shrink: 0;
+    }
+
+    .trust-banner svg { color: var(--trust-gold); flex-shrink: 0; }
+
+    .trust-banner strong { color: #6a4500; }
+
+    /* ── MESSAGES ZONE ─────────────────────────────────────── */
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+
+    .chat-date-divider {
+      text-align: center;
+      font-size: .72rem;
+      color: var(--text3);
+      margin: .8rem 0;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+
+    .chat-date-divider::before,
+    .chat-date-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Bulles messages */
+    .msg-bubble-wrap {
+      display: flex;
+      gap: .6rem;
+      align-items: flex-end;
+      max-width: 72%;
+    }
+
+    .msg-bubble-wrap.me {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .msg-bubble-wrap.other { align-self: flex-start; }
+
+    .bubble-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), var(--orange));
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .msg-bubble {
+      background: #fff;
+      border-radius: 16px 16px 16px 4px;
+      padding: .65rem .9rem;
+      font-size: .87rem;
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      max-width: 100%;
+      word-wrap: break-word;
+      line-height: 1.5;
+    }
+
+    .msg-bubble-wrap.me .msg-bubble {
+      background: var(--red);
+      color: #fff;
+      border-radius: 16px 16px 4px 16px;
+    }
+
+    .msg-bubble-time {
+      font-size: .65rem;
+      color: var(--text3);
+      margin-top: .3rem;
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+    }
+
+    .msg-bubble-wrap.me .msg-bubble-time {
+      justify-content: flex-end;
+      color: rgba(255,255,255,.65);
+    }
+
+    /* ── CARTE TRANSACTION (cœur du système FANKÈ) ─────────── */
+    .transaction-card {
+      background: #fff;
+      border: 1px solid rgba(245,166,35,.35);
+      border-radius: 14px;
+      overflow: hidden;
+      max-width: 340px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.07);
+    }
+
+    .tc-header {
+      background: linear-gradient(135deg, #FFF8E8, #FFF2D0);
+      padding: .75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      border-bottom: 1px solid rgba(245,166,35,.2);
+    }
+
+    .tc-header-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--trust-gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .tc-header-text strong { font-size: .85rem; color: #6a4500; display: block; }
+    .tc-header-text span   { font-size: .72rem; color: #9a7020; }
+
+    .tc-body { padding: .85rem 1rem; }
+
+    .tc-product {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      margin-bottom: .65rem;
+    }
+
+    .tc-product-emoji { font-size: 1.8rem; }
+
+    .tc-product-info strong { font-size: .9rem; color: var(--text); display: block; }
+    .tc-product-info span   { font-size: .78rem; color: var(--text2); }
+
+    .tc-amounts {
+      background: var(--cream);
+      border-radius: 8px;
+      padding: .6rem .75rem;
+      margin-bottom: .75rem;
+    }
+
+    .tc-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: .8rem;
+      color: var(--text2);
+      padding: .15rem 0;
+    }
+
+    .tc-row.total {
+      border-top: 1px dashed var(--border);
+      margin-top: .3rem;
+      padding-top: .4rem;
+      font-weight: 700;
+      color: var(--text);
+      font-size: .9rem;
+    }
+
+    .tc-row.commission { color: var(--red); }
+
+    .tc-commission-note {
+      font-size: .7rem;
+      color: var(--text3);
+      text-align: center;
+      margin-bottom: .65rem;
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+      justify-content: center;
+    }
+
+    .tc-btn {
+      width: 100%;
+      padding: .7rem;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: .9rem;
+      cursor: pointer;
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+    }
+
+    .tc-btn:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+    .tc-btn.confirmed {
+      background: var(--trust-green);
+      cursor: default;
+      transform: none;
+    }
+
+    .tc-btn.pending {
+      background: var(--orange);
+      animation: pulse-btn 1.5s infinite;
+    }
+
+    @keyframes pulse-btn {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(232,115,10,.5); }
+      50% { box-shadow: 0 0 0 8px rgba(232,115,10,0); }
+    }
+
+    /* ── ZONE DE SAISIE ────────────────────────────────────── */
+    .chat-input-zone {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: .8rem 1.2rem;
+      flex-shrink: 0;
+    }
+
+    /* Avertissement anti-bypass */
+    .no-bypass-warning {
+      background: rgba(214,40,40,.06);
+      border: 1px solid rgba(214,40,40,.15);
+      border-radius: 8px;
+      padding: .45rem .75rem;
+      font-size: .75rem;
+      color: var(--text2);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      margin-bottom: .65rem;
+    }
+
+    .no-bypass-warning svg { color: var(--red); flex-shrink: 0; }
+
+    .chat-input-row {
+      display: flex;
+      align-items: flex-end;
+      gap: .6rem;
+    }
+
+    .chat-input-actions {
+      display: flex;
+      gap: .35rem;
+      align-items: center;
+    }
+
+    .input-action-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text2);
+      transition: all .2s;
+      flex-shrink: 0;
+    }
+
+    .input-action-btn:hover { background: var(--red-light); border-color: var(--red); color: var(--red); }
+
+    .chat-textarea-wrap {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: var(--cream);
+      display: flex;
+      align-items: flex-end;
+      padding: .4rem .5rem .4rem 1rem;
+      transition: border-color .2s;
+    }
+
+    .chat-textarea-wrap:focus-within { border-color: var(--red); background: #fff; }
+
+    .chat-textarea {
+      flex: 1;
+      border: none;
+      background: transparent;
+      resize: none;
+      font-family: 'Inter', sans-serif;
+      font-size: .88rem;
+      color: var(--text);
+      outline: none;
+      max-height: 100px;
+      line-height: 1.5;
+      padding: .2rem 0;
+    }
+
+    .chat-textarea::placeholder { color: var(--text3); }
+
+    .btn-send {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .2s;
+      flex-shrink: 0;
+    }
+
+    .btn-send:hover { background: var(--red-dark); transform: scale(1.05); }
+
+    /* Bouton transaction rapide */
+    .quick-transaction-btn {
+      background: linear-gradient(135deg, var(--trust-gold), #e89000);
+      color: #fff;
+      border: none;
+      padding: .5rem 1rem;
+      border-radius: 100px;
+      font-size: .8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+
+    .quick-transaction-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(245,166,35,.4); }
+
+    /* ── PANNEAU DROIT (info vendeur) ──────────────────────── */
+    .msg-panel {
+      width: 260px;
+      min-width: 260px;
+      background: #fff;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .panel-section {
+      padding: 1rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-section h4 {
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin: 0 0 .75rem;
+    }
+
+    .seller-card {
+      text-align: center;
+      padding: .5rem 0;
+    }
+
+    .seller-avatar-lg {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), var(--orange));
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto .5rem;
+    }
+
+    .seller-name { font-weight: 700; font-size: .95rem; color: var(--text); }
+    .seller-role { font-size: .75rem; color: var(--text3); margin-bottom: .6rem; }
+
+    .seller-stats {
+      display: flex;
+      gap: .5rem;
+      justify-content: center;
+    }
+
+    .sstat {
+      background: var(--cream);
+      border-radius: 8px;
+      padding: .35rem .6rem;
+      text-align: center;
+    }
+
+    .sstat-n { font-weight: 700; font-size: .9rem; color: var(--text); display: block; }
+    .sstat-l { font-size: .65rem; color: var(--text3); }
+
+    .trust-score-bar {
+      background: var(--cream);
+      border-radius: 8px;
+      padding: .65rem .75rem;
+      margin-top: .5rem;
+    }
+
+    .trust-score-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: .75rem;
+      margin-bottom: .4rem;
+    }
+
+    .trust-score-label span:first-child { color: var(--text2); font-weight: 600; }
+    .trust-score-label span:last-child  { color: var(--trust-gold); font-weight: 700; }
+
+    .trust-score-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .trust-score-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--trust-gold), var(--orange));
+      border-radius: 3px;
+      transition: width .5s ease;
+    }
+
+    .product-quick-list { display: flex; flex-direction: column; gap: .4rem; }
+
+    .pq-item {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .45rem .5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .pq-item:hover { background: var(--red-light); }
+    .pq-item span:first-child { font-size: 1.2rem; }
+
+    .pq-item-info { flex: 1; }
+    .pq-item-info strong { font-size: .82rem; color: var(--text); display: block; }
+    .pq-item-info small  { font-size: .72rem; color: var(--text3); }
+
+    .pq-item-price { font-weight: 700; font-size: .8rem; color: var(--red); }
+
+    .transactions-list { display: flex; flex-direction: column; gap: .5rem; }
+
+    .txn-item {
+      background: var(--cream);
+      border-radius: 8px;
+      padding: .5rem .65rem;
+      font-size: .78rem;
+    }
+
+    .txn-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: .2rem; }
+    .txn-item-header strong { color: var(--text); }
+    .txn-status { font-size: .7rem; padding: .1rem .4rem; border-radius: 100px; font-weight: 600; }
+    .txn-status.paid    { background: rgba(37,211,102,.15); color: #1a7a45; }
+    .txn-status.pending { background: rgba(232,115,10,.15); color: #b05000; }
+    .txn-item-amount { color: var(--text2); }
+
+    /* ── MODAL CRÉER TRANSACTION ───────────────────────────── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17,6,0,.6);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: all .25s;
+    }
+
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      box-shadow: 0 24px 80px rgba(0,0,0,.25);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(20px);
+      transition: transform .25s;
+    }
+
+    .modal-overlay.open .modal-box { transform: translateY(0); }
+
+    .modal-header {
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      padding: 1.25rem 1.5rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .modal-header h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin: 0; }
+    .modal-header p  { font-size: .78rem; opacity: .8; margin: .2rem 0 0; }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.2);
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: background .2s;
+    }
+
+    .modal-close:hover { background: rgba(255,255,255,.35); }
+
+    .modal-body { padding: 1.5rem; overflow-y: auto; }
+
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: .82rem; font-weight: 600; color: var(--text); margin-bottom: .35rem; }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: .65rem .9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: .88rem;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      outline: none;
+      transition: border-color .2s;
+      box-sizing: border-box;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--red); background: #fff; }
+
+    .form-row { display: flex; gap: .75rem; }
+    .form-row .form-group { flex: 1; }
+
+    .commission-preview {
+      background: linear-gradient(135deg, #FFFBF2, #FFF8E8);
+      border: 1px solid rgba(245,166,35,.3);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .commission-preview h4 {
+      font-size: .8rem;
+      font-weight: 700;
+      color: #8a6000;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin: 0 0 .6rem;
+    }
+
+    .cp-row { display: flex; justify-content: space-between; font-size: .85rem; color: var(--text2); padding: .25rem 0; }
+    .cp-row.total { font-weight: 700; color: var(--text); border-top: 1px dashed rgba(245,166,35,.4); margin-top: .3rem; padding-top: .5rem; font-size: .95rem; }
+    .cp-row .cp-commission { color: var(--red); font-weight: 600; }
+
+    .security-note {
+      background: rgba(37,211,102,.08);
+      border: 1px solid rgba(37,211,102,.25);
+      border-radius: 10px;
+      padding: .75rem 1rem;
+      font-size: .78rem;
+      color: #1a5a35;
+      display: flex;
+      gap: .5rem;
+      margin-bottom: 1rem;
+    }
+
+    .security-note svg { flex-shrink: 0; color: var(--trust-green); margin-top: 1px; }
+
+    .btn-modal-submit {
+      width: 100%;
+      padding: .85rem;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: .95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+    }
+
+    .btn-modal-submit:hover { background: var(--red-dark); }
+
+    /* ── EMPTY STATE ───────────────────────────────────────── */
+    .chat-empty {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text3);
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .chat-empty-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+    .chat-empty h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--text2); margin-bottom: .5rem; }
+    .chat-empty p  { font-size: .88rem; max-width: 280px; line-height: 1.6; }
+
+    /* ── TYPING INDICATOR ──────────────────────────────────── */
+    .typing-indicator {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: .5rem .8rem;
+      background: #fff;
+      border-radius: 16px 16px 16px 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      width: fit-content;
+    }
+
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--text3);
+      border-radius: 50%;
+      animation: bounce-dot .9s infinite;
+    }
+
+    .typing-dot:nth-child(2) { animation-delay: .15s; }
+    .typing-dot:nth-child(3) { animation-delay: .3s; }
+
+    @keyframes bounce-dot {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-5px); }
+    }
+
+    /* ── RESPONSIVE ────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .msg-panel { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      .msg-sidebar { width: 100%; min-width: 100%; display: none; }
+      .msg-sidebar.mobile-open { display: flex; position: fixed; inset: 70px 0 0 0; z-index: 100; }
+      .msg-main { width: 100%; }
+      .trust-banner { display: none; }
+      .no-bypass-warning { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR (identique au reste du site) -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">FANKÈ<span class="logo-dot"></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="catalog.html">Nos Produits</a></li>
+      <li><a href="vendeurs.html">Grossistes</a></li>
+      <li><a href="messagerie.html" class="active">💬 Messagerie</a></li>
+      <li><a href="affiliation.html" style="color:#f5c518;font-weight:700">💰 Affiliation</a></li>
+      <li><a href="recette-ia.html" style="color:#f5c518;font-weight:700;font-size:.85rem">🧠 IA Recettes</a></li>
+    </ul>
+    <div class="nav-right">
+      <span id="navUserName" style="font-size:.82rem;color:var(--text2);font-weight:600;margin-right:.5rem"></span>
+      <button onclick="fankeLogout()" style="background:none;border:1px solid var(--border);color:var(--text2);padding:.4rem .8rem;border-radius:100px;font-size:.78rem;cursor:pointer;margin-right:.5rem">Déconnexion</button>
+      <a href="catalog.html" class="nav-cart-btn">🛒 <span class="cart-count">0</span></a>
+      <a href="catalog.html" class="btn-order">Commander</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── PAGE MESSAGERIE ──────────────────────────────────────── -->
+<div class="msg-page">
+
+  <!-- SIDEBAR : liste des conversations -->
+  <aside class="msg-sidebar" id="msgSidebar">
+    <div class="msg-sidebar-header">
+      <h2>
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Mes Conversations
+      </h2>
+      <div class="msg-search">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Rechercher…" id="convSearch" oninput="filterConvs(this.value)"/>
+      </div>
+    </div>
+
+    <div class="msg-conv-list" id="convList">
+      <!-- Généré dynamiquement -->
+    </div>
+  </aside>
+
+  <!-- ZONE PRINCIPALE -->
+  <main class="msg-main" id="msgMain">
+
+    <!-- Empty state par défaut -->
+    <div class="chat-empty" id="chatEmpty">
+      <div class="chat-empty-icon">💬</div>
+      <h3>Messagerie FANKÈ Sécurisée</h3>
+      <p>Sélectionnez une conversation pour commencer. Toutes vos transactions sont protégées par la plateforme FANKÈ.</p>
+      <br/>
+      <div style="background:linear-gradient(135deg,#FFFBF2,#FFF8E8);border:1px solid rgba(245,166,35,.3);border-radius:12px;padding:1rem 1.2rem;max-width:300px;font-size:.82rem;color:#8a6000;line-height:1.7">
+        🔒 <strong>Pourquoi passer par FANKÈ ?</strong><br/>
+        ✅ Paiements sécurisés et traçables<br/>
+        ✅ Litiges résolus par l'admin<br/>
+        ✅ Historique officiel des échanges<br/>
+        ✅ Score de confiance valorisé
+      </div>
+    </div>
+
+    <!-- Chat actif (caché par défaut) -->
+    <div id="chatActive" style="display:none;flex-direction:column;height:100%">
+
+      <!-- Header -->
+      <div class="chat-header">
+        <button class="chat-action-btn" id="btnBack" onclick="closeMobileChat()" style="display:none">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="chat-header-avatar" id="chatHeaderAvatar">—</div>
+        <div class="chat-header-info">
+          <div class="chat-header-name">
+            <span id="chatHeaderName"></span>
+            <span class="conv-role-badge badge-grossiste" id="chatHeaderBadge"></span>
+            <span class="online-dot"></span>
+          </div>
+          <div class="chat-header-sub" id="chatHeaderSub"></div>
+        </div>
+        <div class="chat-header-actions">
+          <button class="chat-action-btn" title="Appeler" onclick="alert('Appel via WhatsApp')">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.85a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.5 16z"/></svg>
+          </button>
+          <button class="chat-action-btn" title="Voir profil" onclick="togglePanel()">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>
+          </button>
+          <button class="chat-action-btn" title="Signaler" onclick="reportUser()">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bandeau Trade Assurance -->
+      <div class="trust-banner">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>
+          <strong>FANKÈ Trade Assurance</strong> — Toutes les transactions passent par la plateforme.
+          Votre argent est protégé jusqu'à la livraison confirmée. Commission FANKÈ : <strong>5%</strong>
+        </span>
+      </div>
+
+      <!-- Messages -->
+      <div class="chat-messages" id="chatMessages">
+        <!-- Messages chargés dynamiquement -->
+      </div>
+
+      <!-- Zone de saisie -->
+      <div class="chat-input-zone">
+        <div class="no-bypass-warning">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Partager un numéro de compte ou contourner la plateforme peut entraîner la suspension de votre compte.
+        </div>
+        <div class="chat-input-row">
+          <div class="chat-input-actions">
+            <button class="input-action-btn" title="Joindre un fichier" onclick="alert('Envoi de fichier disponible bientôt')">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            </button>
+            <button class="quick-transaction-btn" onclick="openTransactionModal()">
+              🔒 Transac. sécurisée
+            </button>
+          </div>
+          <div class="chat-textarea-wrap">
+            <textarea class="chat-textarea" id="msgInput" rows="1" placeholder="Écrivez votre message…" onkeydown="handleEnter(event)" oninput="autoResize(this)"></textarea>
+          </div>
+          <button class="btn-send" onclick="sendMessage()">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- PANNEAU DROIT (info vendeur) -->
+  <aside class="msg-panel" id="msgPanel">
+    <div class="panel-section">
+      <h4>Vendeur</h4>
+      <div class="seller-card">
+        <div class="seller-avatar-lg" id="panelAvatar">—</div>
+        <div class="seller-name" id="panelName">Aucune conversation sélectionnée</div>
+        <div class="seller-role" id="panelRole"></div>
+        <div class="seller-stats">
+          <div class="sstat"><span class="sstat-n" id="panelVentes">—</span><span class="sstat-l">Ventes</span></div>
+          <div class="sstat"><span class="sstat-n" id="panelNote">—</span><span class="sstat-l">Note</span></div>
+          <div class="sstat"><span class="sstat-n" id="panelAnciennete">—</span><span class="sstat-l">Ancienneté</span></div>
+        </div>
+        <div class="trust-score-bar">
+          <div class="trust-score-label">
+            <span>Score confiance</span>
+            <span id="panelScore">—</span>
+          </div>
+          <div class="trust-score-track">
+            <div class="trust-score-fill" id="panelScoreBar" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <h4>Produits disponibles</h4>
+      <div class="product-quick-list" id="panelProducts">
+        <!-- Chargé dynamiquement -->
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <h4>Transactions récentes</h4>
+      <div class="transactions-list" id="panelTransactions">
+        <!-- Chargé dynamiquement -->
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── MODAL TRANSACTION SÉCURISÉE ─────────────────────────── -->
+<div class="modal-overlay" id="transactionModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <h3>🔒 Transaction Sécurisée</h3>
+        <p>Paiement protégé par FANKÈ Trade Assurance</p>
+      </div>
+      <button class="modal-close" onclick="closeTransactionModal()">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <div class="form-group">
+        <label>Produit</label>
+        <select id="txnProduit" onchange="recalcCommission()">
+          <option value="">— Choisir un produit —</option>
+          <option value="Piment rouge">🌶️ Piment rouge</option>
+          <option value="Ail blanc">🧄 Ail blanc</option>
+          <option value="Oignon">🧅 Oignon</option>
+          <option value="Gingembre">🫚 Gingembre</option>
+          <option value="Gari">🌾 Gari</option>
+          <option value="Haricot">🫘 Haricot</option>
+          <option value="Soumbala">🟤 Soumbala</option>
+          <option value="Poisson fumé">🐟 Poisson fumé</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Quantité (kg)</label>
+          <input type="number" id="txnQuantite" placeholder="Ex : 50" min="1" oninput="recalcCommission()"/>
+        </div>
+        <div class="form-group">
+          <label>Prix unitaire (FCFA/kg)</label>
+          <input type="number" id="txnPrix" placeholder="Ex : 1500" min="1" oninput="recalcCommission()"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Conditions de paiement</label>
+        <select id="txnConditions">
+          <option value="immediat">Paiement immédiat</option>
+          <option value="livraison">Paiement à la livraison</option>
+          <option value="credit_7j">Crédit 7 jours</option>
+          <option value="credit_14j">Crédit 14 jours</option>
+          <option value="acompte50">Acompte 50% + solde livraison</option>
+        </select>
+      </div>
+
+      <!-- Aperçu commission -->
+      <div class="commission-preview" id="commissionPreview" style="display:none">
+        <h4>💰 Récapitulatif financier</h4>
+        <div class="cp-row"><span>Montant brut</span><span id="cpBrut">—</span></div>
+        <div class="cp-row"><span>Commission FANKÈ (5%)</span><span class="cp-commission" id="cpCommission">—</span></div>
+        <div class="cp-row total"><span>Vous recevez</span><span id="cpNet">—</span></div>
+      </div>
+
+      <div class="security-note">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>
+          Les fonds sont sécurisés par FANKÈ jusqu'à la confirmation de livraison.
+          En cas de litige, l'administrateur FANKÈ intervient sous 24h.
+        </span>
+      </div>
+
+      <button class="btn-modal-submit" onclick="submitTransaction()">
+        🔒 Envoyer la proposition de transaction
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="fanke-config.js"></script>
+<script>
+
+/* ════════════════════════════════════════════════════════════
+   FANKÈ MESSAGERIE — connecté à Supabase (auth + DB réelle)
+   ════════════════════════════════════════════════════════════ */
+
+// ── ÉTAT GLOBAL ───────────────────────────────────────────────
+let currentUser   = null;   // profil utilisateurs (id, nom, role...)
+let activeConvId  = null;
+let activeConv    = null;   // objet conversation courant (avec l'autre participant résolu)
+let conversations = [];     // liste enrichie pour la sidebar
+let msgChannel    = null;   // canal realtime messages
+let convChannel   = null;   // canal realtime conversations (sidebar)
+
+const TAUX_COMMISSION = 0.05;
+
+// ── INIT ──────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', async () => {
+  currentUser = await fankeRequireAuth();
+  if (!currentUser) return; // redirection déjà faite vers login.html
+
+  const navName = document.getElementById('navUserName');
+  if (navName) navName.textContent = currentUser.nom;
+
+  await loadConversations();
+  subscribeToMyConversations();
+
+  // Si ?with=USER_ID dans l'URL → ouvrir/créer direct cette conversation
+  const params = new URLSearchParams(window.location.search);
+  const withId = params.get('with');
+  if (withId) {
+    const convId = await sb.rpc('get_or_create_conversation', {
+      p_user_a: currentUser.id,
+      p_user_b: withId
+    });
+    if (convId.data) {
+      await loadConversations();
+      openConversation(convId.data);
+    }
+  }
+});
+
+// ── CHARGER LES CONVERSATIONS DE L'UTILISATEUR ───────────────
+async function loadConversations() {
+  const { data, error } = await sb
+    .from('conversations')
+    .select(`
+      id, participant_a, participant_b, dernier_message,
+      derniere_activite, non_lus_a, non_lus_b,
+      ua:participant_a ( id, nom, role, avatar_url, verifie ),
+      ub:participant_b ( id, nom, role, avatar_url, verifie )
+    `)
+    .or(`participant_a.eq.${currentUser.id},participant_b.eq.${currentUser.id}`)
+    .order('derniere_activite', { ascending: false });
+
+  if (error) {
+    console.error('[FANKÈ] Erreur chargement conversations:', error);
+    return;
+  }
+
+  // Normaliser : déterminer qui est "l'autre" participant
+  conversations = (data || []).map(c => {
+    const estA = c.participant_a === currentUser.id;
+    const autre = estA ? c.ub : c.ua;
+    const nonLus = estA ? c.non_lus_a : c.non_lus_b;
+    return {
+      id: c.id,
+      autreId: autre?.id,
+      nom: autre?.nom || 'Utilisateur',
+      role: autre?.role || 'client',
+      verifie: autre?.verifie,
+      preview: c.dernier_message || 'Démarrer la conversation',
+      time: formatHeure(c.derniere_activite),
+      unread: nonLus || 0,
+      estParticipantA: estA
+    };
+  });
+
+  renderConversations(conversations);
+}
+
+// ── RENDU SIDEBAR ─────────────────────────────────────────────
+function renderConversations(convs) {
+  const list = document.getElementById('convList');
+
+  if (!convs.length) {
+    list.innerHTML = `
+      <div style="padding:2rem 1.2rem;text-align:center;color:var(--text3);font-size:.85rem">
+        Aucune conversation pour l'instant.<br/><br/>
+        Va sur la page <a href="vendeurs.html" style="color:var(--red);font-weight:600">Grossistes</a> pour démarrer une discussion.
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = '';
+  convs.forEach(conv => {
+    const initials = getInitials(conv.nom);
+    const roleEmoji = { grossiste:'🏪', affilie:'🤝', admin:'👑', livreur:'🛵', client:'👤' }[conv.role] || '👤';
+    const roleBadge = { grossiste:'Grossiste', affilie:'Affilié', admin:'Admin', livreur:'Livreur', client:'Client' }[conv.role] || 'Client';
+
+    const item = document.createElement('div');
+    item.className = 'msg-conv-item' + (conv.id === activeConvId ? ' active' : '');
+    item.dataset.convId = conv.id;
+    item.onclick = () => openConversation(conv.id);
+    item.innerHTML = `
+      <div class="conv-avatar">
+        ${initials}
+        <span class="conv-avatar-badge">${roleEmoji}</span>
+      </div>
+      <div class="conv-info">
+        <div class="conv-name">
+          ${escapeHtml(conv.nom)}
+          <span class="conv-role-badge badge-${conv.role}">${roleBadge}</span>
+        </div>
+        <div class="conv-preview">${escapeHtml(conv.preview)}</div>
+      </div>
+      <div class="conv-meta">
+        <span class="conv-time">${conv.time}</span>
+        ${conv.unread > 0 ? `<span class="conv-unread">${conv.unread}</span>` : ''}
+      </div>
+    `;
+    list.appendChild(item);
+  });
+}
+
+// ── OUVRIR UNE CONVERSATION ────────────────────────────────────
+async function openConversation(convId) {
+  activeConvId = convId;
+  activeConv = conversations.find(c => c.id === convId);
+  if (!activeConv) return;
+
+  document.querySelectorAll('.msg-conv-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.convId === convId);
+  });
+
+  const initials = getInitials(activeConv.nom);
+  const roleBadge = { grossiste:'Grossiste', affilie:'Affilié', admin:'Admin', livreur:'Livreur', client:'Client' }[activeConv.role] || 'Client';
+
+  document.getElementById('chatHeaderAvatar').textContent = initials;
+  document.getElementById('chatHeaderName').textContent   = activeConv.nom;
+  document.getElementById('chatHeaderBadge').textContent  = roleBadge;
+  document.getElementById('chatHeaderBadge').className    = `conv-role-badge badge-${activeConv.role}`;
+  document.getElementById('chatHeaderSub').textContent    = activeConv.verifie ? 'Profil vérifié ✅' : roleBadge;
+
+  document.getElementById('panelAvatar').textContent = initials;
+  document.getElementById('panelName').textContent   = activeConv.nom;
+  document.getElementById('panelRole').textContent   = activeConv.role === 'admin' ? '👑 Administrateur' : `${roleBadge} ${activeConv.verifie ? 'vérifié ✅' : ''}`;
+
+  await loadSellerStats(activeConv.autreId);
+  await loadRecentTransactions(activeConv.autreId);
+
+  document.getElementById('chatEmpty').style.display  = 'none';
+  document.getElementById('chatActive').style.display = 'flex';
+
+  await loadMessages(convId);
+  await markAsRead(convId);
+
+  subscribeToMessages(convId);
+}
+
+// ── CHARGER LES MESSAGES D'UNE CONVERSATION ───────────────────
+async function loadMessages(convId) {
+  const { data, error } = await sb
+    .from('messages_chat')
+    .select(`
+      id, expediteur_id, type, contenu, transaction_id, cree_le,
+      transactions_chat:transaction_id ( id, produit, quantite, prix_unitaire, montant_brut, commission_fcfa, montant_net, conditions, statut, vendeur_id, acheteur_id )
+    `)
+    .eq('conversation_id', convId)
+    .order('cree_le', { ascending: true });
+
+  if (error) {
+    console.error('[FANKÈ] Erreur chargement messages:', error);
+    return;
+  }
+
+  renderMessages(data || []);
+}
+
+// ── RENDU DES MESSAGES ─────────────────────────────────────────
+function renderMessages(messages) {
+  const zone = document.getElementById('chatMessages');
+  zone.innerHTML = '';
+
+  let lastDate = '';
+  const initials = getInitials(activeConv?.nom || '?');
+
+  messages.forEach(msg => {
+    const isMe = msg.expediteur_id === currentUser.id;
+    const dateLabel = formatDateDivider(msg.cree_le);
+
+    if (dateLabel !== lastDate) {
+      lastDate = dateLabel;
+      const div = document.createElement('div');
+      div.className = 'chat-date-divider';
+      div.textContent = dateLabel;
+      zone.appendChild(div);
+    }
+
+    const wrap = document.createElement('div');
+    wrap.className = `msg-bubble-wrap ${isMe ? 'me' : 'other'}`;
+    const heure = formatHeure(msg.cree_le);
+
+    if (msg.type === 'transaction' && msg.transactions_chat) {
+      const t = msg.transactions_chat;
+      const condLabel = {
+        immediat:'Paiement immédiat', livraison:'À la livraison',
+        credit_7j:'Crédit 7 jours', credit_14j:'Crédit 14 jours', acompte50:'Acompte 50%'
+      }[t.conditions] || t.conditions;
+
+      const jePeuxAccepter = !isMe && t.acheteur_id === currentUser.id && t.statut === 'propose';
+      const btnLabel = t.statut === 'confirme' || t.statut === 'paye' || t.statut === 'livre'
+        ? '✅ Transaction confirmée'
+        : jePeuxAccepter ? '✅ Accepter cette transaction' : '⏳ En attente d\'acceptation';
+      const btnClass = (t.statut !== 'propose') ? 'confirmed' : (jePeuxAccepter ? 'pending' : '');
+
+      wrap.innerHTML = `
+        ${!isMe ? `<div class="bubble-avatar">${initials}</div>` : ''}
+        <div>
+          <div class="transaction-card">
+            <div class="tc-header">
+              <div class="tc-header-icon">🔒</div>
+              <div class="tc-header-text">
+                <strong>Proposition de transaction</strong>
+                <span>Protégée par FANKÈ Trade Assurance</span>
+              </div>
+            </div>
+            <div class="tc-body">
+              <div class="tc-product">
+                <span class="tc-product-emoji">📦</span>
+                <div class="tc-product-info">
+                  <strong>${escapeHtml(t.produit)}</strong>
+                  <span>${t.quantite} kg × ${Number(t.prix_unitaire).toLocaleString('fr-FR')} FCFA</span>
+                </div>
+              </div>
+              <div class="tc-amounts">
+                <div class="tc-row"><span>Montant brut</span><span>${Number(t.montant_brut).toLocaleString('fr-FR')} FCFA</span></div>
+                <div class="tc-row commission"><span>Commission FANKÈ (5%)</span><span>-${Number(t.commission_fcfa).toLocaleString('fr-FR')} FCFA</span></div>
+                <div class="tc-row total"><span>Montant net vendeur</span><span>${Number(t.montant_net).toLocaleString('fr-FR')} FCFA</span></div>
+              </div>
+              <div class="tc-commission-note">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                ${condLabel} • Paiement sécurisé
+              </div>
+              <button class="tc-btn ${btnClass}" ${jePeuxAccepter ? `onclick="acceptTransaction('${t.id}', this)"` : 'disabled'}>
+                ${btnLabel}
+              </button>
+            </div>
+          </div>
+          <div class="msg-bubble-time" style="${isMe ? 'justify-content:flex-end' : ''}">${heure}</div>
+        </div>
+      `;
+    } else {
+      const textFormatted = escapeHtml(msg.contenu || '').replace(/\n/g, '<br>');
+      wrap.innerHTML = `
+        ${!isMe ? `<div class="bubble-avatar">${initials}</div>` : ''}
+        <div>
+          <div class="msg-bubble">${textFormatted}</div>
+          <div class="msg-bubble-time">
+            ${heure}
+            ${isMe ? '<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    zone.appendChild(wrap);
+  });
+
+  zone.scrollTop = zone.scrollHeight;
+}
+
+// ── ENVOYER UN MESSAGE ────────────────────────────────────────
+async function sendMessage() {
+  const input = document.getElementById('msgInput');
+  const text = input.value.trim();
+  if (!text || !activeConvId) return;
+
+  // Détection bypass
+  const bypassPatterns = [
+    /\+229\s?\d{8}/,
+    /\b\d{4}[\s-]?\d{4}[\s-]?\d{4}/,
+    /MTN\s?money|flooz|moov\s?money/i,
+    /whatsapp\.com\/\+/i,
+  ];
+  for (const p of bypassPatterns) {
+    if (p.test(text)) {
+      await sb.from('tentatives_bypass').insert({
+        conversation_id: activeConvId,
+        expediteur_id: currentUser.id,
+        contenu: text
+      });
+      showBypassWarning();
+      return;
+    }
+  }
+
+  input.value = '';
+  input.style.height = 'auto';
+
+  const { error } = await sb.from('messages_chat').insert({
+    conversation_id: activeConvId,
+    expediteur_id: currentUser.id,
+    type: 'text',
+    contenu: text
+  });
+
+  if (error) console.error('[FANKÈ] Erreur envoi message:', error);
+  // Le message s'affichera via l'abonnement realtime (subscribeToMessages)
+}
+
+// ── ACCEPTER UNE TRANSACTION ──────────────────────────────────
+async function acceptTransaction(transactionId, btn) {
+  btn.disabled = true;
+  btn.textContent = '⏳ Traitement…';
+
+  const { error } = await sb
+    .from('transactions_chat')
+    .update({ statut: 'accepte' })
+    .eq('id', transactionId);
+
+  if (error) {
+    console.error('[FANKÈ] Erreur acceptation transaction:', error);
+    btn.textContent = '❌ Erreur, réessayez';
+    btn.disabled = false;
+    return;
+  }
+
+  // Message système de confirmation
+  await sb.from('messages_chat').insert({
+    conversation_id: activeConvId,
+    expediteur_id: currentUser.id,
+    type: 'systeme',
+    contenu: '✅ Transaction acceptée par l\'acheteur. Le paiement est maintenant sécurisé par FANKÈ.'
+  });
+
+  await loadMessages(activeConvId);
+}
+
+// ── AVERTISSEMENT BYPASS ──────────────────────────────────────
+function showBypassWarning() {
+  const zone = document.getElementById('chatMessages');
+  const warn = document.createElement('div');
+  warn.style.cssText = 'background:rgba(214,40,40,.1);border:1px solid rgba(214,40,40,.3);border-radius:10px;padding:.75rem 1rem;font-size:.82rem;color:#a01010;text-align:center;margin:.5rem 0';
+  warn.innerHTML = '🚫 <strong>Message bloqué</strong> — Partager des coordonnées bancaires ou de paiement en dehors de la plateforme est interdit. Utilisez le bouton "Transaction sécurisée".';
+  zone.appendChild(warn);
+  zone.scrollTop = zone.scrollHeight;
+  setTimeout(() => warn.remove(), 6000);
+}
+
+// ── MODAL TRANSACTION ─────────────────────────────────────────
+function openTransactionModal() {
+  if (!activeConvId) return;
+  document.getElementById('transactionModal').classList.add('open');
+}
+
+function closeTransactionModal() {
+  document.getElementById('transactionModal').classList.remove('open');
+}
+
+function recalcCommission() {
+  const qte  = parseFloat(document.getElementById('txnQuantite').value) || 0;
+  const prix = parseFloat(document.getElementById('txnPrix').value) || 0;
+  const brut = qte * prix;
+
+  if (brut > 0) {
+    const comm = Math.round(brut * TAUX_COMMISSION);
+    const net  = brut - comm;
+    document.getElementById('cpBrut').textContent       = brut.toLocaleString('fr-FR') + ' FCFA';
+    document.getElementById('cpCommission').textContent = comm.toLocaleString('fr-FR') + ' FCFA';
+    document.getElementById('cpNet').textContent        = net.toLocaleString('fr-FR') + ' FCFA';
+    document.getElementById('commissionPreview').style.display = 'block';
+  } else {
+    document.getElementById('commissionPreview').style.display = 'none';
+  }
+}
+
+async function submitTransaction() {
+  const produit    = document.getElementById('txnProduit').value;
+  const quantite   = parseFloat(document.getElementById('txnQuantite').value);
+  const prixUnit   = parseFloat(document.getElementById('txnPrix').value);
+  const conditions = document.getElementById('txnConditions').value;
+
+  if (!produit || !quantite || !prixUnit) {
+    alert('Veuillez remplir tous les champs.');
+    return;
+  }
+  if (!activeConv) return;
+
+  // Le vendeur est toujours "l'autre" si je suis client/affilié, sinon moi.
+  // Règle simple : celui qui propose la transaction est désigné vendeur si son rôle est grossiste/affilie, sinon acheteur.
+  const jeSuisVendeur = ['grossiste', 'affilie'].includes(currentUser.role);
+  const vendeurId  = jeSuisVendeur ? currentUser.id : activeConv.autreId;
+  const acheteurId = jeSuisVendeur ? activeConv.autreId : currentUser.id;
+
+  const { data, error } = await sb.rpc('creer_transaction', {
+    p_conv_id: activeConvId,
+    p_vendeur_id: vendeurId,
+    p_acheteur_id: acheteurId,
+    p_produit: produit,
+    p_quantite: quantite,
+    p_prix_unitaire: prixUnit,
+    p_conditions: conditions,
+    p_notes: null
+  });
+
+  if (error) {
+    console.error('[FANKÈ] Erreur création transaction:', error);
+    alert('Erreur lors de la création de la transaction.');
+    return;
+  }
+
+  closeTransactionModal();
+  document.getElementById('txnProduit').value  = '';
+  document.getElementById('txnQuantite').value = '';
+  document.getElementById('txnPrix').value     = '';
+  document.getElementById('commissionPreview').style.display = 'none';
+
+  await loadMessages(activeConvId);
+}
+
+// ── STATS VENDEUR (panneau droit) ─────────────────────────────
+async function loadSellerStats(userId) {
+  if (!userId) return;
+
+  const { data: ventes } = await sb
+    .from('transactions_chat')
+    .select('id', { count: 'exact', head: true })
+    .eq('vendeur_id', userId)
+    .in('statut', ['confirme', 'livre', 'paye']);
+
+  document.getElementById('panelVentes').textContent = ventes?.length ?? '—';
+  document.getElementById('panelNote').textContent = '—';
+  document.getElementById('panelAnciennete').textContent = '—';
+  document.getElementById('panelScore').textContent = '—';
+  document.getElementById('panelScoreBar').style.width = '0%';
+
+  // Champ "produits disponibles" : pas de table produits raccordée ici,
+  // on masque proprement plutôt que d'inventer des données.
+  document.getElementById('panelProducts').innerHTML =
+    '<p style="font-size:.8rem;color:var(--text3)">Catalogue à venir.</p>';
+}
+
+async function loadRecentTransactions(userId) {
+  if (!userId || !activeConvId) return;
+
+  const { data, error } = await sb
+    .from('transactions_chat')
+    .select('id, produit, quantite, montant_brut, statut')
+    .eq('conversation_id', activeConvId)
+    .order('cree_le', { ascending: false })
+    .limit(5);
+
+  const container = document.getElementById('panelTransactions');
+  if (error || !data || !data.length) {
+    container.innerHTML = '<p style="font-size:.8rem;color:var(--text3)">Aucune transaction pour l\'instant.</p>';
+    return;
+  }
+
+  container.innerHTML = data.map(t => {
+    const isPaid = ['paye', 'livre', 'confirme'].includes(t.statut);
+    return `
+      <div class="txn-item">
+        <div class="txn-item-header">
+          <strong>${escapeHtml(t.produit)} × ${t.quantite} kg</strong>
+          <span class="txn-status ${isPaid ? 'paid' : 'pending'}">${isPaid ? 'Payé' : 'En cours'}</span>
+        </div>
+        <div class="txn-item-amount">${Number(t.montant_brut).toLocaleString('fr-FR')} FCFA</div>
+      </div>`;
+  }).join('');
+}
+
+// ── MARQUER COMME LU ───────────────────────────────────────────
+async function markAsRead(convId) {
+  const conv = conversations.find(c => c.id === convId);
+  if (!conv) return;
+  const field = conv.estParticipantA ? 'non_lus_a' : 'non_lus_b';
+  await sb.from('conversations').update({ [field]: 0 }).eq('id', convId);
+  conv.unread = 0;
+  renderConversations(conversations);
+}
+
+// ── FILTRE CONVERSATIONS ──────────────────────────────────────
+function filterConvs(query) {
+  const q = query.toLowerCase();
+  const filtered = conversations.filter(c =>
+    c.nom.toLowerCase().includes(q) || c.preview.toLowerCase().includes(q)
+  );
+  renderConversations(filtered);
+}
+
+// ── REALTIME : nouveaux messages dans la conversation ouverte ─
+function subscribeToMessages(convId) {
+  if (msgChannel) sb.removeChannel(msgChannel);
+
+  msgChannel = sb
+    .channel(`messages-${convId}`)
+    .on('postgres_changes', {
+      event: 'INSERT', schema: 'public', table: 'messages_chat',
+      filter: `conversation_id=eq.${convId}`
+    }, () => {
+      loadMessages(convId);
+    })
+    .on('postgres_changes', {
+      event: 'UPDATE', schema: 'public', table: 'transactions_chat'
+    }, () => {
+      loadMessages(convId);
+    })
+    .subscribe();
+}
+
+// ── REALTIME : mises à jour de la liste de conversations ──────
+let _convReloadTimeout = null;
+function subscribeToMyConversations() {
+  if (convChannel) sb.removeChannel(convChannel);
+
+  convChannel = sb
+    .channel('my-conversations')
+    .on('postgres_changes', {
+      event: '*', schema: 'public', table: 'conversations'
+    }, () => {
+      // Anti-rebond : évite les rechargements en rafale quand plusieurs
+      // mises à jour arrivent rapprochées (ex: dernier_message + non_lus)
+      clearTimeout(_convReloadTimeout);
+      _convReloadTimeout = setTimeout(() => loadConversations(), 400);
+    })
+    .subscribe();
+}
+
+// ── UTILITAIRES ───────────────────────────────────────────────
+function handleEnter(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+}
+
+function togglePanel() {
+  const p = document.getElementById('msgPanel');
+  p.style.display = p.style.display === 'none' ? 'flex' : 'none';
+}
+
+function closeMobileChat() {
+  document.getElementById('chatEmpty').style.display  = 'flex';
+  document.getElementById('chatActive').style.display = 'none';
+  activeConvId = null;
+  document.querySelectorAll('.msg-conv-item').forEach(el => el.classList.remove('active'));
+}
+
+function reportUser() {
+  if (!activeConv) return;
+  if (confirm(`Signaler ${activeConv.nom} à l'administrateur FANKÈ ?`)) {
+    alert('✅ Signalement envoyé. L\'équipe FANKÈ examinera le profil sous 24h.');
+  }
+}
+
+function getInitials(nom) {
+  return (nom || '?').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str || '';
+  return div.innerHTML;
+}
+
+function formatHeure(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  const aujourdHui = new Date();
+  const estAujourdHui = d.toDateString() === aujourdHui.toDateString();
+  if (estAujourdHui) {
+    return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  return d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' });
+}
+
+function formatDateDivider(iso) {
+  const d = new Date(iso);
+  const today = new Date();
+  const yesterday = new Date(today);
+  yesterday.setDate(yesterday.getDate() - 1);
+
+  if (d.toDateString() === today.toDateString()) return "Aujourd'hui";
+  if (d.toDateString() === yesterday.toDateString()) return 'Hier';
+  return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+// Fermer modal en cliquant dehors
+document.getElementById('transactionModal').addEventListener('click', function(e) {
+  if (e.target === this) closeTransactionModal();
+});
+
+</script>
+</body>
+</html>

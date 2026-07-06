@@ -1,0 +1,43 @@
+========================================
+  FANKÈ — Dossier des photos produits
+========================================
+
+C'est ici que vous devez mettre les photos de vos produits.
+
+COMMENT AJOUTER UNE PHOTO :
+────────────────────────────
+1. Prenez une belle photo du produit
+   (fond blanc ou clair de préférence, bonne lumière)
+
+2. Nommez le fichier simplement, sans espaces ni accents :
+   Exemples :
+     piment-rouge.jpg
+     ail-blanc.jpg
+     oignon.jpg
+     gingembre.jpg
+     tomate-sechee.jpg
+
+3. Copiez le fichier dans CE dossier (images/produits/)
+
+4. Ouvrez le fichier products.js
+   Trouvez le produit concerné
+   Dans le champ "image", entrez le chemin :
+     image: 'images/produits/piment-rouge.jpg'
+
+5. Sauvegardez products.js et rafraîchissez le navigateur.
+   La photo apparaît automatiquement sur toutes les pages !
+
+FORMATS ACCEPTÉS :
+──────────────────
+  .jpg  .jpeg  .png  .webp
+
+TAILLE RECOMMANDÉE :
+────────────────────
+  - Largeur minimale : 600px
+  - Format carré ou légèrement portrait (ex: 600x600 ou 600x700)
+  - Poids max recommandé : 500 Ko pour un chargement rapide
+
+Si la photo ne s'affiche pas → vérifiez que le nom du fichier
+est exactement le même dans products.js (majuscules/minuscules).
+
+========================================

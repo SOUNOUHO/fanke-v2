@@ -1,0 +1,483 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Confirmation de Livraison — FANKÈ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+  <script src="fanke-config.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:#0d1117;color:#e0e0e0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:1.5rem}
+
+    nav{width:100%;max-width:480px;display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem}
+    .nav-logo{font-family:'Playfair Display',serif;color:#f5c518;font-size:1.4rem;text-decoration:none}
+    .nav-back{color:rgba(255,255,255,.6);font-size:.85rem;text-decoration:none;display:flex;align-items:center;gap:.3rem}
+    .nav-back:hover{color:#fff}
+
+    .card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:2rem;width:100%;max-width:480px;margin-bottom:1.2rem}
+
+    h1{font-family:'Playfair Display',serif;color:#fff;font-size:1.6rem;margin-bottom:.4rem;text-align:center}
+    .subtitle{color:rgba(255,255,255,.5);font-size:.88rem;text-align:center;margin-bottom:2rem;line-height:1.6}
+
+    /* TABS */
+    .tabs{display:flex;gap:.5rem;background:rgba(255,255,255,.06);border-radius:10px;padding:.3rem;margin-bottom:1.5rem}
+    .tab{flex:1;padding:.65rem;text-align:center;border-radius:8px;cursor:pointer;font-size:.88rem;font-weight:600;color:rgba(255,255,255,.5);transition:all .2s}
+    .tab.active{background:#f5c518;color:#1a1a2e}
+
+    .panel{display:none}
+    .panel.visible{display:block}
+
+    .form-group{margin-bottom:1rem}
+    label{display:block;color:rgba(255,255,255,.6);font-size:.82rem;font-weight:600;margin-bottom:.4rem}
+    .form-control{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:.8rem 1rem;color:#fff;font-size:.95rem;outline:none;transition:border-color .2s;font-family:'Inter',sans-serif}
+    .form-control:focus{border-color:rgba(245,197,24,.5)}
+    .form-control::placeholder{color:rgba(255,255,255,.3)}
+
+    /* CODE CLIENT — grand affichage */
+    .code-display{background:linear-gradient(135deg,rgba(245,197,24,.15),rgba(245,197,24,.05));border:2px solid rgba(245,197,24,.4);border-radius:16px;padding:2rem;text-align:center;margin-bottom:1.5rem}
+    .code-label{color:rgba(255,255,255,.6);font-size:.85rem;margin-bottom:.8rem}
+    .code-digits{display:flex;gap:.8rem;justify-content:center;margin-bottom:.8rem}
+    .code-digit{width:56px;height:72px;background:rgba(245,197,24,.15);border:2px solid rgba(245,197,24,.5);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;color:#f5c518;font-family:monospace}
+    .code-note{color:rgba(255,255,255,.5);font-size:.78rem;line-height:1.5}
+    .code-timer{color:#f5c518;font-size:.85rem;font-weight:700;margin-top:.5rem}
+
+    /* SAISIE CODE LIVREUR */
+    .code-input-row{display:flex;gap:.6rem;justify-content:center;margin-bottom:1.5rem}
+    .code-input{width:58px;height:68px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.15);border-radius:12px;text-align:center;font-size:2rem;font-weight:900;color:#fff;font-family:monospace;outline:none;transition:all .2s}
+    .code-input:focus{border-color:#f5c518;background:rgba(245,197,24,.08)}
+    .code-input.filled{border-color:rgba(245,197,24,.6);background:rgba(245,197,24,.06)}
+    .code-input.erreur{border-color:#ff4444;animation:shake .3s}
+
+    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+    /* PHOTO UPLOAD */
+    .photo-zone{border:2px dashed rgba(255,255,255,.2);border-radius:12px;padding:1.5rem;text-align:center;cursor:pointer;position:relative;transition:all .3s}
+    .photo-zone:hover{border-color:rgba(245,197,24,.4);background:rgba(245,197,24,.04)}
+    .photo-zone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+    .photo-zone p{color:rgba(255,255,255,.5);font-size:.85rem}
+    .photo-preview{width:100%;max-height:200px;object-fit:cover;border-radius:8px;margin-top:1rem;display:none}
+
+    .btn{width:100%;padding:.9rem;border:none;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;transition:all .3s;font-family:'Inter',sans-serif;margin-bottom:.7rem}
+    .btn-primary{background:linear-gradient(135deg,#f5c518,#e0a800);color:#1a1a2e}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(245,197,24,.3)}
+    .btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
+    .btn-danger{background:rgba(255,59,48,.15);color:#ff6b6b;border:1px solid rgba(255,59,48,.3)}
+    .btn-danger:hover{background:rgba(255,59,48,.25)}
+    .btn-secondary{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15)}
+
+    /* RÉSULTAT */
+    .result-box{border-radius:14px;padding:1.8rem;text-align:center;display:none}
+    .result-box.visible{display:block}
+    .result-box.succes{background:rgba(46,125,50,.12);border:1px solid rgba(46,125,50,.4)}
+    .result-box.erreur{background:rgba(255,59,48,.08);border:1px solid rgba(255,59,48,.3)}
+    .result-box.litige{background:rgba(255,152,0,.08);border:1px solid rgba(255,152,0,.3)}
+    .result-icon{font-size:3.5rem;margin-bottom:.8rem}
+    .result-title{font-size:1.3rem;font-weight:700;margin-bottom:.5rem;color:#fff}
+    .result-text{color:rgba(255,255,255,.6);font-size:.9rem;line-height:1.6}
+
+    /* INFO LIVRAISON */
+    .info-livraison{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1.2rem;margin-bottom:1.2rem}
+    .info-row{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.06)}
+    .info-row:last-child{border-bottom:none}
+    .info-label{color:rgba(255,255,255,.5);font-size:.82rem}
+    .info-value{color:#fff;font-size:.88rem;font-weight:600}
+
+    /* COMMENT ÇA MARCHE */
+    .how-it-works{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:1.5rem;margin-top:1.2rem}
+    .how-it-works h3{color:#f5c518;font-size:.95rem;margin-bottom:1rem}
+    .step-row{display:flex;gap:.8rem;align-items:flex-start;margin-bottom:.8rem}
+    .step-num{width:26px;height:26px;border-radius:50%;background:rgba(245,197,24,.2);color:#f5c518;font-weight:900;font-size:.78rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .step-text{color:rgba(255,255,255,.65);font-size:.85rem;line-height:1.5}
+
+    .alert{background:rgba(255,152,0,.1);border:1px solid rgba(255,152,0,.3);border-radius:10px;padding:1rem;color:rgba(255,255,255,.7);font-size:.85rem;line-height:1.6;margin-bottom:1rem}
+    .alert strong{color:#ffa726}
+
+    .litige-form{display:none;margin-top:1rem}
+    .litige-form.visible{display:block}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">FANKÈ</a>
+  <a href="livraison.html" class="nav-back">← Livraisons</a>
+</nav>
+
+<div style="width:100%;max-width:480px">
+  <h1>Confirmation Livraison</h1>
+  <p class="subtitle">Système de sécurité FANKÈ — Le paiement du livreur est débloqué uniquement après confirmation</p>
+</div>
+
+<!-- TABS -->
+<div class="card" style="padding:1.2rem">
+  <div class="tabs">
+    <div class="tab active" id="tabClient" onclick="changerOnglet('client')">📱 Je suis Client</div>
+    <div class="tab" id="tabLivreur" onclick="changerOnglet('livreur')">🛵 Je suis Livreur</div>
+  </div>
+
+  <!-- ════════ PANEL CLIENT ════════ -->
+  <div class="panel visible" id="panelClient">
+    <div class="alert">
+      <strong>⚠️ Important :</strong> Donnez ce code au livreur <strong>seulement quand vous avez bien reçu votre colis</strong>. Sans ce code, le livreur n'est pas payé.
+    </div>
+
+    <div class="form-group">
+      <label>Votre numéro de commande ou de livraison</label>
+      <input class="form-control" id="clientNumeroCmd" placeholder="Ex: LVR-1234567890 ou CMD-123"/>
+    </div>
+    <div class="form-group">
+      <label>Votre nom</label>
+      <input class="form-control" id="clientNom" placeholder="Votre prénom et nom"/>
+    </div>
+
+    <button class="btn btn-primary" onclick="genererCodeClient()">🔢 Obtenir mon code de confirmation</button>
+
+    <!-- Code généré -->
+    <div id="codeClientBox" style="display:none">
+      <div class="code-display">
+        <div class="code-label">Votre code de livraison — à donner au livreur</div>
+        <div class="code-digits" id="codeDigits">
+          <div class="code-digit" id="d1">-</div>
+          <div class="code-digit" id="d2">-</div>
+          <div class="code-digit" id="d3">-</div>
+          <div class="code-digit" id="d4">-</div>
+        </div>
+        <div class="code-note">👆 Montrez ce code au livreur quand il remet votre colis<br/>Ce code expire dans <span id="timerDisplay">15:00</span></div>
+      </div>
+
+      <div class="info-livraison" id="infoLivraison"></div>
+
+      <div style="margin-bottom:.8rem">
+        <button class="btn btn-secondary" onclick="partagerCode()">📤 Partager ce code par WhatsApp</button>
+      </div>
+
+      <div class="alert" style="margin-top:.5rem">
+        <strong>🚨 Problème avec votre livraison ?</strong><br/>
+        <button onclick="document.getElementById('litigenClientForm').classList.toggle('visible')" style="background:none;border:none;color:#ffa726;cursor:pointer;font-weight:700;padding:0;margin-top:.3rem">Signaler un problème →</button>
+      </div>
+      <div class="litige-form" id="litigenClientForm">
+        <div class="form-group">
+          <label>Décrivez le problème</label>
+          <textarea class="form-control" id="litigenDesc" rows="3" placeholder="Ex: Le livreur ne répond plus, le colis est endommagé..."></textarea>
+        </div>
+        <button class="btn btn-danger" onclick="signalerProbleme()">🚨 Signaler le problème à FANKÈ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ PANEL LIVREUR ════════ -->
+  <div class="panel" id="panelLivreur">
+    <div class="alert">
+      <strong>🔢 Saisissez le code</strong> donné par le client pour confirmer la livraison et débloquer votre paiement.
+    </div>
+
+    <div class="form-group">
+      <label>Votre ID livreur (de votre tableau de bord)</label>
+      <input class="form-control" id="livreurId" placeholder="Ex: LR-12345678" id="livreurIdInput"/>
+    </div>
+    <div class="form-group">
+      <label>Code donné par le client (4 chiffres)</label>
+      <div class="code-input-row">
+        <input class="code-input" id="ci1" maxlength="1" inputmode="numeric" pattern="[0-9]" onInput="avancerCode(this,'ci2')" onKeyDown="retourCode(event,this,null)"/>
+        <input class="code-input" id="ci2" maxlength="1" inputmode="numeric" pattern="[0-9]" onInput="avancerCode(this,'ci3')" onKeyDown="retourCode(event,this,'ci1')"/>
+        <input class="code-input" id="ci3" maxlength="1" inputmode="numeric" pattern="[0-9]" onInput="avancerCode(this,'ci4')" onKeyDown="retourCode(event,this,'ci2')"/>
+        <input class="code-input" id="ci4" maxlength="1" inputmode="numeric" pattern="[0-9]" onInput="avancerCode(this,null)"   onKeyDown="retourCode(event,this,'ci3')"/>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Photo de la livraison (obligatoire)</label>
+      <div class="photo-zone">
+        <input type="file" id="photoLivraison" accept="image/*" onchange="previewPhoto(this)"/>
+        <p>📸 Prenez une photo du colis remis au client<br/><small>Cette photo prouve la livraison</small></p>
+        <img class="photo-preview" id="photoPreview"/>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="btnConfirmer" onclick="confirmerLivraison()">✅ Confirmer la livraison</button>
+
+    <!-- Résultats -->
+    <div class="result-box succes" id="resultSucces">
+      <div class="result-icon">✅</div>
+      <div class="result-title">Livraison confirmée !</div>
+      <div class="result-text">
+        Bravo ! Votre paiement est débloqué.<br/>
+        L'équipe FANKÈ va vous transférer votre argent.<br/><br/>
+        <strong style="color:#f5c518">Votre score augmente 🏆</strong>
+      </div>
+      <a id="btnWaSucces" href="#" target="_blank" style="display:inline-block;margin-top:1.2rem;background:#25d366;color:#fff;padding:.8rem 1.5rem;border-radius:10px;font-weight:700;text-decoration:none;font-size:.9rem">
+        📱 Contacter FANKÈ pour le paiement
+      </a>
+    </div>
+
+    <div class="result-box erreur" id="resultErreur">
+      <div class="result-icon">❌</div>
+      <div class="result-title">Code incorrect</div>
+      <div class="result-text">
+        Le code saisi ne correspond pas ou a déjà été utilisé.<br/>
+        Demandez au client de vous montrer son code.
+      </div>
+      <button class="btn btn-secondary" onclick="reinitialiserCode()" style="margin-top:1rem">↩️ Réessayer</button>
+    </div>
+  </div>
+</div>
+
+<!-- COMMENT ÇA MARCHE -->
+<div class="how-it-works" style="width:100%;max-width:480px">
+  <h3>Comment ça marche ?</h3>
+  <div class="step-row">
+    <div class="step-num">1</div>
+    <div class="step-text"><strong>Le client passe sa commande</strong> — FANKÈ génère un code secret à 4 chiffres unique pour cette livraison</div>
+  </div>
+  <div class="step-row">
+    <div class="step-num">2</div>
+    <div class="step-text"><strong>Le livreur récupère et livre</strong> — GPS actif, itinéraire enregistré</div>
+  </div>
+  <div class="step-row">
+    <div class="step-num">3</div>
+    <div class="step-text"><strong>À la remise du colis</strong> — le client donne le code au livreur</div>
+  </div>
+  <div class="step-row">
+    <div class="step-num">4</div>
+    <div class="step-text"><strong>Livreur entre le code ici</strong> + photo du colis → paiement débloqué ✅</div>
+  </div>
+  <div class="step-row">
+    <div class="step-num">⚠️</div>
+    <div class="step-text"><strong>En cas de fraude</strong> : caution confisquée + blacklist public + signalement</div>
+  </div>
+</div>
+
+<script>
+const API_URL = typeof FANKE_CONFIG !== 'undefined' ? FANKE_CONFIG.VENDORS_API_URL : '';
+const WA_NUM  = typeof FANKE_CONFIG !== 'undefined' ? FANKE_CONFIG.WHATSAPP : '22955027132';
+
+let codeClientGenere = '';
+let confirmationId   = '';
+let timerInterval    = null;
+
+// ── Changer d'onglet ──
+function changerOnglet(onglet) {
+  document.getElementById('tabClient').classList.toggle('active', onglet === 'client');
+  document.getElementById('tabLivreur').classList.toggle('active', onglet === 'livreur');
+  document.getElementById('panelClient').classList.toggle('visible', onglet === 'client');
+  document.getElementById('panelLivreur').classList.toggle('visible', onglet === 'livreur');
+}
+
+// ── Lire les params URL ──
+function lireParams() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('role') === 'livreur') changerOnglet('livreur');
+  if (params.get('livreur_id')) document.getElementById('livreurId').value = params.get('livreur_id');
+  const code = params.get('code');
+  if (code && code.length === 4) {
+    changerOnglet('livreur');
+    ['ci1','ci2','ci3','ci4'].forEach((id, i) => {
+      const el = document.getElementById(id);
+      el.value = code[i];
+      el.classList.add('filled');
+    });
+  }
+}
+
+// ── Générer le code pour le CLIENT ──
+async function genererCodeClient() {
+  const nom = document.getElementById('clientNom').value.trim();
+  const cmd = document.getElementById('clientNumeroCmd').value.trim();
+
+  if (!nom) { alert('Veuillez entrer votre nom.'); return; }
+
+  // Générer code localement (fallback si API indispo)
+  codeClientGenere = String(Math.floor(1000 + Math.random() * 9000));
+
+  if (API_URL) {
+    try {
+      const resp = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'generer_code_livraison',
+          clientNom: nom,
+          livreurId: cmd || 'DIRECT',
+          livreurNom: '',
+          livreurTel: '',
+        }),
+      });
+      const data = await resp.json();
+      if (data.code) { codeClientGenere = data.code; confirmationId = data.id || ''; }
+    } catch(e) { console.warn('API indispo, code local.'); }
+  }
+
+  // Afficher les 4 chiffres
+  ['d1','d2','d3','d4'].forEach((id, i) => {
+    document.getElementById(id).textContent = codeClientGenere[i];
+  });
+
+  // Info livraison
+  document.getElementById('infoLivraison').innerHTML = `
+    <div class="info-row"><span class="info-label">👤 Client</span><span class="info-value">${nom}</span></div>
+    <div class="info-row"><span class="info-label">📦 Réf.</span><span class="info-value">${cmd || 'Non renseigné'}</span></div>
+    <div class="info-row"><span class="info-label">📅 Heure</span><span class="info-value">${new Date().toLocaleTimeString('fr-FR')}</span></div>
+    <div class="info-row"><span class="info-label">✅ Statut</span><span class="info-value" style="color:#4caf50">En attente de livraison</span></div>
+  `;
+
+  document.getElementById('codeClientBox').style.display = 'block';
+
+  // Timer 15 minutes
+  let secondes = 900;
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    secondes--;
+    const m = Math.floor(secondes / 60);
+    const s = secondes % 60;
+    document.getElementById('timerDisplay').textContent = `${m}:${s.toString().padStart(2,'0')}`;
+    if (secondes <= 0) {
+      clearInterval(timerInterval);
+      document.getElementById('timerDisplay').textContent = 'Expiré';
+      document.getElementById('timerDisplay').style.color = '#ff4444';
+    }
+  }, 1000);
+}
+
+function partagerCode() {
+  const nom = document.getElementById('clientNom').value.trim();
+  const msg = encodeURIComponent(
+    `📦 *Code de livraison FANKÈ*\n\n` +
+    `Client : ${nom}\n` +
+    `Code : *${codeClientGenere}*\n\n` +
+    `Donnez ce code au livreur quand il remet votre colis.`
+  );
+  window.open(`https://wa.me/?text=${msg}`, '_blank');
+}
+
+function signalerProbleme() {
+  const desc = document.getElementById('litigenDesc').value.trim();
+  if (!desc) { alert('Décrivez le problème.'); return; }
+  const msg = encodeURIComponent(
+    `🚨 *SIGNALEMENT LIVRAISON*\n\n` +
+    `Client : ${document.getElementById('clientNom').value}\n` +
+    `Réf : ${document.getElementById('clientNumeroCmd').value || '—'}\n` +
+    `Problème : ${desc}`
+  );
+  window.open(`https://wa.me/${WA_NUM}?text=${msg}`, '_blank');
+}
+
+// ── Navigation code livreur (digit par digit) ──
+function avancerCode(el, nextId) {
+  el.value = el.value.replace(/[^0-9]/g, '');
+  if (el.value) {
+    el.classList.add('filled');
+    if (nextId) document.getElementById(nextId).focus();
+    else verifierCodeComplet();
+  } else {
+    el.classList.remove('filled');
+  }
+}
+
+function retourCode(e, el, prevId) {
+  if (e.key === 'Backspace' && !el.value && prevId) {
+    document.getElementById(prevId).focus();
+  }
+}
+
+function verifierCodeComplet() {
+  const code = ['ci1','ci2','ci3','ci4'].map(id => document.getElementById(id).value).join('');
+  if (code.length === 4) document.getElementById('btnConfirmer').style.background = 'linear-gradient(135deg,#4caf50,#2e7d32)';
+}
+
+function reinitialiserCode() {
+  ['ci1','ci2','ci3','ci4'].forEach(id => {
+    const el = document.getElementById(id);
+    el.value = '';
+    el.classList.remove('filled','erreur');
+  });
+  document.getElementById('resultErreur').classList.remove('visible');
+  document.getElementById('btnConfirmer').style.background = '';
+  document.getElementById('ci1').focus();
+}
+
+// ── Confirmer la livraison (côté livreur) ──
+async function confirmerLivraison() {
+  const code       = ['ci1','ci2','ci3','ci4'].map(id => document.getElementById(id).value).join('');
+  const livreurId  = document.getElementById('livreurId').value.trim();
+  const photoFile  = document.getElementById('photoLivraison').files[0];
+
+  if (code.length < 4 || code.includes('')) {
+    ['ci1','ci2','ci3','ci4'].forEach(id => document.getElementById(id).classList.add('erreur'));
+    setTimeout(() => ['ci1','ci2','ci3','ci4'].forEach(id => document.getElementById(id).classList.remove('erreur')), 800);
+    return;
+  }
+  if (!livreurId) { alert('Entrez votre ID livreur (visible sur votre tableau de bord).'); return; }
+  if (!photoFile) { alert('Prenez une photo de la livraison (obligatoire).'); return; }
+
+  const btn = document.getElementById('btnConfirmer');
+  btn.disabled  = true;
+  btn.textContent = '⏳ Vérification...';
+
+  let success = false;
+
+  if (API_URL) {
+    try {
+      const resp = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'confirmer_livraison',
+          livreurId,
+          code,
+          notes: 'Confirmé depuis confirmation-livraison.html',
+        }),
+      });
+      const data = await resp.json();
+      success = data.success === true;
+    } catch(e) {
+      console.warn('API indispo');
+      // En mode démo : accepter n'importe quel code à 4 chiffres
+      success = code.length === 4;
+    }
+  } else {
+    // Démo locale
+    success = true;
+  }
+
+  btn.disabled = false;
+  btn.textContent = '✅ Confirmer la livraison';
+
+  if (success) {
+    document.getElementById('resultSucces').classList.add('visible');
+    document.getElementById('resultErreur').classList.remove('visible');
+
+    // Lien WhatsApp pour paiement
+    const msgPaiement = encodeURIComponent(
+      `✅ *LIVRAISON CONFIRMÉE*\n\n` +
+      `Livreur ID : ${livreurId}\n` +
+      `Code : ${code}\n` +
+      `Heure : ${new Date().toLocaleString('fr-FR')}\n\n` +
+      `Merci de procéder au paiement.`
+    );
+    document.getElementById('btnWaSucces').href = `https://wa.me/${WA_NUM}?text=${msgPaiement}`;
+  } else {
+    document.getElementById('resultErreur').classList.add('visible');
+    document.getElementById('resultSucces').classList.remove('visible');
+    ['ci1','ci2','ci3','ci4'].forEach(id => document.getElementById(id).classList.add('erreur'));
+    setTimeout(() => ['ci1','ci2','ci3','ci4'].forEach(id => document.getElementById(id).classList.remove('erreur')), 800);
+  }
+}
+
+// ── Aperçu photo ──
+function previewPhoto(input) {
+  if (input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = document.getElementById('photoPreview');
+      img.src = e.target.result;
+      img.style.display = 'block';
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', lireParams);
+</script>
+</body>
+</html>

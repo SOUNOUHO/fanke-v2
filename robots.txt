@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Bloquer les dashboards et pages admin
+Disallow: /dashboard-admin.html
+Disallow: /dashboard-vendeur.html
+Disallow: /dashboard-affilie.html
+Disallow: /livreur-dashboard.html
+
+# Sitemap
+Sitemap: https://fanke-epices.netlify.app/sitemap.xml

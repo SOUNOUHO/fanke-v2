@@ -1,0 +1,245 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Connexion grossiste — FANKÈ</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    body { background:#f0f2f5; display:flex; flex-direction:column; min-height:100vh; }
+    .login-page { flex:1; display:flex; align-items:center; justify-content:center; padding:5rem 1rem; }
+    .login-card {
+      background:#fff; border-radius:var(--r-lg); border:1px solid var(--border);
+      padding:2.5rem 2rem; box-shadow:var(--shadow); width:100%; max-width:420px;
+    }
+    .login-logo { text-align:center; margin-bottom:1.5rem; }
+    .login-logo .brand { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:900; color:#1a1a2e; }
+    .login-logo .brand span { color:#c8102e; }
+    .login-logo p { font-size:.82rem; color:var(--text3); margin-top:.3rem; }
+
+    .login-title { font-family:'Playfair Display',serif; font-size:1.3rem; text-align:center; margin-bottom:1.5rem; color:#1a1a2e; }
+
+    .form-group { margin-bottom:1rem; }
+    .form-label { display:block; font-size:.82rem; font-weight:700; color:#1a1a2e; margin-bottom:.35rem; }
+    .form-input {
+      width:100%; padding:.85rem 1rem; border:2px solid #e8e8e8; border-radius:var(--r);
+      font-size:.95rem; font-family:'Inter',sans-serif; box-sizing:border-box; transition:border-color .2s;
+    }
+    .form-input:focus { outline:none; border-color:#1a1a2e; }
+    .form-input.error { border-color:#c8102e; }
+
+    .pwd-wrap { position:relative; }
+    .pwd-toggle { position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; font-size:1rem; }
+
+    .btn-login {
+      width:100%; padding:.95rem; background:#1a1a2e; color:#fff; border:none;
+      border-radius:var(--r); font-size:1rem; font-weight:700; cursor:pointer; margin-top:.5rem;
+      display:flex; align-items:center; justify-content:center; gap:.5rem; transition:background .2s;
+    }
+    .btn-login:hover { background:#0f3460; }
+    .btn-login:disabled { background:#aaa; cursor:not-allowed; }
+
+    .error-global {
+      background:#ffebee; border:1px solid #ef9a9a; border-radius:var(--r);
+      padding:.8rem 1rem; font-size:.85rem; color:#c62828; margin-bottom:1rem; display:none;
+    }
+    .success-global {
+      background:#e8f5e9; border:1px solid #a5d6a7; border-radius:var(--r);
+      padding:.8rem 1rem; font-size:.85rem; color:#2e7d32; margin-bottom:1rem; display:none;
+    }
+
+    .divider { text-align:center; font-size:.78rem; color:var(--text3); margin:1.2rem 0; }
+
+    .links { text-align:center; font-size:.82rem; color:var(--text2); }
+    .links a { color:#c8102e; font-weight:700; text-decoration:none; }
+
+    .attente-card {
+      background:linear-gradient(135deg,#fff8e1,#fffde7);
+      border:1.5px solid #f5c518; border-radius:var(--r-lg);
+      padding:1.5rem; text-align:center; display:none;
+    }
+    .attente-card h3 { font-size:1.1rem; font-weight:700; margin-bottom:.5rem; }
+    .attente-card p  { font-size:.85rem; color:var(--text2); }
+
+    .spinner { display:inline-block; width:16px; height:16px; border:2px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+<nav class="navbar scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">FANKÈ<span class="logo-dot"></span></a>
+  </div>
+</nav>
+
+<div class="login-page">
+  <div style="width:100%;max-width:420px">
+
+    <div class="login-card" id="loginCard">
+      <div class="login-logo">
+        <div class="brand">FANKÈ<span>.</span></div>
+        <p>Espace Grossiste</p>
+      </div>
+
+      <div class="login-title">🔐 Connexion</div>
+
+      <div class="error-global"   id="errGlobal"></div>
+      <div class="success-global" id="succGlobal"></div>
+
+      <div class="form-group">
+        <label class="form-label">Adresse email</label>
+        <input type="email" id="loginEmail" class="form-input" placeholder="votre@email.com"
+          onkeydown="if(event.key==='Enter') seConnecter()"/>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Mot de passe</label>
+        <div class="pwd-wrap">
+          <input type="password" id="loginPwd" class="form-input" placeholder="Votre mot de passe"
+            onkeydown="if(event.key==='Enter') seConnecter()"/>
+          <button type="button" class="pwd-toggle" onclick="togglePwd()">👁️</button>
+        </div>
+      </div>
+
+      <button class="btn-login" id="btnLogin" onclick="seConnecter()">
+        🚀 Se connecter
+      </button>
+
+      <div class="divider">— ou —</div>
+
+      <div class="links">
+        Pas encore grossiste ? <a href="inscription-grossiste.html">S'inscrire gratuitement →</a>
+      </div>
+
+      <div style="text-align:center;margin-top:.8rem">
+        <a href="#" onclick="resetPassword()" style="font-size:.78rem;color:var(--text3)">Mot de passe oublié ?</a>
+      </div>
+    </div>
+
+    <!-- Compte en attente de validation -->
+    <div class="attente-card" id="attenteCard">
+      <div style="font-size:3rem;margin-bottom:.8rem">⏳</div>
+      <h3>Compte en cours de validation</h3>
+      <p>Votre compte est en attente de validation par l'équipe FANKÈ.<br>Vous recevrez un email dès que votre accès est activé (sous 24h).</p>
+      <br>
+      <a href="index.html" style="display:inline-block;background:#1a1a2e;color:#fff;padding:.7rem 1.5rem;border-radius:var(--r);font-weight:700;text-decoration:none;font-size:.9rem">
+        ← Retour à l'accueil
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+const _SB_URL = 'https://xlfvlwdghjjtvlbtnnqt.supabase.co';
+const _SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhsZnZsd2RnaGpqdHZsYnRubnF0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI3Njc2MTIsImV4cCI6MjA5ODM0MzYxMn0.LVKesI8tp0gCI1QCeabpCKV_mQlrk95oHfKONJXOu8w';
+const sb = window.supabase.createClient(_SB_URL, _SB_KEY);
+</script>
+<script>
+
+// Rediriger si déjà connecté
+sb.auth.getSession().then(({ data }) => {
+  if (data.session) verifierEtRediriger(data.session.user.id);
+});
+
+function togglePwd() {
+  const inp = document.getElementById('loginPwd');
+  const btn = document.querySelector('.pwd-toggle');
+  if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
+  else { inp.type = 'password'; btn.textContent = '👁️'; }
+}
+
+function afficherErreur(msg) {
+  const el = document.getElementById('errGlobal');
+  el.textContent = msg;
+  el.style.display = 'block';
+  document.getElementById('succGlobal').style.display = 'none';
+}
+
+function afficherSucces(msg) {
+  const el = document.getElementById('succGlobal');
+  el.textContent = msg;
+  el.style.display = 'block';
+  document.getElementById('errGlobal').style.display = 'none';
+}
+
+async function seConnecter() {
+  document.getElementById('errGlobal').style.display  = 'none';
+  document.getElementById('succGlobal').style.display = 'none';
+
+  const email = document.getElementById('loginEmail').value.trim();
+  const pwd   = document.getElementById('loginPwd').value;
+
+  if (!email || !pwd) { afficherErreur('Veuillez remplir tous les champs.'); return; }
+
+  const btn = document.getElementById('btnLogin');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Connexion...';
+
+  try {
+    const { data, error } = await sb.auth.signInWithPassword({ email, password: pwd });
+    if (error) throw new Error(error.message);
+
+    await verifierEtRediriger(data.user.id);
+
+  } catch(e) {
+    let msg = e.message;
+    if (msg.includes('Invalid login')) msg = 'Email ou mot de passe incorrect.';
+    if (msg.includes('Email not confirmed')) msg = 'Veuillez confirmer votre email avant de vous connecter.';
+    afficherErreur('❌ ' + msg);
+    btn.disabled = false;
+    btn.innerHTML = '🚀 Se connecter';
+  }
+}
+
+async function verifierEtRediriger(userId) {
+  // Vérifier le statut du vendeur
+  const { data: vendeur, error } = await sb
+    .from('vendeurs')
+    .select('statut, nom_boutique')
+    .eq('user_id', userId)
+    .single();
+
+  if (error || !vendeur) {
+    afficherErreur('profil grossiste introuvable. Contactez le support FANKÈ.');
+    const btn = document.getElementById('btnLogin');
+    btn.disabled = false;
+    btn.innerHTML = '🚀 Se connecter';
+    return;
+  }
+
+  if (vendeur.statut === 'en_attente') {
+    document.getElementById('loginCard').style.display  = 'none';
+    document.getElementById('attenteCard').style.display = 'block';
+    return;
+  }
+
+  if (vendeur.statut === 'suspendu' || vendeur.statut === 'refuse') {
+    afficherErreur('❌ Votre compte a été suspendu. Contactez FANKÈ.');
+    const btn = document.getElementById('btnLogin');
+    btn.disabled = false;
+    btn.innerHTML = '🚀 Se connecter';
+    return;
+  }
+
+  // Statut actif → rediriger vers dashboard
+  window.location.href = 'dashboard-grossiste.html';
+}
+
+async function resetPassword() {
+  const email = document.getElementById('loginEmail').value.trim();
+  if (!email) { afficherErreur('Entrez votre email d\'abord.'); return; }
+
+  const { error } = await sb.auth.resetPasswordForEmail(email);
+  if (error) afficherErreur('Erreur: ' + error.message);
+  else afficherSucces('✅ Email de réinitialisation envoyé ! Vérifiez votre boîte mail.');
+}
+
+</script>
+</body>
+</html>
+

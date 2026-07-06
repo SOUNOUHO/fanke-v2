@@ -1,0 +1,667 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Boutique Grossiste — FANKÈ</title>
+  <meta name="description" content="Boutique grossiste sur FANKÈ, la marketplace culinaire du Bénin. Commandez en gros directement sur WhatsApp."/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── Boutique page styles ── */
+    .bq-hero {
+      background: var(--cream); padding: 6rem 0 3rem; border-bottom: 1px solid var(--border);
+    }
+    .bq-hero-inner {
+      display: flex; align-items: center; gap: 2.5rem; flex-wrap: wrap;
+    }
+    .bq-avatar {
+      width: 120px; height: 120px; border-radius: 50%; overflow: hidden;
+      flex-shrink: 0; border: 4px solid #fff; box-shadow: var(--shadow-lg);
+    }
+    .bq-avatar-img { width: 100%; height: 100%; object-fit: cover; }
+    .bq-avatar-initiales {
+      width: 100%; height: 100%; background: var(--red); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 2.5rem;
+    }
+    .bq-hero-info { flex: 1; min-width: 220px; }
+    .bq-hero-info h1 { font-size: 2rem; margin-bottom: .4rem; display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+    .bq-boutique { font-size: 1.1rem; color: var(--text2); margin-bottom: .4rem; }
+    .bq-lieu { font-size: .95rem; color: var(--text3); margin-bottom: .8rem; }
+    .bq-meta { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+    .bq-note { color: var(--gold); font-size: 1rem; }
+    .bq-membre { font-size: .82rem; color: var(--text3); }
+    .bq-contact-btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: #25d366; color: #fff; padding: .7rem 1.5rem;
+      border-radius: 100px; font-weight: 700; font-size: .95rem;
+      text-decoration: none; transition: var(--t); margin-top: 1rem;
+    }
+    .bq-contact-btn:hover { background: #1da851; transform: translateY(-2px); }
+
+    /* ── Sections ── */
+    .bq-section { padding: 3rem 0; }
+    .bq-section + .bq-section { border-top: 1px solid var(--border); }
+    .bq-section-title {
+      font-family: 'Playfair Display', serif; font-size: 1.4rem;
+      margin-bottom: 1.5rem; color: var(--text);
+    }
+
+    /* ── Description ── */
+    .bq-desc {
+      font-size: 1rem; color: var(--text2); line-height: 1.8;
+      max-width: 700px;
+    }
+
+    /* ── Partager le lien ── */
+    .bq-share-box {
+      background: var(--cream); border: 1px solid var(--border); border-radius: var(--r-lg);
+      padding: 1.5rem; max-width: 600px;
+    }
+    .bq-share-title { font-weight: 700; font-size: .95rem; margin-bottom: 1rem; color: var(--text); }
+    .bq-share-row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+    .bq-share-url {
+      flex: 1; min-width: 200px; background: #fff; border: 1px solid var(--border);
+      border-radius: var(--r); padding: .6rem 1rem; font-size: .82rem;
+      color: var(--text2); font-family: monospace; overflow: hidden;
+      text-overflow: ellipsis; white-space: nowrap;
+    }
+    .bq-copy-btn {
+      background: var(--red); color: #fff; border: none; border-radius: var(--r);
+      padding: .6rem 1.2rem; font-weight: 700; font-size: .85rem;
+      cursor: pointer; transition: var(--t); white-space: nowrap;
+    }
+    .bq-copy-btn:hover { background: #b71c1c; }
+    .bq-copy-btn.copied { background: #2e7d32; }
+    .bq-wa-share {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: #25d366; color: #fff; padding: .6rem 1.2rem;
+      border-radius: var(--r); font-weight: 700; font-size: .85rem;
+      text-decoration: none; transition: var(--t); white-space: nowrap;
+    }
+    .bq-wa-share:hover { background: #1da851; }
+
+    /* ── Produits vendus ── */
+    .bq-prods-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem;
+    }
+    .bq-prod-card {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--r-lg);
+      padding: 1.2rem; text-align: center; transition: var(--t);
+    }
+    .bq-prod-card:hover { border-color: var(--red); transform: translateY(-3px); box-shadow: var(--shadow); }
+    .bq-prod-emoji { font-size: 2rem; margin-bottom: .5rem; }
+    .bq-prod-name { font-size: .88rem; font-weight: 600; color: var(--text); }
+
+    /* ── Formulaire de commande ── */
+    .bq-order-section { background: var(--cream); padding: 3rem 0; border-top: 1px solid var(--border); }
+    .bq-order-card {
+      background: #fff; border-radius: var(--r-lg); border: 1px solid var(--border);
+      padding: 2rem; max-width: 680px; box-shadow: var(--shadow);
+    }
+    .bq-order-card h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: .4rem; }
+    .bq-order-card p { color: var(--text2); font-size: .9rem; margin-bottom: 1.5rem; }
+    .bq-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .bq-form-group { display: flex; flex-direction: column; gap: .4rem; }
+    .bq-form-group.full { grid-column: 1 / -1; }
+    .bq-form-group label { font-size: .82rem; font-weight: 600; color: var(--text); }
+    .bq-form-group label span { color: var(--red); }
+    .bq-form-group input, .bq-form-group textarea, .bq-form-group select {
+      border: 1px solid var(--border); border-radius: var(--r); padding: .7rem 1rem;
+      font-size: .9rem; font-family: 'Inter', sans-serif; color: var(--text);
+      transition: var(--t); background: #fff;
+    }
+    .bq-form-group input:focus, .bq-form-group textarea:focus {
+      outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(214,40,40,.1);
+    }
+    .bq-form-group textarea { resize: vertical; min-height: 80px; }
+    .bq-prods-check { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .3rem; }
+    .bq-prod-check-label {
+      display: flex; align-items: center; gap: .4rem;
+      background: var(--cream2); border: 1px solid var(--border);
+      border-radius: 100px; padding: .35rem .9rem; font-size: .82rem;
+      font-weight: 600; cursor: pointer; transition: var(--t); user-select: none;
+    }
+    .bq-prod-check-label:hover { border-color: var(--red); }
+    .bq-prod-check-label input { display: none; }
+    .bq-prod-check-label.checked { background: var(--red); color: #fff; border-color: var(--red); }
+    .bq-submit-btn {
+      width: 100%; padding: .9rem; background: var(--red); color: #fff;
+      border: none; border-radius: var(--r); font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: var(--t); margin-top: 1rem; display: flex;
+      align-items: center; justify-content: center; gap: .5rem;
+    }
+    .bq-submit-btn:hover { background: #b71c1c; transform: translateY(-2px); }
+    .bq-submit-btn:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+    .bq-success-msg {
+      display: none; background: #e8f5e9; border: 1px solid #a5d6a7;
+      border-radius: var(--r); padding: 1.2rem; text-align: center;
+      color: #2e7d32; font-weight: 600; margin-top: 1rem;
+    }
+    @media (max-width: 600px) { .bq-form-grid { grid-template-columns: 1fr; } }
+
+    /* ── Infos contact ── */
+    .bq-contact-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem;
+    }
+    .bq-contact-item {
+      background: var(--cream); border-radius: var(--r); padding: 1rem 1.2rem;
+      display: flex; align-items: center; gap: .8rem;
+    }
+    .bq-contact-icon { font-size: 1.4rem; }
+    .bq-contact-label { font-size: .75rem; color: var(--text3); margin-bottom: .15rem; }
+    .bq-contact-val { font-size: .92rem; font-weight: 600; color: var(--text); }
+
+    /* ── CTA bas de page ── */
+    .bq-cta {
+      background: var(--red); color: #fff; padding: 3rem 0; text-align: center;
+    }
+    .bq-cta h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: .8rem; }
+    .bq-cta p { opacity: .88; margin-bottom: 1.5rem; }
+    .bq-cta-btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: #fff; color: var(--red); padding: .85rem 2rem;
+      border-radius: 100px; font-weight: 700; font-size: 1rem;
+      text-decoration: none; transition: var(--t);
+    }
+    .bq-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+
+    /* ── Back button ── */
+    .bq-back {
+      display: inline-flex; align-items: center; gap: .4rem;
+      color: var(--text2); font-size: .88rem; text-decoration: none;
+      margin-bottom: 1rem; transition: var(--t);
+    }
+    .bq-back:hover { color: var(--red); }
+
+    /* ── Loading / Error ── */
+    .bq-loading {
+      text-align: center; padding: 8rem 0; color: var(--text2);
+    }
+    .bq-spinner {
+      width: 48px; height: 48px; border: 4px solid var(--border);
+      border-top-color: var(--red); border-radius: 50%;
+      animation: spin .8s linear infinite; margin: 0 auto 1rem;
+    }
+    .bq-error {
+      text-align: center; padding: 6rem 0;
+    }
+    .bq-error h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+    .bq-error p { color: var(--text2); margin-bottom: 2rem; }
+
+    @media (max-width: 600px) {
+      .bq-hero-inner { flex-direction: column; text-align: center; }
+      .bq-meta { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">FANKÈ<span class="logo-dot"></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="about.html">À Propos</a></li>
+      <li><a href="catalog.html">Nos Produits</a></li>
+      <li><a href="vendeurs.html" class="active">Grossistes</a></li>
+      <li><a href="livraison.html">Livraison</a></li>
+      <li><a href="affiliation.html" style="color:#f5c518;font-weight:700">💰 Affiliation</a></li>
+      <li>
+        <a href="https://wa.me/22955027132" target="_blank" class="nav-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+      </li>
+    </ul>
+    <div class="nav-right">
+      <a href="catalog.html" class="nav-cart-btn">🛒 <span class="cart-count" id="cartCount">0</span></a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- CONTENU PRINCIPAL -->
+<div id="bqContent">
+  <div class="bq-loading">
+    <div class="bq-spinner"></div>
+    <p>Chargement de la boutique…</p>
+  </div>
+</div>
+
+<script src="fanke-config.js"></script>
+<script src="vendors.js"></script>
+<script src="app.js"></script>
+<script>
+
+// ── État global ──
+let vendeurActuel = null;
+
+// ── Emojis par catégorie de produit ──
+const PROD_EMOJIS = {
+  'épices': '🌶️', 'epices': '🌶️', 'piments': '🌶️',
+  'légumes': '🥬', 'legumes': '🥬',
+  'condiments': '🫙',
+  'céréales': '🌾', 'cereales': '🌾', 'farines': '🌾',
+  'légumineuses': '🥜', 'legumineuses': '🥜', 'arachides': '🥜',
+  'séchés': '🐟', 'seches': '🐟', 'fumés': '🐟', 'fumes': '🐟', 'poisson': '🐟',
+  'herbes': '🌿', 'aromatiques': '🌿',
+  'huiles': '🫒', 'huile': '🫒',
+  'sauces': '🍶',
+  'fruits': '🍎',
+};
+
+function getEmoji(produit) {
+  const key = produit.toLowerCase().trim();
+  for (const [k, v] of Object.entries(PROD_EMOJIS)) {
+    if (key.includes(k)) return v;
+  }
+  return '🛒';
+}
+
+// ── Charger les données du vendeur ──
+async function chargerBoutique() {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+
+  if (!id) {
+    afficherErreur('Aucun vendeur spécifié.', 'Retournez à la liste des vendeurs.');
+    return;
+  }
+
+  // D'abord chercher dans vendors.js (local)
+  let vendeur = null;
+  if (typeof VENDORS !== 'undefined') {
+    vendeur = VENDORS.find(v => String(v.id) === String(id));
+  }
+
+  // Ensuite essayer Google Sheets API
+  const apiUrl = (typeof FANKE_CONFIG !== 'undefined') ? FANKE_CONFIG.VENDORS_API_URL : '';
+  if (apiUrl) {
+    try {
+      const resp = await fetch(apiUrl + '?action=vendeurs');
+      const data = await resp.json();
+      if (Array.isArray(data) && data.length > 0) {
+        const found = data.find(v => String(v.id) === String(id));
+        if (found) vendeur = found;
+      }
+    } catch (err) {
+      console.log('API indisponible, données locales utilisées.', err);
+    }
+  }
+
+  if (!vendeur) {
+    afficherErreur('Boutique introuvable.', 'Ce vendeur n\'existe pas ou n\'est plus actif.');
+    return;
+  }
+
+  afficherBoutique(vendeur);
+}
+
+// ── Afficher la boutique ──
+function afficherBoutique(v) {
+  // Stocker le vendeur actuel globalement
+  vendeurActuel = v;
+  // Mettre à jour le titre de la page
+  document.title = `${v.boutique || v.nom} — FANKÈ`;
+  // Mettre à jour le lien de partage après le rendu
+  setTimeout(() => mettreAJourPartage(v.nom), 100);
+
+  // Afficher le footer
+  const footer = document.getElementById('pageFooter');
+  if (footer) footer.style.display = '';
+  const btt = document.getElementById('backToTop');
+  if (btt) btt.style.display = '';
+
+  const etoiles = '★'.repeat(Math.floor(v.note || 5)) + '☆'.repeat(5 - Math.floor(v.note || 5));
+  const badgeHtml = v.statut === 'verifie'
+    ? '<span class="vd-badge vd-badge-verifie" style="font-size:.8rem;padding:.2rem .7rem">✓ Vérifié</span>'
+    : v.statut === 'nouveau'
+    ? '<span class="vd-badge vd-badge-nouveau" style="font-size:.8rem;padding:.2rem .7rem">Nouveau</span>'
+    : '';
+
+  const produits = Array.isArray(v.produits) ? v.produits : (v.produits || '').split(',').map(p => p.trim()).filter(p => p);
+
+  const produitsCardsHtml = produits.length > 0
+    ? produits.map(p => `
+        <div class="bq-prod-card">
+          <div class="bq-prod-emoji">${getEmoji(p)}</div>
+          <div class="bq-prod-name">${p}</div>
+        </div>`).join('')
+    : '<p style="color:var(--text3)">Aucune catégorie renseignée.</p>';
+
+  document.getElementById('bqContent').innerHTML = `
+
+    <!-- HERO BOUTIQUE -->
+    <section class="bq-hero">
+      <div class="container">
+        <a href="vendeurs.html" class="bq-back">← Retour aux grossistes</a>
+        <div class="bq-hero-inner">
+          <div class="bq-avatar">
+            ${v.photo
+              ? `<img src="${v.photo}" alt="${v.nom}" class="bq-avatar-img" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
+                 <div class="bq-avatar-initiales" style="display:none">${(v.initiales || v.nom.slice(0,2)).toUpperCase()}</div>`
+              : `<div class="bq-avatar-initiales">${(v.initiales || v.nom.slice(0,2)).toUpperCase()}</div>`
+            }
+          </div>
+          <div class="bq-hero-info">
+            <h1>${v.nom} ${badgeHtml}</h1>
+            <div class="bq-boutique">🏭 ${v.boutique || ''}</div>
+            <div class="bq-lieu">📍 ${v.quartier ? v.quartier + ', ' : ''}${v.ville || ''}</div>
+            <div class="bq-meta">
+              <div class="bq-note">${etoiles} <span style="color:var(--text2);font-size:.85rem;margin-left:.3rem">${v.nb_avis || 0} avis</span></div>
+              ${v.membre_depuis ? `<div class="bq-membre">📅 Membre depuis ${v.membre_depuis}</div>` : ''}
+            </div>
+            <a href="https://wa.me/${v.whatsapp || v.telephone}" target="_blank" class="bq-contact-btn">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Contacter sur WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESCRIPTION -->
+    ${v.description ? `
+    <section class="bq-section">
+      <div class="container">
+        <h2 class="bq-section-title">À propos de cette boutique</h2>
+        <p class="bq-desc">${v.description}</p>
+      </div>
+    </section>` : ''}
+
+    <!-- PARTAGER LA BOUTIQUE -->
+    <section class="bq-section">
+      <div class="container">
+        <h2 class="bq-section-title">🔗 Lien de votre boutique</h2>
+        <div class="bq-share-box">
+          <div class="bq-share-title">Partagez ce lien avec vos clients et vos proches :</div>
+          <div class="bq-share-row">
+            <div class="bq-share-url" id="bqShareUrl">${window.location.href}</div>
+            <button class="bq-copy-btn" id="bqCopyBtn" onclick="copierLien()">📋 Copier</button>
+            <a href="#" id="bqWaShare" class="bq-wa-share" target="_blank">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Partager sur WhatsApp
+            </a>
+          </div>
+          <p style="font-size:.78rem;color:var(--text3);margin-top:.8rem">
+            ⚠️ Pour partager ce lien, votre site doit être en ligne. Contactez FANKÈ pour la mise en ligne.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUITS VENDUS -->
+    <section class="bq-section">
+      <div class="container">
+        <h2 class="bq-section-title">Catégories de produits vendus</h2>
+        <div class="bq-prods-grid">${produitsCardsHtml}</div>
+      </div>
+    </section>
+
+    <!-- INFOS CONTACT -->
+    <section class="bq-section">
+      <div class="container">
+        <h2 class="bq-section-title">Informations de contact</h2>
+        <div class="bq-contact-grid">
+          ${v.ville ? `<div class="bq-contact-item"><div class="bq-contact-icon">📍</div><div><div class="bq-contact-label">Localisation</div><div class="bq-contact-val">${v.quartier ? v.quartier + ', ' : ''}${v.ville}</div></div></div>` : ''}
+          ${v.telephone ? `<div class="bq-contact-item"><div class="bq-contact-icon">📱</div><div><div class="bq-contact-label">Téléphone</div><div class="bq-contact-val">${v.telephone}</div></div></div>` : ''}
+          ${v.whatsapp ? `<div class="bq-contact-item"><div class="bq-contact-icon">💬</div><div><div class="bq-contact-label">WhatsApp</div><div class="bq-contact-val">+${v.whatsapp}</div></div></div>` : ''}
+          ${v.membre_depuis ? `<div class="bq-contact-item"><div class="bq-contact-icon">📅</div><div><div class="bq-contact-label">Membre depuis</div><div class="bq-contact-val">${v.membre_depuis}</div></div></div>` : ''}
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULAIRE DE COMMANDE -->
+    <section class="bq-order-section" id="commander">
+      <div class="container">
+        <div class="bq-order-card">
+          <h2>🛒 Passer une commande</h2>
+          <p>Remplissez ce formulaire — votre commande en gros sera envoyée directement à ${v.nom} via WhatsApp et enregistrée dans notre système.</p>
+
+          <div class="bq-form-grid" id="bqOrderForm">
+
+            <div class="bq-form-group">
+              <label>Votre nom complet <span>*</span></label>
+              <input type="text" id="oNom" placeholder="Ex: Aminata Kone"/>
+            </div>
+
+            <div class="bq-form-group">
+              <label>Votre WhatsApp / Téléphone <span>*</span></label>
+              <input type="tel" id="oTel" placeholder="Ex: +229 01 23 45 67"/>
+            </div>
+
+            <div class="bq-form-group full">
+              <label>Votre adresse de livraison <span>*</span></label>
+              <input type="text" id="oAdresse" placeholder="Ex: Cadjèhoun, Cotonou — près de la pharmacie"/>
+            </div>
+
+            <div class="bq-form-group full">
+              <label>Produits souhaités <span>*</span></label>
+              <div class="bq-prods-check" id="oProdsCheck">
+                ${produits.map(p => `
+                  <label class="bq-prod-check-label" onclick="toggleProd(this)">
+                    <input type="checkbox" value="${p}"> ${getEmoji(p)} ${p}
+                  </label>`).join('')}
+              </div>
+            </div>
+
+            <div class="bq-form-group full">
+              <label>Quantité / Détails <span>*</span></label>
+              <input type="text" id="oDetails" placeholder="Ex: 2 sachets de piment, 1 kg de gombo"/>
+            </div>
+
+            <div class="bq-form-group full">
+              <label>Message pour le grossiste (optionnel)</label>
+              <textarea id="oMessage" placeholder="Ex: Livraison urgent, appelez avant de venir…"></textarea>
+            </div>
+
+          </div>
+
+          <button class="bq-submit-btn" onclick="envoyerCommande()">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Envoyer ma commande sur WhatsApp
+          </button>
+
+          <div class="bq-success-msg" id="bqSuccessMsg">
+            ✅ Commande enregistrée ! WhatsApp va s'ouvrir pour confirmer avec le vendeur.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA COMMANDER -->
+    <section class="bq-cta">
+      <div class="container">
+        <h2>Commandez directement auprès de ${v.nom.split(' ')[0]} !</h2>
+        <p>Contactez ce vendeur sur WhatsApp pour passer votre commande rapidement.</p>
+        <a href="https://wa.me/${v.whatsapp || v.telephone}?text=${encodeURIComponent('Bonjour ' + v.nom + ', je vous contacte depuis FANKÈ. Je souhaite passer une commande.')}" target="_blank" class="bq-cta-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Commander sur WhatsApp
+        </a>
+      </div>
+    </section>
+  `;
+}
+
+// ── Afficher une erreur ──
+function afficherErreur(titre, msg) {
+  document.getElementById('bqContent').innerHTML = `
+    <div class="bq-error container">
+      <div style="font-size:4rem;margin-bottom:1rem">🔍</div>
+      <h2>${titre}</h2>
+      <p>${msg}</p>
+      <a href="vendeurs.html" class="btn-order">← Voir tous les vendeurs</a>
+    </div>
+  `;
+}
+
+// ── Toggle produit sélectionné ──
+function toggleProd(label) {
+  label.classList.toggle('checked');
+  const cb = label.querySelector('input');
+  cb.checked = !cb.checked;
+}
+
+// ── Envoyer la commande ──
+async function envoyerCommande() {
+  const nom     = document.getElementById('oNom').value.trim();
+  const tel     = document.getElementById('oTel').value.trim();
+  const adresse = document.getElementById('oAdresse').value.trim();
+  const details = document.getElementById('oDetails').value.trim();
+  const message = document.getElementById('oMessage').value.trim();
+
+  if (!nom || !tel || !adresse || !details) {
+    alert('Veuillez remplir tous les champs obligatoires (*)');
+    return;
+  }
+
+  const produitsCoches = [...document.querySelectorAll('.bq-prod-check-label.checked input')]
+    .map(cb => cb.value);
+
+  if (produitsCoches.length === 0) {
+    alert('Veuillez sélectionner au moins un produit.');
+    return;
+  }
+
+  const btn = document.querySelector('.bq-submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Envoi en cours…';
+
+  const commandeData = {
+    action: 'commande',
+    client_nom: nom,
+    client_telephone: tel,
+    client_adresse: adresse,
+    vendeur_id: vendeurActuel ? vendeurActuel.id : '',
+    vendeur_nom: vendeurActuel ? vendeurActuel.nom : '',
+    vendeur_boutique: vendeurActuel ? vendeurActuel.boutique : '',
+    produits: produitsCoches.join(', '),
+    details: details,
+    message: message,
+  };
+
+  // Enregistrer dans Google Sheets
+  const apiUrl = (typeof FANKE_CONFIG !== 'undefined') ? FANKE_CONFIG.VENDORS_API_URL : '';
+  if (apiUrl) {
+    try {
+      await fetch(apiUrl, {
+        method: 'POST',
+        body: JSON.stringify(commandeData),
+      });
+    } catch (err) {
+      console.log('Enregistrement Sheet échoué, commande WhatsApp quand même.', err);
+    }
+  }
+
+  // Ouvrir WhatsApp avec message pré-rempli
+  const waMsg = `🛒 *COMMANDE FANKÈ*\n\n`
+    + `👤 *Client :* ${nom}\n`
+    + `📱 *Téléphone :* ${tel}\n`
+    + `📍 *Adresse :* ${adresse}\n`
+    + `📦 *Produits :* ${produitsCoches.join(', ')}\n`
+    + `📝 *Détails :* ${details}\n`
+    + (message ? `💬 *Message :* ${message}\n` : '')
+    + `\n_Commande passée via FANKÈ_`;
+
+  const waNum = vendeurActuel ? (vendeurActuel.whatsapp || vendeurActuel.telephone || '') : '';
+  window.open('https://wa.me/' + waNum.replace(/[^0-9]/g,'') + '?text=' + encodeURIComponent(waMsg), '_blank');
+
+  // Afficher message de succès
+  document.getElementById('bqSuccessMsg').style.display = 'block';
+  btn.disabled = false;
+  btn.innerHTML = '✅ Commande envoyée !';
+  btn.style.background = '#2e7d32';
+}
+
+// ── Copier le lien boutique ──
+function copierLien() {
+  const url = window.location.href;
+  navigator.clipboard.writeText(url).then(() => {
+    const btn = document.getElementById('bqCopyBtn');
+    btn.textContent = '✅ Copié !';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '📋 Copier';
+      btn.classList.remove('copied');
+    }, 2500);
+  }).catch(() => {
+    // Fallback si clipboard API non disponible
+    const el = document.getElementById('bqShareUrl');
+    const range = document.createRange();
+    range.selectNode(el);
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    document.execCommand('copy');
+    window.getSelection().removeAllRanges();
+    const btn = document.getElementById('bqCopyBtn');
+    btn.textContent = '✅ Copié !';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '📋 Copier';
+      btn.classList.remove('copied');
+    }, 2500);
+  });
+}
+
+// ── Mettre à jour le lien WhatsApp partage ──
+function mettreAJourPartage(nom) {
+  const url = window.location.href;
+  const msg = `Bonjour ! Découvrez la boutique de ${nom} sur FANKÈ 🛒\n${url}`;
+  const waShare = document.getElementById('bqWaShare');
+  if (waShare) waShare.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+}
+
+// ── Lancer ──
+chargerBoutique();
+
+</script>
+
+<!-- FOOTER -->
+<footer class="footer" id="pageFooter" style="display:none">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">FANKÈ</div>
+        <p class="footer-slogan">La qualité qui parle d'elle-même</p>
+        <p class="footer-desc">Marketplace culinaire locale du Bénin.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="about.html">À Propos</a></li>
+          <li><a href="catalog.html">Catalogue</a></li>
+          <li><a href="vendeurs.html">Grossistes</a></li>
+          <li><a href="livraison.html">Livraison</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Grossistes</h4>
+        <ul>
+          <li><a href="inscription-grossiste.html">Devenir fournisseur</a></li>
+          <li><a href="vendeurs.html">Annuaire grossistes</a></li>
+          <li><a href="affiliation.html">Programme affilié</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>+229 55 02 71 32</p>
+        <p>WhatsApp 7j/7</p>
+        <p>Cotonou, Bénin</p>
+        <a href="https://wa.me/22955027132" target="_blank" class="footer-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Nous contacter
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 FANKÈ. Tous droits réservés. Fondé par Godfry Yeye — Bénin.</div>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+<button class="back-to-top" id="backToTop" title="Retour en haut">↑</button>
+</body>
+</html>

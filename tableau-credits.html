@@ -1,0 +1,304 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tableau de Bord Crédits — FANKÈ</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    .tc-page { padding: 6rem 0 4rem; min-height: 100vh; background: var(--cream); }
+    .tc-header { margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .tc-header h1 { font-size: 1.8rem; }
+
+    /* Résumé */
+    .tc-summary { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .tc-sum-card { background: #fff; border-radius: var(--r-lg); padding: 1.2rem 1.5rem; border: 1px solid var(--border); }
+    .tc-sum-val { font-size: 1.6rem; font-weight: 900; margin-bottom: .2rem; }
+    .tc-sum-label { font-size: .78rem; color: var(--text3); font-weight: 600; }
+    .tc-sum-card.rouge .tc-sum-val { color: var(--red); }
+    .tc-sum-card.vert .tc-sum-val { color: #2e7d32; }
+    .tc-sum-card.or .tc-sum-val { color: #e6a800; }
+
+    /* Filtres */
+    .tc-filtres { display: flex; gap: .5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .tc-filtre-btn { padding: .5rem 1.1rem; border-radius: 100px; border: 1px solid var(--border); background: #fff; font-size: .82rem; font-weight: 600; cursor: pointer; transition: var(--t); }
+    .tc-filtre-btn.active { background: #1a1a2e; color: #fff; border-color: #1a1a2e; }
+
+    /* Table crédits */
+    .tc-table-wrap { background: #fff; border-radius: var(--r-lg); border: 1px solid var(--border); overflow: hidden; }
+    .tc-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+    .tc-table th { background: #1a1a2e; color: #fff; padding: .8rem 1rem; text-align: left; font-size: .78rem; text-transform: uppercase; letter-spacing: .5px; }
+    .tc-table td { padding: .9rem 1rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .tc-table tr:last-child td { border-bottom: none; }
+    .tc-table tr:hover td { background: var(--cream); }
+
+    /* Statuts */
+    .tc-statut { padding: .2rem .7rem; border-radius: 100px; font-size: .72rem; font-weight: 700; white-space: nowrap; }
+    .tc-statut.en-attente { background: #fff3e0; color: #e65100; }
+    .tc-statut.en-cours { background: #e3f2fd; color: #1565c0; }
+    .tc-statut.rembourse { background: #e8f5e9; color: #2e7d32; }
+    .tc-statut.en-retard { background: #ffebee; color: #c62828; }
+    .tc-statut.defaut { background: #1a1a2e; color: #fff; }
+
+    /* Actions */
+    .tc-action-btn { padding: .3rem .8rem; border-radius: var(--r); font-size: .75rem; font-weight: 700; cursor: pointer; border: none; transition: var(--t); margin: .1rem; }
+    .tc-btn-rappel { background: #25d366; color: #fff; }
+    .tc-btn-rembourse { background: #2e7d32; color: #fff; }
+    .tc-btn-signaler { background: #c62828; color: #fff; }
+
+    /* Empty */
+    .tc-empty { text-align: center; padding: 4rem; color: var(--text2); }
+    .tc-empty div { font-size: 3rem; margin-bottom: 1rem; }
+
+    @media (max-width: 768px) {
+      .tc-table-wrap { overflow-x: auto; }
+      .tc-table { min-width: 700px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">FANKÈ<span class="logo-dot"></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="catalog.html">Nos Produits</a></li>
+      <li><a href="vendeurs.html">Grossistes</a></li>
+      <li><a href="affiliation.html">Affiliation</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="affiliation.html#creer-credit" class="btn-order" style="background:#f5c518;color:#1a1a2e">+ Nouveau crédit</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="tc-page">
+  <div class="container">
+
+    <div class="tc-header">
+      <div>
+        <a href="affiliation.html" style="color:var(--text2);font-size:.85rem;text-decoration:none">← Retour Affiliation</a>
+        <h1>📊 Tableau de Bord Crédits</h1>
+        <p style="color:var(--text2);font-size:.9rem">Suivez tous vos crédits accordés en temps réel</p>
+      </div>
+      <a href="affiliation.html" class="btn-order" style="background:#f5c518;color:#1a1a2e;text-decoration:none">
+        + Créer un crédit
+      </a>
+    </div>
+
+    <!-- RÉSUMÉ -->
+    <div class="tc-summary" id="tcSummary">
+      <div class="tc-sum-card or">
+        <div class="tc-sum-val" id="sumTotal">—</div>
+        <div class="tc-sum-label">Total donné à crédit (FCFA)</div>
+      </div>
+      <div class="tc-sum-card vert">
+        <div class="tc-sum-val" id="sumRembourse">—</div>
+        <div class="tc-sum-label">Total remboursé (FCFA)</div>
+      </div>
+      <div class="tc-sum-card rouge">
+        <div class="tc-sum-val" id="sumRestant">—</div>
+        <div class="tc-sum-label">Reste à récupérer (FCFA)</div>
+      </div>
+      <div class="tc-sum-card">
+        <div class="tc-sum-val" id="sumEnRetard" style="color:#e65100">—</div>
+        <div class="tc-sum-label">Crédits en retard</div>
+      </div>
+    </div>
+
+    <!-- FILTRES -->
+    <div class="tc-filtres">
+      <button class="tc-filtre-btn active" onclick="filtrer('tous', this)">Tous</button>
+      <button class="tc-filtre-btn" onclick="filtrer('en-cours', this)">En cours</button>
+      <button class="tc-filtre-btn" onclick="filtrer('en-retard', this)">⚠️ En retard</button>
+      <button class="tc-filtre-btn" onclick="filtrer('rembourse', this)">✅ Remboursés</button>
+    </div>
+
+    <!-- TABLE -->
+    <div class="tc-table-wrap">
+      <table class="tc-table">
+        <thead>
+          <tr>
+            <th>Revendeur</th>
+            <th>Produits</th>
+            <th>Montant Total</th>
+            <th>Remboursé</th>
+            <th>Restant</th>
+            <th>Échéance</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tcTableBody">
+          <tr><td colspan="8" class="tc-empty"><div>⏳</div>Chargement des crédits…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<script src="fanke-config.js"></script>
+<script src="app.js"></script>
+<script>
+
+let tousCredits = [];
+
+// ── Charger les crédits depuis Google Sheets ──
+async function chargerCredits() {
+  // Pour l'instant on utilise des données demo
+  // Quand le site sera en ligne, on chargera depuis l'API
+  tousCredits = getDemoCredits();
+  afficherCredits(tousCredits);
+  calculerResume(tousCredits);
+}
+
+// ── Données de démonstration ──
+function getDemoCredits() {
+  return [
+    {
+      id: 1, revendeur: 'Mama Adjoua', telephone: '22901234567',
+      produits: '10 sacs de piment rouge', montant_total: 150000,
+      montant_rembourse: 75000, date_echeance: '2026-05-20', statut: 'en-cours'
+    },
+    {
+      id: 2, revendeur: 'Kofi Mensah', telephone: '22907654321',
+      produits: '5 kg de gombo séché, 3 kg de soumbala', montant_total: 45000,
+      montant_rembourse: 0, date_echeance: '2026-04-30', statut: 'en-retard'
+    },
+    {
+      id: 3, revendeur: 'Fatou Diallo', telephone: '22909876543',
+      produits: '20 kg de maïs blanc', montant_total: 30000,
+      montant_rembourse: 30000, date_echeance: '2026-05-01', statut: 'rembourse'
+    },
+  ];
+}
+
+// ── Afficher les crédits ──
+function afficherCredits(liste) {
+  const tbody = document.getElementById('tcTableBody');
+
+  if (!liste || liste.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="8" class="tc-empty"><div>📋</div>Aucun crédit trouvé.<br/><a href="affiliation.html" style="color:var(--red)">Créer votre premier crédit →</a></td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = liste.map(c => {
+    const restant = (c.montant_total || 0) - (c.montant_rembourse || 0);
+    const statut = getStatutLabel(c.statut, c.date_echeance);
+    const dateFormatee = new Date(c.date_echeance).toLocaleDateString('fr-FR', {day:'2-digit', month:'short', year:'numeric'});
+    const isEnRetard = c.statut === 'en-retard' || (new Date(c.date_echeance) < new Date() && c.statut !== 'rembourse');
+
+    return `<tr>
+      <td>
+        <div style="font-weight:700">${c.revendeur}</div>
+        <div style="font-size:.75rem;color:var(--text3)">${c.telephone || ''}</div>
+      </td>
+      <td style="max-width:180px;font-size:.82rem">${c.produits}</td>
+      <td style="font-weight:700">${(c.montant_total||0).toLocaleString('fr-FR')} F</td>
+      <td style="color:#2e7d32;font-weight:600">${(c.montant_rembourse||0).toLocaleString('fr-FR')} F</td>
+      <td style="color:${restant > 0 ? 'var(--red)' : '#2e7d32'};font-weight:700">${restant.toLocaleString('fr-FR')} F</td>
+      <td style="color:${isEnRetard ? 'var(--red)' : 'var(--text)'}">
+        ${isEnRetard ? '⚠️ ' : ''}${dateFormatee}
+      </td>
+      <td><span class="tc-statut ${statut.classe}">${statut.label}</span></td>
+      <td>
+        ${c.statut !== 'rembourse' ? `<button class="tc-action-btn tc-btn-rappel" onclick="envoyerRappel(${JSON.stringify(c).replace(/"/g,'&quot;')})">📱 Rappel</button>` : ''}
+        ${c.statut !== 'rembourse' ? `<button class="tc-action-btn tc-btn-rembourse" onclick="marquerRemboursement(${c.id})">💰 Paiement</button>` : '✅ Soldé'}
+        ${c.statut !== 'rembourse' ? `<button class="tc-action-btn tc-btn-signaler" onclick="signalerDefaut(${JSON.stringify(c).replace(/"/g,'&quot;')})">🚫</button>` : ''}
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// ── Statut label ──
+function getStatutLabel(statut, echeance) {
+  const enRetard = new Date(echeance) < new Date();
+  if (statut === 'rembourse') return { label: '✅ Remboursé', classe: 'rembourse' };
+  if (statut === 'en-retard' || (enRetard && statut !== 'rembourse')) return { label: '⚠️ En retard', classe: 'en-retard' };
+  if (statut === 'defaut') return { label: '🚫 Défaut', classe: 'defaut' };
+  return { label: '🔵 En cours', classe: 'en-cours' };
+}
+
+// ── Calculer le résumé ──
+function calculerResume(liste) {
+  const total = liste.reduce((s, c) => s + (c.montant_total || 0), 0);
+  const rembourse = liste.reduce((s, c) => s + (c.montant_rembourse || 0), 0);
+  const restant = total - rembourse;
+  const enRetard = liste.filter(c => c.statut === 'en-retard' || (new Date(c.date_echeance) < new Date() && c.statut !== 'rembourse')).length;
+
+  document.getElementById('sumTotal').textContent = total.toLocaleString('fr-FR');
+  document.getElementById('sumRembourse').textContent = rembourse.toLocaleString('fr-FR');
+  document.getElementById('sumRestant').textContent = restant.toLocaleString('fr-FR');
+  document.getElementById('sumEnRetard').textContent = enRetard;
+}
+
+// ── Filtrer ──
+function filtrer(statut, btn) {
+  document.querySelectorAll('.tc-filtre-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (statut === 'tous') { afficherCredits(tousCredits); return; }
+  const filtre = tousCredits.filter(c => {
+    if (statut === 'en-retard') return c.statut === 'en-retard' || (new Date(c.date_echeance) < new Date() && c.statut !== 'rembourse');
+    return c.statut === statut;
+  });
+  afficherCredits(filtre);
+}
+
+// ── Envoyer rappel WhatsApp ──
+function envoyerRappel(credit) {
+  const restant = (credit.montant_total || 0) - (credit.montant_rembourse || 0);
+  const dateFormatee = new Date(credit.date_echeance).toLocaleDateString('fr-FR', {day:'2-digit', month:'long', year:'numeric'});
+  const msg = `📱 *RAPPEL DE REMBOURSEMENT — FANKÈ*\n\n`
+    + `Bonjour ${credit.revendeur},\n\n`
+    + `Nous vous rappelons que vous avez un crédit en cours :\n`
+    + `📦 *Produits :* ${credit.produits}\n`
+    + `💰 *Montant restant :* ${restant.toLocaleString('fr-FR')} FCFA\n`
+    + `📅 *Échéance :* ${dateFormatee}\n\n`
+    + `Merci de procéder au remboursement dans les délais convenus.\n\n`
+    + `_FANKÈ — Plateforme Culinaire du Bénin_`;
+  const tel = (credit.telephone || '').replace(/[^0-9]/g, '');
+  window.open('https://wa.me/' + tel + '?text=' + encodeURIComponent(msg), '_blank');
+}
+
+// ── Marquer un remboursement ──
+function marquerRemboursement(creditId) {
+  const montant = prompt('Montant reçu (en FCFA) :');
+  if (!montant || isNaN(montant)) return;
+
+  const credit = tousCredits.find(c => c.id === creditId);
+  if (!credit) return;
+
+  credit.montant_rembourse = (credit.montant_rembourse || 0) + parseInt(montant);
+  if (credit.montant_rembourse >= credit.montant_total) {
+    credit.montant_rembourse = credit.montant_total;
+    credit.statut = 'rembourse';
+    alert('✅ Crédit entièrement remboursé ! Le score du revendeur va monter.');
+  } else {
+    alert(`✅ Paiement de ${parseInt(montant).toLocaleString('fr-FR')} FCFA enregistré. Reste : ${(credit.montant_total - credit.montant_rembourse).toLocaleString('fr-FR')} FCFA`);
+  }
+
+  afficherCredits(tousCredits);
+  calculerResume(tousCredits);
+}
+
+// ── Signaler un défaut ──
+function signalerDefaut(credit) {
+  if (!confirm(`Signaler ${credit.revendeur} comme défaillant ? Il sera ajouté à la liste noire FANKÈ.`)) return;
+  const msg = `🚫 *SIGNALEMENT DÉFAUT — FANKÈ*\n\n`
+    + `Revendeur : ${credit.revendeur}\nTéléphone : ${credit.telephone}\n`
+    + `Produits : ${credit.produits}\nMontant impayé : ${((credit.montant_total||0)-(credit.montant_rembourse||0)).toLocaleString('fr-FR')} FCFA\n\n`
+    + `Ce revendeur doit être ajouté à la liste noire.`;
+  window.open('https://wa.me/22955027132?text=' + encodeURIComponent(msg), '_blank');
+}
+
+// ── Init ──
+chargerCredits();
+
+</script>
+</body>
+</html>

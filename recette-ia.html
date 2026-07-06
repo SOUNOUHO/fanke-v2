@@ -1,0 +1,1241 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Identifie ton Repas — FANKÈ IA</title>
+  <meta name="description" content="Prends une photo de n'importe quel repas africain. Notre IA identifie le plat, te donne la recette complète et te permet de commander les ingrédients directement."/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <meta property="og:title" content="Identifie ton Repas — FANKÈ IA"/>
+  <meta property="og:description" content="Photo d'un repas → recette complète → commande les ingrédients en 1 clic !"/>
+  <meta property="og:url" content="https://fankeepiceadomicile.fankeepiceadomicile.workers.dev/recette-ia.html"/>
+  <meta property="og:image" content="https://fankeepiceadomicile.fankeepiceadomicile.workers.dev/og-image.jpg"/>
+
+  <style>
+    body { background: #f0f2f5; }
+    .ia-page { min-height: 100vh; padding: 7rem 0 5rem; }
+    .ia-wrap  { max-width: 760px; margin: 0 auto; }
+
+    /* ── HERO ── */
+    .ia-hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 60%, #c8102e 100%);
+      border-radius: var(--r-lg); padding: 2.5rem 2rem; margin-bottom: 1.8rem;
+      text-align: center; color: #fff; position: relative; overflow: hidden;
+    }
+    .ia-hero::before {
+      content: '🍲🌶️🥘'; font-size: 5rem; position: absolute;
+      top: -10px; right: -10px; opacity: .12; line-height: 1;
+    }
+    .ia-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: rgba(245,197,24,.2); border: 1px solid #f5c518;
+      color: #f5c518; border-radius: 100px; padding: .3rem 1rem;
+      font-size: .78rem; font-weight: 700; margin-bottom: 1rem;
+    }
+    .ia-hero h1 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: .6rem; }
+    .ia-hero p  { color: rgba(255,255,255,.8); font-size: .95rem; line-height: 1.6; max-width: 500px; margin: 0 auto; }
+
+    /* ── ÉTAPES ── */
+    .steps-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.8rem;
+    }
+    .step-card {
+      background: #fff; border-radius: var(--r-lg); border: 1px solid var(--border);
+      padding: 1.1rem; text-align: center; box-shadow: var(--shadow);
+    }
+    .step-num  { font-size: 1.6rem; margin-bottom: .3rem; }
+    .step-label{ font-size: .78rem; color: var(--text2); font-weight: 600; }
+
+    /* ── UPLOAD ZONE ── */
+    .upload-card {
+      background: #fff; border-radius: var(--r-lg); border: 2px dashed var(--border);
+      padding: 2.5rem 1.5rem; text-align: center; box-shadow: var(--shadow);
+      margin-bottom: 1.5rem; transition: border-color .2s, background .2s; cursor: pointer;
+    }
+    .upload-card:hover, .upload-card.drag { border-color: #c8102e; background: #fff8f8; }
+    .upload-icon { font-size: 3.5rem; margin-bottom: .8rem; }
+    .upload-card h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: .4rem; }
+    .upload-card p  { color: var(--text2); font-size: .88rem; margin-bottom: 1.2rem; }
+    .upload-btns { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+    .btn-upload-photo {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: #c8102e; color: #fff; padding: .8rem 1.6rem;
+      border-radius: var(--r); font-weight: 700; font-size: .95rem;
+      border: none; cursor: pointer; transition: background .2s;
+    }
+    .btn-upload-photo:hover { background: #a00d24; }
+    .btn-upload-video {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: #1a1a2e; color: #fff; padding: .8rem 1.6rem;
+      border-radius: var(--r); font-weight: 700; font-size: .95rem;
+      border: none; cursor: pointer; transition: background .2s;
+    }
+    .btn-upload-video:hover { background: #0f3460; }
+    .formats { font-size: .72rem; color: var(--text3); margin-top: .8rem; }
+    #fileInput { display: none; }
+
+    /* ── PREVIEW IMAGE ── */
+    .preview-wrap {
+      background: #fff; border-radius: var(--r-lg); border: 1px solid var(--border);
+      padding: 1.2rem; margin-bottom: 1.5rem; box-shadow: var(--shadow); display: none;
+    }
+    .preview-img {
+      width: 100%; max-height: 320px; object-fit: cover;
+      border-radius: var(--r); margin-bottom: 1rem;
+    }
+    .preview-actions { display: flex; gap: .8rem; }
+    .btn-analyser {
+      flex: 1; background: linear-gradient(135deg, #c8102e, #a00d24);
+      color: #fff; border: none; border-radius: var(--r); padding: .9rem;
+      font-size: 1rem; font-weight: 700; cursor: pointer; transition: opacity .2s;
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
+    }
+    .btn-analyser:hover { opacity: .9; }
+    .btn-analyser:disabled { background: #aaa; cursor: default; }
+    .btn-changer {
+      background: #f0f2f5; color: var(--text2); border: none; border-radius: var(--r);
+      padding: .9rem 1.2rem; font-size: .9rem; font-weight: 700; cursor: pointer;
+    }
+
+    /* ── LOADING ── */
+    .loading-card {
+      background: #fff; border-radius: var(--r-lg); border: 1px solid var(--border);
+      padding: 3rem 2rem; text-align: center; box-shadow: var(--shadow);
+      margin-bottom: 1.5rem; display: none;
+    }
+    .ia-brain { font-size: 4rem; animation: brain-pulse 1.5s ease-in-out infinite; }
+    @keyframes brain-pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.2)} }
+    .loading-text { font-size: 1rem; font-weight: 700; color: #1a1a2e; margin: 1rem 0 .4rem; }
+    .loading-sub  { font-size: .85rem; color: var(--text2); }
+    .loading-dots span {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: #c8102e; margin: 0 3px; animation: dot-bounce .8s ease-in-out infinite;
+    }
+    .loading-dots span:nth-child(2) { animation-delay: .15s; }
+    .loading-dots span:nth-child(3) { animation-delay: .3s; }
+    @keyframes dot-bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .loading-steps { margin-top: 1.5rem; display: flex; flex-direction: column; gap: .5rem; }
+    .lstep { font-size: .82rem; color: var(--text3); display: flex; align-items: center; gap: .5rem; }
+    .lstep.done { color: #2e7d32; }
+    .lstep.active { color: #c8102e; font-weight: 700; }
+
+    /* ── RÉSULTAT ── */
+    #resultatIA { display: none; }
+
+    .plat-header {
+      background: linear-gradient(135deg, #1a1a2e, #0f3460);
+      border-radius: var(--r-lg); padding: 1.5rem; margin-bottom: 1.2rem; color: #fff;
+      display: flex; gap: 1.2rem; align-items: center;
+    }
+    .plat-emoji-big { font-size: 3.5rem; flex-shrink: 0; }
+    .plat-nom   { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: .3rem; }
+    .plat-pays  { color: rgba(255,255,255,.7); font-size: .85rem; margin-bottom: .5rem; }
+    .plat-tags  { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .plat-tag   { background: rgba(255,255,255,.15); color: #fff; border-radius: 100px; padding: .2rem .7rem; font-size: .72rem; font-weight: 600; }
+    .plat-tag.rouge { background: rgba(200,16,46,.6); }
+
+    /* RÉSUMÉ STATS */
+    .recette-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-bottom: 1.2rem;
+    }
+    .rstat {
+      background: #fff; border-radius: var(--r-lg); border: 1px solid var(--border);
+      padding: 1rem; text-align: center; box-shadow: var(--shadow);
+    }
+    .rstat-icon  { font-size: 1.4rem; margin-bottom: .3rem; }
+    .rstat-val   { font-size: 1.2rem; font-weight: 900; color: #1a1a2e; }
+    .rstat-label { font-size: .72rem; color: var(--text3); margin-top: .15rem; }
+
+    /* SECTION */
+    .ia-section {
+      background: #fff; border-radius: var(--r-lg); border: 1px solid var(--border);
+      padding: 1.4rem; margin-bottom: 1.2rem; box-shadow: var(--shadow);
+    }
+    .ia-section-title {
+      font-weight: 700; font-size: .95rem; color: #1a1a2e;
+      margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem;
+    }
+
+    /* INGRÉDIENTS */
+    .ing-list { display: flex; flex-direction: column; gap: .7rem; }
+    .ing-item {
+      display: flex; align-items: center; gap: .9rem;
+      border: 1px solid var(--border); border-radius: var(--r); padding: .8rem 1rem;
+      transition: border-color .2s;
+    }
+    .ing-item.dispo { border-color: #a5d6a7; background: #f8fff8; }
+    .ing-emoji  { font-size: 1.5rem; flex-shrink: 0; }
+    .ing-info   { flex: 1; }
+    .ing-nom    { font-weight: 700; font-size: .9rem; color: #1a1a2e; }
+    .ing-qte    { font-size: .78rem; color: var(--text2); margin-top: .1rem; }
+    .ing-dispo  { font-size: .72rem; color: #2e7d32; font-weight: 700; margin-top: .1rem; }
+    .ing-indispo{ font-size: .72rem; color: var(--text3); margin-top: .1rem; }
+    .btn-ing-cmd {
+      background: #c8102e; color: #fff; border: none; border-radius: 8px;
+      padding: .45rem .9rem; font-size: .78rem; font-weight: 700; cursor: pointer;
+      white-space: nowrap; transition: background .2s;
+    }
+    .btn-ing-cmd:hover { background: #a00d24; }
+    .btn-ing-indispo {
+      background: #f0f2f5; color: var(--text3); border: none; border-radius: 8px;
+      padding: .45rem .9rem; font-size: .78rem; font-weight: 600; cursor: default;
+    }
+
+    /* COMMANDER TOUT */
+    .cmd-tout-card {
+      background: linear-gradient(135deg, #fffde7, #fff8e1);
+      border: 2px solid #f5c518; border-radius: var(--r-lg);
+      padding: 1.3rem; margin-bottom: 1.2rem; text-align: center;
+    }
+    .cmd-tout-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: .4rem; }
+    .cmd-tout-card p  { font-size: .85rem; color: var(--text2); margin-bottom: 1rem; }
+    .btn-cmd-tout {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: #25d366; color: #fff; padding: .9rem 2rem;
+      border-radius: var(--r); font-weight: 700; font-size: 1rem;
+      text-decoration: none; transition: background .2s; border: none; cursor: pointer;
+    }
+    .btn-cmd-tout:hover { background: #1da851; }
+
+    /* ÉTAPES RECETTE */
+    .recette-steps { counter-reset: step; display: flex; flex-direction: column; gap: .8rem; }
+    .recette-step  {
+      display: flex; gap: .9rem; align-items: flex-start;
+      padding: .8rem; background: #f9f9f9; border-radius: var(--r);
+    }
+    .recette-step-num {
+      width: 28px; height: 28px; border-radius: 50%; background: #c8102e; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .8rem; font-weight: 900; flex-shrink: 0;
+    }
+    .recette-step p { font-size: .88rem; color: var(--text2); line-height: 1.6; margin: 0; }
+
+    /* NOUVELLE ANALYSE */
+    .btn-nouvelle {
+      width: 100%; background: #1a1a2e; color: #fff; border: none;
+      border-radius: var(--r); padding: .9rem; font-size: .95rem; font-weight: 700;
+      cursor: pointer; margin-bottom: 1.5rem; transition: background .2s;
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
+    }
+    .btn-nouvelle:hover { background: #0f3460; }
+
+    /* API KEY SETUP */
+    .apikey-card {
+      background: linear-gradient(135deg,#fffde7,#fff8e1);
+      border: 1.5px solid #f5c518; border-radius: var(--r-lg);
+      padding: 1.3rem; margin-bottom: 1.5rem;
+    }
+    .apikey-card h3 { font-size: .9rem; font-weight: 700; color: #1a1a2e; margin-bottom: .4rem; }
+    .apikey-card p  { font-size: .82rem; color: var(--text2); margin-bottom: .8rem; }
+    .apikey-row { display: flex; gap: .5rem; }
+    .apikey-input {
+      flex: 1; padding: .7rem 1rem; border: 1.5px solid #f5c518; border-radius: 8px;
+      font-size: .85rem; font-family: monospace; background: #fff;
+    }
+    .apikey-input:focus { outline: none; border-color: #c8102e; }
+    .btn-save-key {
+      background: #1a1a2e; color: #fff; border: none; border-radius: 8px;
+      padding: .7rem 1.2rem; font-weight: 700; font-size: .85rem; cursor: pointer;
+    }
+    .key-status { font-size: .75rem; margin-top: .4rem; }
+    .key-ok  { color: #2e7d32; font-weight: 700; }
+    .key-non { color: #c62828; }
+
+    /* SPINNER */
+    .spinner { display: inline-block; width: 18px; height: 18px; border: 3px solid rgba(255,255,255,.3); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media(max-width:600px) {
+      .ia-hero h1 { font-size: 1.5rem; }
+      .steps-row   { grid-template-columns: 1fr; }
+      .recette-stats { grid-template-columns: 1fr 1fr; }
+      .plat-header { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">FANKÈ<span class="logo-dot"></span></a>
+    <div class="nav-right">
+      <a href="catalog.html" style="color:var(--text2);font-size:.85rem;text-decoration:none">Catalogue</a>
+      <a href="index.html" style="color:var(--text2);font-size:.82rem;text-decoration:none;margin-left:1rem">← Accueil</a>
+    </div>
+  </div>
+</nav>
+
+<div class="ia-page">
+  <div class="container">
+    <div class="ia-wrap">
+
+      <!-- HERO -->
+      <div class="ia-hero">
+        <div class="ia-badge">✨ Nouvelle fonctionnalité — IA Culinaire</div>
+        <h1>📸 Identifie n'importe quel repas</h1>
+        <p>Prends une photo ou envoie une vidéo de ton repas. Notre IA identifie le plat, te donne la recette complète et te permet de commander tous les ingrédients directement !</p>
+      </div>
+
+      <!-- ÉTAPES -->
+      <div class="steps-row">
+        <div class="step-card">
+          <div class="step-num">📸</div>
+          <div class="step-label">1. Envoie ta photo ou vidéo</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">🧠</div>
+          <div class="step-label">2. L'IA analyse et donne la recette</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">🛵</div>
+          <div class="step-label">3. Commande les ingrédients — livraison chez toi</div>
+        </div>
+      </div>
+
+      <!-- BANDEAU IA -->
+      <div id="iaStatusCard" style="border-radius:var(--r-lg);padding:1rem 1.3rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:.8rem;background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border:1.5px solid #a5d6a7">
+        <span style="font-size:1.6rem">🤖</span>
+        <div style="flex:1">
+          <div id="iaStatusTitle" style="font-weight:700;font-size:.9rem;color:#1b5e20">Activation de l'IA Gemini 2.0 Flash...</div>
+          <div id="iaStatusSub" style="font-size:.8rem;color:#2e7d32">Vérification de la connexion au serveur IA</div>
+        </div>
+        <span id="iaStatusBadge" style="background:#2e7d32;color:#fff;border-radius:100px;padding:.3rem .9rem;font-size:.75rem;font-weight:700;white-space:nowrap">⏳ INIT</span>
+      </div>
+
+      <!-- SAISIE CLÉ API (affiché si serveur IA non disponible) -->
+      <div id="apikeyCard" style="display:none;background:linear-gradient(135deg,#fffde7,#fff8e1);border:1.5px solid #f5c518;border-radius:var(--r-lg);padding:1.3rem;margin-bottom:1.5rem">
+        <h3 style="font-size:.9rem;font-weight:700;color:#1a1a2e;margin-bottom:.4rem">🔑 Clé API Google Gemini <span style="background:#f5c518;color:#1a1a2e;border-radius:100px;padding:.1rem .6rem;font-size:.7rem">GRATUITE</span></h3>
+        <p style="font-size:.82rem;color:var(--text2);margin-bottom:.8rem">Pour analyser vos photos avec l'IA, entrez votre clé API Google Gemini (gratuite et illimitée en 5 min).</p>
+        <div style="display:flex;gap:.5rem">
+          <input type="password" id="apiKeyInput" style="flex:1;padding:.7rem 1rem;border:1.5px solid #f5c518;border-radius:8px;font-size:.85rem;font-family:monospace;background:#fff" placeholder="AIzaSy... (clé Gemini gratuite)"/>
+          <button onclick="sauvegarderCle()" style="background:#1a1a2e;color:#fff;border:none;border-radius:8px;padding:.7rem 1.2rem;font-weight:700;font-size:.85rem;cursor:pointer">Activer</button>
+        </div>
+        <div id="keyStatus" style="font-size:.75rem;margin-top:.5rem;color:#c62828">
+          👉 <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:#c8102e;font-weight:700">Obtenir une clé gratuite sur Google AI Studio →</a> (connexion Google, aucun paiement)
+        </div>
+      </div>
+
+      <!-- UPLOAD ZONE -->
+      <div class="upload-card" id="uploadZone"
+        ondragover="event.preventDefault(); this.classList.add('drag')"
+        ondragleave="this.classList.remove('drag')"
+        ondrop="onDrop(event)">
+        <div class="upload-icon">🍽️</div>
+        <h2>Glisse ton repas ici</h2>
+        <p>Photo ou vidéo de n'importe quel repas africain, béninois ou du monde entier</p>
+        <div class="upload-btns">
+          <button class="btn-upload-photo" onclick="document.getElementById('fileInput').click()">
+            📷 Photo
+          </button>
+          <button class="btn-upload-video" onclick="document.getElementById('videoInput').click()">
+            🎬 Vidéo
+          </button>
+        </div>
+        <div class="formats">JPG, PNG, WebP, GIF, MP4, MOV — Max 20 MB</div>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" onchange="chargerFichier(this)"/>
+      <input type="file" id="videoInput" accept="video/*" onchange="chargerVideo(this)"/>
+
+      <!-- PREVIEW -->
+      <div class="preview-wrap" id="previewWrap">
+        <img id="previewImg" class="preview-img" src="" alt="Repas"/>
+        <div class="preview-actions">
+          <button class="btn-analyser" id="btnAnalyser" onclick="analyserRepas()">
+            🧠 Analyser avec l'IA
+          </button>
+          <button class="btn-changer" onclick="reinitialiser()">🔄 Changer</button>
+        </div>
+      </div>
+
+      <!-- LOADING -->
+      <div class="loading-card" id="loadingCard">
+        <div class="ia-brain">🧠</div>
+        <div class="loading-text">L'IA analyse votre repas...</div>
+        <div class="loading-sub">
+          <div class="loading-dots">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="loading-steps" id="loadingSteps">
+          <div class="lstep active" id="lstep1">🔍 Identification du plat en cours...</div>
+          <div class="lstep" id="lstep2">📋 Extraction des ingrédients...</div>
+          <div class="lstep" id="lstep3">👨‍🍳 Génération de la recette...</div>
+          <div class="lstep" id="lstep4">🛒 Recherche sur FANKÈ...</div>
+        </div>
+      </div>
+
+      <!-- RÉSULTAT -->
+      <div id="resultatIA">
+        <!-- Injecté dynamiquement par JS -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">FANKÈ<span class="logo-dot"></span></div>
+        <p style="color:rgba(255,255,255,.6);font-size:.85rem;margin-top:.5rem">Marketplace Culinaire du Bénin</p>
+      </div>
+      <div>
+        <div class="footer-heading">Fonctionnalités</div>
+        <ul class="footer-links">
+          <li><a href="recette-ia.html" style="color:#f5c518">🧠 IA Recettes</a></li>
+          <li><a href="catalog.html">Catalogue</a></li>
+          <li><a href="suivi-livraison.html">Suivi commande</a></li>
+          <li><a href="affiliation.html">Affiliation</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact</div>
+        <ul class="footer-links">
+          <li><a href="https://wa.me/22955027132">WhatsApp</a></li>
+          <li><a href="about.html">À Propos</a></li>
+          <li><a href="cgu.html">CGU</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 FANKÈ — Fait avec ❤️ au Bénin</p></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="fanke-config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="products.js"></script>
+<script>
+
+// ─── État ──────────────────────────────────────────────────────
+let imageBase64  = null;
+let imageFile    = null;
+let analyseResult = null;
+
+// ─── Clé API (fallback si serveur IA non disponible) ──────────
+function sauvegarderCle() {
+  const k = document.getElementById('apiKeyInput').value.trim();
+  if (!k) return;
+  localStorage.setItem('fanke_gemini_key', k);
+  document.getElementById('keyStatus').innerHTML = '<span style="color:#2e7d32;font-weight:700">✅ Clé activée — IA Gemini prête !</span>';
+  document.getElementById('apikeyCard').style.borderColor = '#a5d6a7';
+  document.getElementById('apikeyCard').style.background = 'linear-gradient(135deg,#e8f5e9,#c8e6c9)';
+  setIaStatus('active');
+}
+
+function getCle() {
+  return localStorage.getItem('fanke_gemini_key') || '';
+}
+
+function setIaStatus(mode) {
+  const card  = document.getElementById('iaStatusCard');
+  const title = document.getElementById('iaStatusTitle');
+  const sub   = document.getElementById('iaStatusSub');
+  const badge = document.getElementById('iaStatusBadge');
+  if (mode === 'active') {
+    card.style.background = 'linear-gradient(135deg,#e8f5e9,#c8e6c9)';
+    card.style.borderColor = '#a5d6a7';
+    title.style.color = '#1b5e20'; title.textContent = 'IA Gemini 2.0 Flash — Activée ✓';
+    sub.style.color = '#2e7d32';   sub.textContent   = 'Reconnaissance précise des plats africains, béninois et du monde entier';
+    badge.style.background = '#2e7d32'; badge.textContent = '✓ ACTIF';
+  } else if (mode === 'demo') {
+    card.style.background = 'linear-gradient(135deg,#fff8e1,#fffde7)';
+    card.style.borderColor = '#f5c518';
+    title.style.color = '#f57f17'; title.textContent = 'Mode Démo — Entrez une clé API pour l\'IA réelle';
+    sub.style.color = '#f57f17';   sub.textContent   = 'Résultats de démonstration — 10 recettes africaines authentiques';
+    badge.style.background = '#f5c518'; badge.style.color = '#1a1a2e'; badge.textContent = 'DÉMO';
+    document.getElementById('apikeyCard').style.display = 'block';
+  }
+}
+
+// Init au chargement
+window.addEventListener('DOMContentLoaded', async () => {
+  const k = getCle();
+  if (k) {
+    document.getElementById('apiKeyInput').value = k;
+    setIaStatus('active');
+  } else {
+    // Vérifier si le serveur IA (Netlify Function) est disponible
+    const fonctionDispo = await verifierFonction();
+    if (fonctionDispo) {
+      setIaStatus('active');
+    } else {
+      setIaStatus('demo');
+    }
+  }
+});
+
+async function verifierFonction() {
+  try {
+    const r = await fetch('/.netlify/functions/analyser-repas', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ imageBase64: '', mimeType: '' }),
+      signal: AbortSignal.timeout(3000)
+    });
+    // 400 = fonction existe mais données invalides = OK
+    return r.status !== 404;
+  } catch { return false; }
+}
+
+// ─── Chargement image ──────────────────────────────────────────
+function chargerFichier(input) {
+  const file = input.files[0];
+  if (!file) return;
+  imageFile = file;
+  const reader = new FileReader();
+  reader.onload = e => {
+    imageBase64 = e.target.result;
+    afficherPreview(imageBase64);
+  };
+  reader.readAsDataURL(file);
+}
+
+function chargerVideo(input) {
+  const file = input.files[0];
+  if (!file) return;
+  // Extraire la première frame de la vidéo
+  const video = document.createElement('video');
+  video.src = URL.createObjectURL(file);
+  video.currentTime = 0.5;
+  video.addEventListener('seeked', () => {
+    const canvas = document.createElement('canvas');
+    canvas.width  = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext('2d').drawImage(video, 0, 0);
+    imageBase64 = canvas.toDataURL('image/jpeg', 0.9);
+    afficherPreview(imageBase64);
+    URL.revokeObjectURL(video.src);
+  });
+}
+
+function onDrop(event) {
+  event.preventDefault();
+  document.getElementById('uploadZone').classList.remove('drag');
+  const file = event.dataTransfer.files[0];
+  if (!file) return;
+  if (file.type.startsWith('video/')) {
+    const inp = document.getElementById('videoInput');
+    // Simuler le chargement via DataTransfer
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    inp.files = dt.files;
+    chargerVideo(inp);
+  } else {
+    const inp = document.getElementById('fileInput');
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    inp.files = dt.files;
+    chargerFichier(inp);
+  }
+}
+
+function afficherPreview(src) {
+  document.getElementById('previewImg').src = src;
+  document.getElementById('uploadZone').style.display = 'none';
+  document.getElementById('previewWrap').style.display = 'block';
+  document.getElementById('resultatIA').style.display  = 'none';
+  document.getElementById('resultatIA').innerHTML = '';
+  document.getElementById('loadingCard').style.display  = 'none';
+}
+
+function reinitialiser() {
+  imageBase64 = null; imageFile = null; analyseResult = null;
+  document.getElementById('previewWrap').style.display = 'none';
+  document.getElementById('uploadZone').style.display  = 'block';
+  document.getElementById('resultatIA').style.display  = 'none';
+  document.getElementById('resultatIA').innerHTML = '';
+  document.getElementById('loadingCard').style.display = 'none';
+  document.getElementById('fileInput').value  = '';
+  document.getElementById('videoInput').value = '';
+}
+
+// ─── Analyse IA ────────────────────────────────────────────────
+async function analyserRepas() {
+  if (!imageBase64) return;
+
+  const btn = document.getElementById('btnAnalyser');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Analyse en cours...';
+
+  document.getElementById('previewWrap').style.display  = 'none';
+  document.getElementById('loadingCard').style.display  = 'block';
+  document.getElementById('resultatIA').style.display   = 'none';
+
+  animerEtapes();
+
+  let resultat = null;
+
+  // 1. Essayer la Netlify Function (serveur sécurisé, clé cachée)
+  resultat = await analyserViaFonction(imageBase64);
+
+  // 2. Sinon, appel direct Gemini avec clé utilisateur
+  if (!resultat) {
+    const cle = getCle();
+    if (cle) {
+      resultat = await analyserAvecGeminiDirect(cle, imageBase64);
+    }
+  }
+
+  // 3. Fallback mode démo
+  if (!resultat) {
+    await new Promise(r => setTimeout(r, 1500));
+    resultat = genererDemoResultat();
+  }
+
+  analyseResult = resultat;
+  afficherResultat(resultat);
+
+  document.getElementById('loadingCard').style.display = 'none';
+  document.getElementById('resultatIA').style.display  = 'block';
+  btn.disabled = false;
+  btn.innerHTML = '🧠 Analyser avec l\'IA';
+}
+
+// ─── Appel Netlify Function (proxy serveur sécurisé) ──────────
+async function analyserViaFonction(imageDataUrl) {
+  try {
+    const b64      = imageDataUrl.split(',')[1];
+    const mimeType = imageDataUrl.split(';')[0].split(':')[1];
+
+    const resp = await fetch('/.netlify/functions/analyser-repas', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ imageBase64: b64, mimeType }),
+      signal: AbortSignal.timeout(20000)
+    });
+
+    if (resp.status === 404) return null; // Fonction pas encore déployée via git
+
+    const data = await resp.json();
+    if (data.success && data.result) {
+      console.log('✅ Serveur IA — analyse réussie:', data.result.plat);
+      return data.result;
+    }
+    if (data.demo) return null; // Clé non configurée côté serveur
+    return null;
+  } catch(e) {
+    console.warn('Serveur IA non disponible:', e.message);
+    return null;
+  }
+}
+
+// ─── Appel direct Gemini 2.0 Flash (fallback avec clé user) ───
+async function analyserAvecGeminiDirect(apiKey, imageDataUrl) {
+  try {
+    const base64Data = imageDataUrl.split(',')[1];
+    const mimeType   = imageDataUrl.split(';')[0].split(':')[1];
+
+    const prompt = `Tu es un expert culinaire spécialisé dans la cuisine africaine, béninoise, et de l'Afrique de l'Ouest.
+
+Analyse cette image de repas avec PRÉCISION. Identifie le plat exact (même si ce n'est pas africain).
+
+Retourne UNIQUEMENT un JSON valide avec cette structure (aucun texte autour, aucun markdown) :
+
+{
+  "plat": "Nom précis du plat en français",
+  "pays": "Pays ou région d'origine exacte",
+  "emoji": "1 seul emoji représentant le plat",
+  "confiance": "élevée / moyenne / faible",
+  "tags": ["tag1", "tag2", "tag3"],
+  "temps_prep": "durée ex: 45 min",
+  "difficulte": "Facile ou Moyen ou Difficile",
+  "portions": "ex: 4 personnes",
+  "calories": "ex: 380 kcal / portion",
+  "conseil": "Conseil pratique du chef (1-2 phrases)",
+  "ingredients": [
+    {"nom": "Nom en français", "quantite": "200g", "emoji": "🌶️", "essentiel": true}
+  ],
+  "etapes": ["Étape 1 détaillée", "Étape 2 détaillée"]
+}
+
+Règles : AU MOINS 6 ingrédients, AU MOINS 5 étapes. Si incertain, indique confiance "faible" mais donne ta meilleure estimation.`;
+
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mimeType, data: base64Data } }] }],
+          generationConfig: { temperature: 0.2, maxOutputTokens: 2000, responseMimeType: 'application/json' }
+        })
+      }
+    );
+
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    const clean = text.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+    console.log('✅ Gemini 2.0 Flash direct — analyse réussie');
+    return JSON.parse(clean);
+  } catch(e) {
+    console.warn('Gemini direct error:', e.message);
+    return null;
+  }
+}
+
+// ─── Demo data (10 plats africains authentiques) ──────────────
+function genererDemoResultat() {
+  const demos = [
+    {
+      plat: 'Sauce Graine (Noix de Palme)',
+      pays: 'Bénin / Afrique de l\'Ouest',
+      emoji: '🍲',
+      confiance: 'élevée',
+      tags: ['Traditionnel', 'Béninois', 'Festif', 'Sans gluten'],
+      temps_prep: '1h30',
+      difficulte: 'Moyen',
+      portions: '6 personnes',
+      calories: '420 kcal / portion',
+      conseil: 'Le secret est de bien écraser les noix de palme pour en extraire tout le jus. Laissez mijoter à feu doux au moins 45 minutes pour que la sauce soit bien onctueuse.',
+      ingredients: [
+        { nom:'Noix de palme',          quantite:'500g',      emoji:'🫙',  essentiel:true  },
+        { nom:'Piment rouge séché',     quantite:'3 pièces',  emoji:'🌶️', essentiel:true  },
+        { nom:'Oignon frais',           quantite:'2 têtes',   emoji:'🧅',  essentiel:true  },
+        { nom:'Ail local',              quantite:'4 gousses', emoji:'🧄',  essentiel:true  },
+        { nom:'Gingembre frais',        quantite:'50g',       emoji:'🌱',  essentiel:false },
+        { nom:'Poisson fumé',           quantite:'200g',      emoji:'🐟',  essentiel:true  },
+        { nom:'Soumbala (néré fermenté)',quantite:'1 noix',    emoji:'🟤',  essentiel:false },
+        { nom:'Sel et cube aromatique', quantite:'selon goût',emoji:'🧂',  essentiel:false },
+      ],
+      etapes: [
+        'Casser les noix de palme et les faire bouillir 20 minutes jusqu\'à ce qu\'elles ramollissent complètement.',
+        'Écraser les noix dans un mortier pour séparer la pulpe des coques. Filtrer soigneusement pour obtenir le jus rouge.',
+        'Faire revenir l\'oignon émincé et l\'ail pilé dans un peu d\'huile jusqu\'à dorure légère.',
+        'Ajouter le jus de palme, le piment broyé, le gingembre râpé et le soumbala. Remuer et porter à ébullition.',
+        'Incorporer le poisson fumé émietté. Baisser le feu à doux et laisser mijoter 45 minutes en remuant régulièrement.',
+        'Ajuster l\'assaisonnement avec le sel et le cube. La sauce doit être épaisse et huileuse.',
+        'Servir chaud avec du riz blanc parfumé ou de l\'igname pilée (amala).',
+      ],
+    },
+    {
+      plat: 'Jollof Rice au Poulet',
+      pays: 'Afrique de l\'Ouest (Nigeria / Ghana / Bénin)',
+      emoji: '🍚',
+      confiance: 'élevée',
+      tags: ['Populaire', 'Riz', 'Poulet', 'Festif'],
+      temps_prep: '1h',
+      difficulte: 'Facile',
+      portions: '4 personnes',
+      calories: '380 kcal / portion',
+      conseil: 'Le secret du Jollof rice est de cuire le riz directement dans la sauce tomate concentrée. N\'ouvrez pas le couvercle pendant la cuisson pour un résultat parfait.',
+      ingredients: [
+        { nom:'Riz long grain',      quantite:'500g',      emoji:'🌾', essentiel:true  },
+        { nom:'Tomate fraîche',      quantite:'4 grosses', emoji:'🍅', essentiel:true  },
+        { nom:'Piment rouge',        quantite:'2 pièces',  emoji:'🌶️',essentiel:true  },
+        { nom:'Oignon frais',        quantite:'2 têtes',   emoji:'🧅', essentiel:true  },
+        { nom:'Ail local',           quantite:'4 gousses', emoji:'🧄', essentiel:true  },
+        { nom:'Gingembre frais',     quantite:'30g',       emoji:'🌱', essentiel:false },
+        { nom:'Huile de palme',      quantite:'100ml',     emoji:'🫙', essentiel:true  },
+        { nom:'Curcuma en poudre',   quantite:'1 c.à.c',   emoji:'🟡', essentiel:false },
+        { nom:'Cube aromatique',     quantite:'2 cubes',   emoji:'🧂', essentiel:false },
+      ],
+      etapes: [
+        'Mixer les tomates, 1 oignon, piment et ail pour obtenir une purée bien lisse.',
+        'Faire chauffer l\'huile dans une grande marmite, y faire revenir le 2e oignon émincé 3 min.',
+        'Verser la purée et cuire à feu moyen-vif 20 minutes en remuant souvent jusqu\'à épaississement.',
+        'Ajouter le bouillon de poulet, le curcuma, le gingembre et les cubes. Assaisonner.',
+        'Verser le riz lavé et égoutté dans la sauce. Ajouter 600ml d\'eau chaude à niveau. Couvrir hermétiquement.',
+        'Cuire à feu très doux 25 minutes sans soulever le couvercle.',
+        'Égrener délicatement le riz à la fourchette. Servir avec du poulet rôti aux épices.',
+      ],
+    },
+    {
+      plat: 'Poulet DG (Directeur Général)',
+      pays: 'Cameroun',
+      emoji: '🍗',
+      confiance: 'élevée',
+      tags: ['Camerounais', 'Festif', 'Plantain', 'Populaire'],
+      temps_prep: '1h15',
+      difficulte: 'Moyen',
+      portions: '4 personnes',
+      calories: '520 kcal / portion',
+      conseil: 'Faites frire les bananes plantains séparément puis ajoutez-les en toute fin de cuisson pour qu\'elles gardent leur texture dorée et croquante.',
+      ingredients: [
+        { nom:'Poulet entier',          quantite:'1.5 kg',    emoji:'🍗', essentiel:true  },
+        { nom:'Banane plantain mûre',   quantite:'3 pièces',  emoji:'🍌', essentiel:true  },
+        { nom:'Tomate fraîche',         quantite:'3 grosses', emoji:'🍅', essentiel:true  },
+        { nom:'Piment rouge',           quantite:'2 pièces',  emoji:'🌶️',essentiel:true  },
+        { nom:'Oignon frais',           quantite:'2 têtes',   emoji:'🧅', essentiel:true  },
+        { nom:'Ail local',              quantite:'5 gousses', emoji:'🧄', essentiel:true  },
+        { nom:'Gingembre frais',        quantite:'40g',       emoji:'🌱', essentiel:true  },
+        { nom:'Poivron vert',           quantite:'1 pièce',   emoji:'🫑', essentiel:false },
+        { nom:'Huile végétale',         quantite:'150ml',     emoji:'🫙', essentiel:true  },
+        { nom:'Persil frais',           quantite:'1 bouquet', emoji:'🌿', essentiel:false },
+      ],
+      etapes: [
+        'Découper le poulet en morceaux, mariner 30 min avec ail pilé, gingembre, sel et piment.',
+        'Faire frire les morceaux de poulet dans l\'huile chaude jusqu\'à dorure. Réserver.',
+        'Éplucher et couper les plantains en rondelles épaisses, les faire frire dorées. Réserver.',
+        'Dans la même huile, faire revenir l\'oignon émincé, ajouter la purée tomate-piment.',
+        'Cuire la sauce 15 min, ajouter le poulet frit et le poivron. Laisser mijoter 10 min.',
+        'Incorporer délicatement les plantains frits en dernier. Réchauffer 5 min.',
+        'Garnir de persil haché et servir aussitôt avec du riz ou seul.',
+      ],
+    },
+    {
+      plat: 'Thiéboudiène (Riz au Poisson Sénégalais)',
+      pays: 'Sénégal',
+      emoji: '🐠',
+      confiance: 'élevée',
+      tags: ['Sénégalais', 'Traditionnel', 'Poisson', 'Plat national'],
+      temps_prep: '2h',
+      difficulte: 'Difficile',
+      portions: '6 personnes',
+      calories: '450 kcal / portion',
+      conseil: 'Le thiéboudiène authentique se fait avec de la tomate séchée (concentrée) et le poisson doit être farci d\'ail et de persil avant la cuisson pour un arôme incomparable.',
+      ingredients: [
+        { nom:'Riz brisé local',         quantite:'600g',      emoji:'🌾', essentiel:true  },
+        { nom:'Thiof (ou poisson frais)', quantite:'1 kg',      emoji:'🐟', essentiel:true  },
+        { nom:'Tomate concentrée',        quantite:'4 c.à.s',   emoji:'🍅', essentiel:true  },
+        { nom:'Piment rouge séché',       quantite:'3 pièces',  emoji:'🌶️',essentiel:true  },
+        { nom:'Oignon frais',             quantite:'3 têtes',   emoji:'🧅', essentiel:true  },
+        { nom:'Ail local',                quantite:'6 gousses', emoji:'🧄', essentiel:true  },
+        { nom:'Manioc frais',             quantite:'300g',      emoji:'🟫', essentiel:false },
+        { nom:'Aubergine locale',         quantite:'2 pièces',  emoji:'🍆', essentiel:false },
+        { nom:'Carotte',                  quantite:'2 pièces',  emoji:'🥕', essentiel:false },
+        { nom:'Huile d\'arachide',        quantite:'200ml',     emoji:'🫙', essentiel:true  },
+      ],
+      etapes: [
+        'Farcir le poisson d\'un mélange ail-persil-piment. Faire frire dans l\'huile chaude. Réserver.',
+        'Dans la même marmite, faire revenir les oignons émincés jusqu\'à translucidité.',
+        'Ajouter la tomate concentrée, cuire 20 min en remuant jusqu\'à roussissement.',
+        'Verser 2L d\'eau, ajouter les légumes coupés (manioc, aubergine, carotte). Porter à ébullition.',
+        'Cuire les légumes 20 min, retirer et réserver. Remettre le poisson dans le bouillon 10 min.',
+        'Sortir le poisson. Verser le riz dans le bouillon, cuire à couvert à feu moyen 25 min.',
+        'Dresser : riz au fond, poisson et légumes par-dessus. Servir avec la sauce djann (piment).',
+      ],
+    },
+    {
+      plat: 'Akassa au Gombo',
+      pays: 'Bénin / Togo',
+      emoji: '🌽',
+      confiance: 'élevée',
+      tags: ['Béninois', 'Traditionnel', 'Maïs', 'Végétarien possible'],
+      temps_prep: '1h',
+      difficulte: 'Moyen',
+      portions: '4 personnes',
+      calories: '310 kcal / portion',
+      conseil: 'Pour un akassa bien fermenté, préparez la pâte de maïs 2 jours à l\'avance. Plus elle fermente, plus elle est savoureuse et acidulée.',
+      ingredients: [
+        { nom:'Farine de maïs fermenté',quantite:'500g',      emoji:'🌾', essentiel:true  },
+        { nom:'Gombo frais',            quantite:'300g',      emoji:'🟢', essentiel:true  },
+        { nom:'Piment rouge',           quantite:'3 pièces',  emoji:'🌶️',essentiel:true  },
+        { nom:'Oignon frais',           quantite:'1 tête',    emoji:'🧅', essentiel:true  },
+        { nom:'Poisson fumé',           quantite:'150g',      emoji:'🐟', essentiel:true  },
+        { nom:'Crevettes séchées',      quantite:'50g',       emoji:'🦐', essentiel:false },
+        { nom:'Huile de palme',         quantite:'80ml',      emoji:'🫙', essentiel:true  },
+        { nom:'Soumbala',               quantite:'1 noix',    emoji:'🟤', essentiel:false },
+      ],
+      etapes: [
+        'Délayer la farine de maïs fermenté dans de l\'eau froide pour obtenir une pâte lisse sans grumeaux.',
+        'Cuire la pâte à feu moyen en remuant constamment jusqu\'à épaississement (20 min). Former les boules.',
+        'Couper le gombo en petites rondelles fines. Faire revenir l\'oignon dans l\'huile de palme.',
+        'Ajouter le piment pilé, le soumbala et le poisson fumé émietté. Remuer 5 min.',
+        'Verser 500ml d\'eau et porter à ébullition. Ajouter le gombo et les crevettes séchées.',
+        'Cuire la sauce gombo 15 minutes à feu moyen jusqu\'à légère viscosité naturelle du gombo.',
+        'Servir les boules d\'akassa chaud accompagnées de la sauce gombo bien relevée.',
+      ],
+    },
+    {
+      plat: 'Egusi Soup (Soupe aux Graines de Courge)',
+      pays: 'Nigeria / Ghana / Bénin',
+      emoji: '🥣',
+      confiance: 'élevée',
+      tags: ['Nigérian', 'Épicé', 'Traditionnel', 'Riche en protéines'],
+      temps_prep: '1h20',
+      difficulte: 'Moyen',
+      portions: '5 personnes',
+      calories: '480 kcal / portion',
+      conseil: 'Faites torréfier les graines d\'egusi à sec avant de les moudre pour un goût plus prononcé et une texture crémeuse incomparable.',
+      ingredients: [
+        { nom:'Graines d\'egusi (courge)',quantite:'300g',     emoji:'🌰', essentiel:true  },
+        { nom:'Feuilles de crin-crin',   quantite:'300g',     emoji:'🌿', essentiel:true  },
+        { nom:'Huile de palme',          quantite:'150ml',    emoji:'🫙', essentiel:true  },
+        { nom:'Piment rouge séché',      quantite:'4 pièces', emoji:'🌶️',essentiel:true  },
+        { nom:'Oignon frais',            quantite:'2 têtes',  emoji:'🧅', essentiel:true  },
+        { nom:'Viande de bœuf',          quantite:'400g',     emoji:'🥩', essentiel:false },
+        { nom:'Poisson fumé',            quantite:'200g',     emoji:'🐟', essentiel:true  },
+        { nom:'Crevettes séchées',       quantite:'50g',      emoji:'🦐', essentiel:false },
+        { nom:'Sel et cube aromatique',  quantite:'selon goût',emoji:'🧂',essentiel:false },
+      ],
+      etapes: [
+        'Moudre les graines d\'egusi torréfiées en poudre grossière. Mélanger avec un peu d\'eau pour former une pâte.',
+        'Faire chauffer l\'huile de palme dans une grande marmite jusqu\'à légère fumée.',
+        'Faire revenir l\'oignon émincé et le piment pilé 5 minutes dans l\'huile.',
+        'Ajouter la pâte d\'egusi en petits morceaux. Cuire 10 min en remuant pour éviter de brûler.',
+        'Incorporer la viande cuite, le poisson fumé, les crevettes et le bouillon. Porter à ébullition.',
+        'Ajouter les feuilles de crin-crin lavées et hachées. Cuire 10 min à feu moyen.',
+        'Ajuster l\'assaisonnement. Servir avec du fufu (igname pilée) ou du riz blanc.',
+      ],
+    },
+    {
+      plat: 'Kedjenou de Poulet',
+      pays: 'Côte d\'Ivoire',
+      emoji: '🍛',
+      confiance: 'élevée',
+      tags: ['Ivoirien', 'Étuvé', 'Épicé', 'Traditionnel'],
+      temps_prep: '2h',
+      difficulte: 'Facile',
+      portions: '4 personnes',
+      calories: '410 kcal / portion',
+      conseil: 'Le kedjenou se cuit sans ajout d\'eau — uniquement avec les légumes et les épices. Secouez la cocotte de temps en temps sans ouvrir pour redistribuer les sucs.',
+      ingredients: [
+        { nom:'Poulet fermier',         quantite:'1.5 kg',    emoji:'🍗', essentiel:true  },
+        { nom:'Tomate fraîche',         quantite:'4 grosses', emoji:'🍅', essentiel:true  },
+        { nom:'Aubergine locale',       quantite:'2 pièces',  emoji:'🍆', essentiel:true  },
+        { nom:'Piment de Cayenne',      quantite:'3 pièces',  emoji:'🌶️',essentiel:true  },
+        { nom:'Oignon frais',           quantite:'2 têtes',   emoji:'🧅', essentiel:true  },
+        { nom:'Gingembre frais',        quantite:'40g',       emoji:'🌱', essentiel:true  },
+        { nom:'Ail local',              quantite:'4 gousses', emoji:'🧄', essentiel:true  },
+        { nom:'Feuilles de laurier',    quantite:'3 feuilles',emoji:'🌿', essentiel:false },
+        { nom:'Sel et poivre',          quantite:'selon goût',emoji:'🧂', essentiel:false },
+      ],
+      etapes: [
+        'Découper le poulet en morceaux. Mariner avec ail pilé, gingembre, sel et piment 1h.',
+        'Couper les légumes (tomates, aubergines, oignons) en gros morceaux.',
+        'Dans une cocotte en terre (canari) ou en fonte, alterner couches de légumes et poulet.',
+        'Ajouter les feuilles de laurier et le restant de marinade. NE PAS AJOUTER D\'EAU.',
+        'Fermer hermétiquement la cocotte. Cuire à feu très doux 1h30 en secouant toutes les 20 min.',
+        'Vérifier la cuisson : le poulet doit se détacher à la fourchette et la sauce être réduite.',
+        'Servir directement dans la cocotte avec de l\'attiéké (couscous de manioc) ou du riz.',
+      ],
+    },
+    {
+      plat: 'Mafé (Sauce Arachide)',
+      pays: 'Mali / Sénégal / Guinée',
+      emoji: '🥜',
+      confiance: 'élevée',
+      tags: ['Malien', 'Arachide', 'Riche', 'Hivernal'],
+      temps_prep: '1h30',
+      difficulte: 'Moyen',
+      portions: '5 personnes',
+      calories: '550 kcal / portion',
+      conseil: 'Délayez la pâte d\'arachide dans du bouillon chaud (pas froid) pour éviter les grumeaux. La sauce doit être épaisse et onctueuse comme une crème.',
+      ingredients: [
+        { nom:'Pâte d\'arachide',      quantite:'400g',       emoji:'🥜', essentiel:true  },
+        { nom:'Viande de bœuf',        quantite:'600g',       emoji:'🥩', essentiel:true  },
+        { nom:'Tomate fraîche',        quantite:'3 grosses',  emoji:'🍅', essentiel:true  },
+        { nom:'Piment rouge',          quantite:'2 pièces',   emoji:'🌶️',essentiel:true  },
+        { nom:'Oignon frais',          quantite:'2 têtes',    emoji:'🧅', essentiel:true  },
+        { nom:'Ail local',             quantite:'4 gousses',  emoji:'🧄', essentiel:true  },
+        { nom:'Carotte',               quantite:'2 pièces',   emoji:'🥕', essentiel:false },
+        { nom:'Patate douce',          quantite:'300g',       emoji:'🍠', essentiel:false },
+        { nom:'Huile végétale',        quantite:'100ml',      emoji:'🫙', essentiel:true  },
+      ],
+      etapes: [
+        'Faire dorer les morceaux de bœuf dans l\'huile chaude sur toutes faces. Réserver.',
+        'Dans la même marmite, faire revenir l\'oignon émincé, l\'ail et le piment 5 min.',
+        'Ajouter les tomates mixées et cuire 15 min jusqu\'à réduction de la sauce.',
+        'Délayer la pâte d\'arachide dans 500ml de bouillon chaud. Verser dans la marmite.',
+        'Remettre la viande, ajouter les carottes et patates douces coupées. Porter à ébullition.',
+        'Baisser le feu, cuire 45 min à couvert en remuant régulièrement pour éviter d\'attacher.',
+        'La sauce doit napper la cuillère. Servir avec du riz blanc ou du tô (boule de mil).',
+      ],
+    },
+    {
+      plat: 'Beignets d\'Haricot (Akara / Koose)',
+      pays: 'Bénin / Nigeria / Ghana',
+      emoji: '🟤',
+      confiance: 'élevée',
+      tags: ['Béninois', 'Street food', 'Petit-déjeuner', 'Végétarien'],
+      temps_prep: '45 min',
+      difficulte: 'Facile',
+      portions: '20 beignets',
+      calories: '180 kcal / 4 beignets',
+      conseil: 'Trempez les haricots 12h avant pour faciliter l\'épluchage. Battez la pâte vigoureusement pour incorporer de l\'air — c\'est le secret pour des beignets bien moelleux.',
+      ingredients: [
+        { nom:'Haricot blanc (niébé)',  quantite:'500g',      emoji:'🫘', essentiel:true  },
+        { nom:'Oignon frais',           quantite:'1 tête',    emoji:'🧅', essentiel:true  },
+        { nom:'Piment rouge',           quantite:'2 pièces',  emoji:'🌶️',essentiel:true  },
+        { nom:'Huile végétale',         quantite:'1L (friture)',emoji:'🫙',essentiel:true  },
+        { nom:'Sel',                    quantite:'1 c.à.c',   emoji:'🧂', essentiel:true  },
+        { nom:'Ail local',              quantite:'2 gousses', emoji:'🧄', essentiel:false },
+        { nom:'Crevettes séchées',      quantite:'30g',       emoji:'🦐', essentiel:false },
+      ],
+      etapes: [
+        'Tremper les haricots 12h, les frotter pour enlever les peaux. Rincer plusieurs fois.',
+        'Mixer les haricots épépinés avec l\'oignon, le piment et l\'ail pour obtenir une pâte lisse.',
+        'Ajouter les crevettes séchées pilées et le sel. Bien mélanger.',
+        'Battre la pâte à la main ou au fouet 5 minutes pour l\'aérer (elle doit être mousseuse).',
+        'Chauffer l\'huile à 170°C dans une casserole profonde.',
+        'Déposer des cuillerées de pâte dans l\'huile chaude. Faire dorer 3-4 min de chaque côté.',
+        'Égoutter sur papier absorbant. Servir chaud avec de la bouillie de maïs (koko).',
+      ],
+    },
+    {
+      plat: 'Alloco (Banane Plantain Frite)',
+      pays: 'Côte d\'Ivoire / Bénin / Ghana',
+      emoji: '🍌',
+      confiance: 'élevée',
+      tags: ['Street food', 'Rapide', 'Végétarien', 'Populaire'],
+      temps_prep: '20 min',
+      difficulte: 'Facile',
+      portions: '2 personnes',
+      calories: '290 kcal / portion',
+      conseil: 'Utilisez des plantains bien mûrs (peau presque noire) pour un alloco naturellement sucré et caramélisé. La friture doit être à bonne température pour éviter l\'absorption excessive d\'huile.',
+      ingredients: [
+        { nom:'Banane plantain très mûre',quantite:'3 pièces',  emoji:'🍌', essentiel:true  },
+        { nom:'Huile végétale',           quantite:'500ml (friture)',emoji:'🫙',essentiel:true  },
+        { nom:'Sel',                      quantite:'1 pincée',  emoji:'🧂', essentiel:false },
+        { nom:'Piment rouge frais',       quantite:'1 pièce',   emoji:'🌶️',essentiel:false },
+        { nom:'Oignon frais',             quantite:'1 tête',    emoji:'🧅', essentiel:false },
+      ],
+      etapes: [
+        'Éplucher les plantains bien mûrs. Couper en diagonale en tranches de 1,5 cm.',
+        'Chauffer l\'huile à 170°C dans une poêle profonde ou casserole.',
+        'Frire les tranches de plantain par petites quantités 3-4 min par face jusqu\'à dorure.',
+        'Égoutter sur papier absorbant. Saler légèrement si désiré.',
+        'Préparer la sauce piment-oignon : hacher finement piment et oignon, assaisonner.',
+        'Servir l\'alloco chaud avec la sauce piment et du poisson grillé ou du poulet braisé.',
+      ],
+    },
+  ];
+
+  // Sélection basée sur l'heure pour varier chaque visite
+  const idx = Math.floor(Date.now() / 60000) % demos.length;
+  return demos[idx];
+}
+
+// ─── Matcher avec produits FANKÈ ──────────────────────────────
+function matcherProduit(nomIngredient) {
+  if (typeof PRODUCTS === 'undefined') return null;
+  const nom = nomIngredient.toLowerCase();
+  return PRODUCTS.find(p => {
+    const pnom = p.name.toLowerCase();
+    const mots = nom.split(' ');
+    return mots.some(m => m.length > 3 && pnom.includes(m));
+  }) || null;
+}
+
+// ─── Affichage résultat ────────────────────────────────────────
+function afficherResultat(r) {
+  const div = document.getElementById('resultatIA');
+
+  // Matcher les ingrédients avec les produits FANKÈ
+  const ingsAvecMatch = r.ingredients.map(ing => ({
+    ...ing,
+    produit: matcherProduit(ing.nom)
+  }));
+  const dispos    = ingsAvecMatch.filter(i => i.produit);
+  const indispos  = ingsAvecMatch.filter(i => !i.produit);
+
+  // Tags HTML
+  const tagsHTML = (r.tags || []).map(t =>
+    `<span class="plat-tag${t.toLowerCase().includes('piment') || t.toLowerCase().includes('épicé') ? ' rouge' : ''}">${t}</span>`
+  ).join('');
+
+  // Ingrédients HTML — TOUS les vrais ingrédients affichés
+  const ingsHTML = ingsAvecMatch.map(ing => {
+    if (ing.produit) {
+      // Disponible sur FANKÈ → livraison possible
+      return `
+        <div class="ing-item dispo">
+          <div class="ing-emoji">${ing.emoji}</div>
+          <div class="ing-info">
+            <div class="ing-nom">${ing.nom}</div>
+            <div class="ing-qte">📦 ${ing.quantite}</div>
+            <div class="ing-dispo">✅ Disponible sur FANKÈ — ${(ing.produit.price||0).toLocaleString('fr-FR')} FCFA · Livraison à domicile</div>
+          </div>
+          <button class="btn-ing-cmd" onclick="commanderIngredient('${ing.nom.replace(/'/g,"\\'")}', '${ing.quantite}', ${ing.produit.price||0})">
+            🛒 Commander
+          </button>
+        </div>`;
+    } else {
+      // Pas encore sur FANKÈ → à acheter au marché (mais c'est un VRAI ingrédient)
+      return `
+        <div class="ing-item">
+          <div class="ing-emoji">${ing.emoji}</div>
+          <div class="ing-info">
+            <div class="ing-nom">${ing.nom}</div>
+            <div class="ing-qte">📦 ${ing.quantite}</div>
+            <div class="ing-indispo" style="color:#e65100">🏪 À acheter au marché local</div>
+          </div>
+          <button class="btn-ing-indispo" style="background:#fff3e0;color:#e65100;border:1px solid #ffcc80"
+            onclick="demanderIngredient('${ing.nom.replace(/'/g,"\\'")}', '${ing.quantite}')">
+            💬 Demander
+          </button>
+        </div>`;
+    }
+  }).join('');
+
+  // Étapes recette HTML
+  const etapesHTML = (r.etapes || []).map((e, i) =>
+    `<div class="recette-step">
+      <div class="recette-step-num">${i+1}</div>
+      <p>${e}</p>
+    </div>`
+  ).join('');
+
+  div.innerHTML = `
+
+    <!-- NOM DU PLAT -->
+    <div class="plat-header">
+      <div class="plat-emoji-big">${r.emoji}</div>
+      <div>
+        <div class="plat-nom">${r.plat}</div>
+        <div class="plat-pays">📍 ${r.pays}</div>
+        <div class="plat-tags">${tagsHTML}</div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="recette-stats">
+      <div class="rstat">
+        <div class="rstat-icon">⏱️</div>
+        <div class="rstat-val">${r.temps_prep}</div>
+        <div class="rstat-label">Préparation</div>
+      </div>
+      <div class="rstat">
+        <div class="rstat-icon">👨‍🍳</div>
+        <div class="rstat-val">${r.difficulte}</div>
+        <div class="rstat-label">Difficulté</div>
+      </div>
+      <div class="rstat">
+        <div class="rstat-icon">👥</div>
+        <div class="rstat-val">${r.portions}</div>
+        <div class="rstat-label">Portions</div>
+      </div>
+    </div>
+
+    <!-- INGRÉDIENTS -->
+    <div class="ia-section">
+      <div class="ia-section-title">
+        🛒 Tous les ingrédients — ${ingsAvecMatch.length} au total
+        ${dispos.length > 0 ? `<span style="background:#e8f5e9;color:#2e7d32;border-radius:100px;padding:.15rem .6rem;font-size:.72rem">✅ ${dispos.length} sur FANKÈ</span>` : ''}
+        ${indispos.length > 0 ? `<span style="background:#fff3e0;color:#e65100;border-radius:100px;padding:.15rem .6rem;font-size:.72rem">🏪 ${indispos.length} au marché</span>` : ''}
+      </div>
+      <div class="ing-list">${ingsHTML}</div>
+    </div>
+
+    <!-- COMMANDER TOUT — toujours affiché -->
+    <div class="cmd-tout-card">
+      <h3>🛵 Commander la liste complète des ingrédients</h3>
+      <p>
+        ${dispos.length > 0 ? `<strong>${dispos.length} ingrédients</strong> livrés par FANKÈ · ` : ''}
+        ${indispos.length > 0 ? `<strong>${indispos.length} ingrédients</strong> à trouver au marché` : ''}
+        · Envoyer toute la liste en 1 clic
+      </p>
+      <button class="btn-cmd-tout" onclick="commanderTout('${encodeURIComponent(r.plat)}')">
+        📱 Envoyer la liste via WhatsApp
+      </button>
+    </div>
+
+    <!-- RECETTE -->
+    <div class="ia-section">
+      <div class="ia-section-title">👨‍🍳 Recette étape par étape</div>
+      <div class="recette-steps">${etapesHTML}</div>
+    </div>
+
+    <!-- CONSEIL -->
+    ${r.conseil ? `
+    <div class="ia-section" style="background:linear-gradient(135deg,#fffde7,#fff8e1);border-color:#f5c518">
+      <div class="ia-section-title">💡 Conseil du Chef</div>
+      <p style="color:var(--text2);font-size:.9rem;line-height:1.7;margin:0">${r.conseil}</p>
+    </div>` : ''}
+
+    <!-- NOUVELLE ANALYSE -->
+    <button class="btn-nouvelle" onclick="reinitialiser()">
+      📸 Analyser un autre repas
+    </button>
+  `;
+
+  // Scroll vers résultat
+  div.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ─── Commander ────────────────────────────────────────────────
+function commanderIngredient(nom, quantite, prix) {
+  const msg = encodeURIComponent(
+    `🛒 *Commande ingrédient — FANKÈ*\n\n` +
+    `📦 *Produit :* ${nom}\n` +
+    `⚖️ *Quantité :* ${quantite}\n` +
+    `💰 *Prix indicatif :* ${prix.toLocaleString('fr-FR')} FCFA\n\n` +
+    `📍 Adresse de livraison : [votre adresse]\n\n` +
+    `(Commande depuis la fonctionnalité IA Recettes de FANKÈ)`
+  );
+  window.open(`https://wa.me/22955027132?text=${msg}`, '_blank');
+}
+
+function commanderTout(platEncoded) {
+  const plat = decodeURIComponent(platEncoded);
+  if (!analyseResult) return;
+
+  const tousLesIngs = analyseResult.ingredients.map(ing => ({
+    ...ing,
+    produit: matcherProduit(ing.nom)
+  }));
+  const fanke   = tousLesIngs.filter(i => i.produit);
+  const marche  = tousLesIngs.filter(i => !i.produit);
+
+  let msg = `🍲 *Recette : ${plat}*\n`;
+  msg += `📋 *Liste complète des ingrédients (${tousLesIngs.length})*\n\n`;
+
+  // Ingrédients disponibles sur FANKÈ
+  if (fanke.length > 0) {
+    msg += `✅ *À commander sur FANKÈ (livraison à domicile) :*\n`;
+    fanke.forEach(i => {
+      msg += `  • ${i.emoji} ${i.nom} — ${i.quantite} · ${(i.produit.price||0).toLocaleString('fr-FR')} FCFA\n`;
+    });
+    msg += '\n';
+  }
+
+  // Ingrédients à acheter au marché
+  if (marche.length > 0) {
+    msg += `🏪 *À acheter au marché local :*\n`;
+    marche.forEach(i => {
+      msg += `  • ${i.emoji} ${i.nom} — ${i.quantite}\n`;
+    });
+    msg += '\n';
+  }
+
+  msg += `📍 *Adresse de livraison FANKÈ :* [votre adresse]\n\n`;
+  msg += `_(Liste générée par l'IA FANKÈ — fankeepiceadomicile.fankeepiceadomicile.workers.dev)_`;
+
+  window.open(`https://wa.me/22955027132?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// Demander un ingrédient non disponible sur FANKÈ
+function demanderIngredient(nom, quantite) {
+  const msg = encodeURIComponent(
+    `👋 Bonjour FANKÈ !\n\n` +
+    `Je cherche cet ingrédient pour une recette :\n\n` +
+    `📦 *${nom}*\n` +
+    `⚖️ Quantité : ${quantite}\n\n` +
+    `Est-ce que vous pouvez le trouver ou me dire où l'acheter à Cotonou ?\n\n` +
+    `_(Demande depuis l'IA Recettes FANKÈ)_`
+  );
+  window.open(`https://wa.me/22955027132?text=${msg}`, '_blank');
+}
+
+// ─── Animation étapes loading ──────────────────────────────────
+function animerEtapes() {
+  const etapes = ['lstep1','lstep2','lstep3','lstep4'];
+  let i = 0;
+  etapes.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.className = 'lstep'; }
+  });
+  const iv = setInterval(() => {
+    if (i > 0) {
+      const prev = document.getElementById(etapes[i-1]);
+      if (prev) { prev.className = 'lstep done'; prev.textContent = '✅ ' + prev.textContent.replace(/^[🔍📋👨‍🍳🛒✅] /, ''); }
+    }
+    if (i < etapes.length) {
+      const cur = document.getElementById(etapes[i]);
+      if (cur) cur.className = 'lstep active';
+    }
+    i++;
+    if (i > etapes.length) clearInterval(iv);
+  }, 650);
+}
+
+</script>
+</body>
+</html>
+

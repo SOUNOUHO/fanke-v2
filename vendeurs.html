@@ -1,0 +1,478 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Grossistes & Fournisseurs — FANKÈ | Marketplace Culinaire du Bénin</title>
+  <meta name="description" content="Devenez fournisseur officiel FANKÈ. Vendez en gros vos épices, céréales, légumes et condiments à tout un réseau d'affiliés et de revendeurs au Bénin."/>
+  <meta property="og:title" content="Grossistes &amp; Fournisseurs — FANKÈ Bénin"/>
+  <meta property="og:description" content="Vendez vos marchandises en gros sur FANKÈ. Rejoignez le réseau de fournisseurs culinaires du Bénin."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://fankeepiceadomicile.fankeepiceadomicile.workers.dev/vendeurs.html"/>
+  <meta property="og:image" content="https://fankeepiceadomicile.fankeepiceadomicile.workers.dev/og-image.jpg"/>
+  <meta property="og:site_name" content="FANKÈ"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">FANKÈ<span class="logo-dot"></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="about.html">À Propos</a></li>
+      <li><a href="catalog.html">Nos Produits</a></li>
+      <li><a href="vendeurs.html" class="active">Grossistes</a></li>
+      <li><a href="livraison.html">Livraison</a></li>
+      <li><a href="affiliation.html" style="color:#f5c518;font-weight:700">💰 Affiliation</a>
+      <a href="recette-ia.html" style="color:#f5c518;font-weight:700;font-size:.85rem;text-decoration:none;display:flex;align-items:center;gap:.3rem">🧠 IA Recettes</a></li>
+      <li>
+        <a href="https://wa.me/22955027132" target="_blank" class="nav-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+      </li>
+    </ul>
+    <div class="nav-right">
+      <a href="catalog.html" class="nav-cart-btn">🛒 <span class="cart-count" id="cartCount">0</span></a>
+      <a href="#inscription" class="btn-order">Devenir Fournisseur</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO GROSSISTES -->
+<div class="page-hero">
+  <div class="container">
+    <div class="section-tag">🏭 Fournisseurs & Grossistes FANKÈ</div>
+    <h1>Devenez Fournisseur<br/><span class="text-red">Officiel FANKÈ</span></h1>
+    <p>Vendez vos marchandises en grande quantité à tout un réseau de revendeurs affiliés.<br/>Zéro prospection — les commandes arrivent directement chez vous.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem">
+      <a href="#inscription" style="background:#e63946;color:#fff;padding:1rem 2.2rem;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem">📦 Devenir Fournisseur</a>
+      <a href="#criteres" style="background:rgba(255,255,255,.15);color:#fff;padding:1rem 2.2rem;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem;border:2px solid rgba(255,255,255,.4)">📋 Voir les critères</a>
+    </div>
+  </div>
+</div>
+
+<!-- STATS GROSSISTES -->
+<section class="vd-stats-section">
+  <div class="container">
+    <div class="vd-stats-grid">
+      <div class="vd-stat">
+        <span class="vd-stat-n" data-target="50" data-suffix="+">50+</span>
+        <span class="vd-stat-l">Revendeurs affiliés actifs</span>
+      </div>
+      <div class="vd-stat">
+        <span class="vd-stat-n" data-target="7">7</span>
+        <span class="vd-stat-l">Catégories en gros</span>
+      </div>
+      <div class="vd-stat">
+        <span class="vd-stat-n">7j/7</span>
+        <span class="vd-stat-l">Commandes reçues</span>
+      </div>
+      <div class="vd-stat">
+        <span class="vd-stat-n">0 FCFA</span>
+        <span class="vd-stat-l">Frais d'adhésion</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI DEVENIR FOURNISSEUR -->
+<section class="vd-why-section">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div class="section-tag">Pourquoi fournir via FANKÈ ?</div>
+      <h2>Vendez en Gros,<br/>Sans Vous Déplacer</h2>
+    </div>
+    <div class="vd-why-grid">
+      <div class="vd-why-card slide-up delay-1">
+        <div class="vd-why-icon">📦</div>
+        <h3>Commandes en Grande Quantité</h3>
+        <p>Les affiliés passent des commandes en gros pour revendre. Vous écoulez vos stocks rapidement et en volume.</p>
+      </div>
+      <div class="vd-why-card slide-up delay-2">
+        <div class="vd-why-icon">🔗</div>
+        <h3>Réseau de Revendeurs Prêts</h3>
+        <p>50+ affiliés FANKÈ recherchent activement des fournisseurs fiables. Votre profil leur est directement visible.</p>
+      </div>
+      <div class="vd-why-card slide-up delay-3">
+        <div class="vd-why-icon">🆓</div>
+        <h3>Aucun Frais d'Adhésion</h3>
+        <p>Rejoindre FANKÈ comme grossiste est 100% gratuit. Aucune commission sur vos ventes en gros.</p>
+      </div>
+      <div class="vd-why-card slide-up delay-4">
+        <div class="vd-why-icon">📊</div>
+        <h3>Dashboard Fournisseur</h3>
+        <p>Gérez vos commandes reçues, mettez à jour vos stocks et tarifs de gros depuis votre espace dédié.</p>
+      </div>
+      <div class="vd-why-card slide-up delay-1">
+        <div class="vd-why-icon">🚚</div>
+        <h3>Livreurs Disponibles</h3>
+        <p>Notre réseau de livreurs FANKÈ assure l'acheminement de vos marchandises vers les revendeurs de la ville.</p>
+      </div>
+      <div class="vd-why-card slide-up delay-2">
+        <div class="vd-why-icon">🛡️</div>
+        <h3>Profil Vérifié & Fiable</h3>
+        <p>Chaque grossiste est vérifié par l'équipe FANKÈ. Vos acheteurs ont confiance — vous vendez plus.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMENT ÇA MARCHE -->
+<section style="background:#f9f9f9;padding:4rem 1rem">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div class="section-tag">⚙️ Le Modèle FANKÈ</div>
+      <h2>La Chaîne du Grossiste<br/>au Client Final</h2>
+    </div>
+    <div style="display:flex;gap:0;justify-content:center;align-items:flex-start;flex-wrap:wrap;margin-top:2.5rem;max-width:900px;margin-left:auto;margin-right:auto">
+      <!-- Étape 1 -->
+      <div style="flex:1;min-width:180px;text-align:center;padding:1.5rem 1rem">
+        <div style="width:70px;height:70px;background:#e63946;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1rem">🏭</div>
+        <h4 style="margin-bottom:.4rem;color:#1a1a2e">Vous, le Grossiste</h4>
+        <p style="font-size:.88rem;color:#555;line-height:1.6">Vous apportez de grandes marchandises depuis le marché ou votre entrepôt</p>
+      </div>
+      <!-- Flèche -->
+      <div style="display:flex;align-items:center;padding:2rem 0;font-size:2rem;color:#e63946;min-width:40px;justify-content:center">→</div>
+      <!-- Étape 2 -->
+      <div style="flex:1;min-width:180px;text-align:center;padding:1.5rem 1rem">
+        <div style="width:70px;height:70px;background:#f5c518;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1rem">🤝</div>
+        <h4 style="margin-bottom:.4rem;color:#1a1a2e">Les Affiliés FANKÈ</h4>
+        <p style="font-size:.88rem;color:#555;line-height:1.6">Les petits revendeurs achètent en gros chez vous et revendent dans leurs quartiers</p>
+      </div>
+      <!-- Flèche -->
+      <div style="display:flex;align-items:center;padding:2rem 0;font-size:2rem;color:#e63946;min-width:40px;justify-content:center">→</div>
+      <!-- Étape 3 -->
+      <div style="flex:1;min-width:180px;text-align:center;padding:1.5rem 1rem">
+        <div style="width:70px;height:70px;background:#28a745;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1rem">🛒</div>
+        <h4 style="margin-bottom:.4rem;color:#1a1a2e">Le Client Final</h4>
+        <p style="font-size:.88rem;color:#555;line-height:1.6">Il commande depuis le catalogue FANKÈ et reçoit la livraison à domicile</p>
+      </div>
+    </div>
+    <p style="text-align:center;color:#888;font-size:.88rem;margin-top:1.5rem">Vous n'avez à gérer que la première étape — FANKÈ s'occupe du reste.</p>
+  </div>
+</section>
+
+<!-- CRITÈRES GROSSISTE -->
+<section class="vd-why-section" id="criteres" style="background:#fff">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div class="section-tag">📋 Qui peut devenir Grossiste ?</div>
+      <h2>Les Critères d'Éligibilité</h2>
+      <p>FANKÈ travaille uniquement avec des fournisseurs sérieux, capables de livrer en grande quantité.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:2rem">
+      <div style="background:#f9f9f9;border-radius:14px;padding:1.5rem;border-left:4px solid #28a745">
+        <div style="font-size:1.5rem;margin-bottom:.6rem">✅</div>
+        <h4 style="color:#1a1a2e;margin-bottom:.4rem">Stock minimum disponible</h4>
+        <p style="color:#555;font-size:.9rem;line-height:1.6">Vous devez pouvoir fournir au minimum <strong>50 kg ou 50 unités</strong> par commande selon votre produit.</p>
+      </div>
+      <div style="background:#f9f9f9;border-radius:14px;padding:1.5rem;border-left:4px solid #28a745">
+        <div style="font-size:1.5rem;margin-bottom:.6rem">✅</div>
+        <h4 style="color:#1a1a2e;margin-bottom:.4rem">Produits alimentaires uniquement</h4>
+        <p style="color:#555;font-size:.9rem;line-height:1.6">Épices, céréales, légumes secs, condiments, tubercules, graines — tous produits culinaires du Bénin et de la sous-région.</p>
+      </div>
+      <div style="background:#f9f9f9;border-radius:14px;padding:1.5rem;border-left:4px solid #28a745">
+        <div style="font-size:1.5rem;margin-bottom:.6rem">✅</div>
+        <h4 style="color:#1a1a2e;margin-bottom:.4rem">Activité régulière et sérieuse</h4>
+        <p style="color:#555;font-size:.9rem;line-height:1.6">Commerçant de marché, producteur agricole, importateur ou grossiste en exercice — toute structure sérieuse est acceptée.</p>
+      </div>
+      <div style="background:#f9f9f9;border-radius:14px;padding:1.5rem;border-left:4px solid #28a745">
+        <div style="font-size:1.5rem;margin-bottom:.6rem">✅</div>
+        <h4 style="color:#1a1a2e;margin-bottom:.4rem">Joignable sur WhatsApp</h4>
+        <p style="color:#555;font-size:.9rem;line-height:1.6">Les affiliés et notre équipe passent les commandes par WhatsApp. Un numéro actif est indispensable.</p>
+      </div>
+      <div style="background:#fff3cd;border-radius:14px;padding:1.5rem;border-left:4px solid #f5c518">
+        <div style="font-size:1.5rem;margin-bottom:.6rem">❌</div>
+        <h4 style="color:#1a1a2e;margin-bottom:.4rem">Pas de petits revendeurs</h4>
+        <p style="color:#555;font-size:.9rem;line-height:1.6">Cette page est réservée aux <strong>grossistes et fournisseurs en gros</strong>. Si vous êtes un petit revendeur, rejoignez le programme affilié.</p>
+      </div>
+      <div style="background:#fff3cd;border-radius:14px;padding:1.5rem;border-left:4px solid #f5c518">
+        <div style="font-size:1.5rem;margin-bottom:.6rem">❌</div>
+        <h4 style="color:#1a1a2e;margin-bottom:.4rem">Pas de produits non alimentaires</h4>
+        <p style="color:#555;font-size:.9rem;line-height:1.6">FANKÈ est une marketplace <strong>culinaire</strong> uniquement. Vêtements, électronique, cosmétiques : non concernés.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem">
+      <a href="affiliation.html" style="background:#1a1a2e;color:#f5c518;padding:.9rem 2rem;border-radius:10px;font-weight:700;text-decoration:none;font-size:.95rem">
+        🤝 Je suis un petit revendeur → Programme Affilié
+      </a>
+      <a href="recette-ia.html" style="color:#f5c518;font-weight:700;font-size:.85rem;text-decoration:none;display:flex;align-items:center;gap:.3rem">🧠 IA Recettes</a>
+    </div>
+  </div>
+</section>
+
+<!-- ANNUAIRE DES GROSSISTES -->
+<section class="vd-annuaire-section">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div class="section-tag">🏭 Nos Fournisseurs & Grossistes</div>
+      <h2>Tous les Grossistes Vérifiés</h2>
+      <p>Découvrez les fournisseurs en gros FANKÈ et contactez-les directement sur WhatsApp pour passer une commande</p>
+    </div>
+
+    <!-- Barre de recherche -->
+    <div class="vd-search-bar fade-in">
+      <input type="text" id="vendeurSearch" placeholder="🔍 Rechercher un grossiste, une ville, un produit..." class="vd-search-input" oninput="filtrerVendeurs()"/>
+    </div>
+
+    <!-- Grille vendeurs -->
+    <div class="vd-grid" id="vendeurGrid">
+      <!-- Rempli par JavaScript -->
+    </div>
+
+    <!-- Message si aucun résultat -->
+    <div class="vd-empty" id="vendeurEmpty" style="display:none">
+      <div style="font-size:3rem;margin-bottom:1rem">🔍</div>
+      <p>Aucun vendeur trouvé pour cette recherche.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INSCRIPTION GROSSISTE -->
+<section class="vd-inscription-section" id="inscription">
+  <div class="container">
+    <div class="vd-inscription-inner">
+
+      <!-- Gauche : texte -->
+      <div class="vd-insc-left fade-in">
+        <div class="section-tag">Devenir Fournisseur FANKÈ</div>
+        <h2>Rejoignez le Réseau<br/>de Grossistes</h2>
+        <p>Remplissez le formulaire complet et notre équipe vous contacte dans les 48h pour valider votre dossier.</p>
+        <ul class="vd-insc-list">
+          <li>✅ Adhésion 100% gratuite</li>
+          <li>✅ Profil vérifié et mis en ligne en 48h</li>
+          <li>✅ Commandes directes sur WhatsApp</li>
+          <li>✅ Aucune commission sur vos ventes en gros</li>
+          <li>✅ Accès au dashboard fournisseur</li>
+          <li>✅ Livreurs FANKÈ disponibles pour vos livraisons</li>
+        </ul>
+        <div class="vd-insc-contact">
+          <p>Des questions ? Contactez-nous directement :</p>
+          <a href="https://wa.me/22955027132?text=Bonjour%20FANK%C3%88%2C%20je%20souhaite%20devenir%20grossiste%20sur%20votre%20plateforme." target="_blank" class="vd-wa-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Parler à l'équipe FANKÈ
+          </a>
+        </div>
+      </div>
+
+      <!-- Droite : CTA vers inscription-grossiste.html -->
+      <div class="vd-insc-right slide-right">
+        <div class="vd-form-card" style="text-align:center">
+          <div style="font-size:3.5rem;margin-bottom:1rem">📦</div>
+          <h3 style="font-size:1.4rem;margin-bottom:.5rem">Formulaire Grossiste</h3>
+          <p class="vd-form-sub" style="margin-bottom:1.5rem">Le formulaire complet pour les fournisseurs en gros. Il prend 5 minutes et notre équipe vous répond sous 48h.</p>
+
+          <div style="background:#f9f9f9;border-radius:12px;padding:1.2rem;margin-bottom:1.5rem;text-align:left">
+            <p style="font-size:.85rem;color:#555;margin:0 0 .6rem;font-weight:600">📋 Ce formulaire contient :</p>
+            <ul style="font-size:.85rem;color:#666;line-height:1.8;margin:0;padding-left:1.2rem">
+              <li>Informations personnelles & localisation</li>
+              <li>Types de produits & capacité de stock</li>
+              <li>Quantité minimum de commande</li>
+              <li>Prix de gros et conditions</li>
+              <li>Numéro WhatsApp professionnel</li>
+            </ul>
+          </div>
+
+          <a href="inscription-grossiste.html" class="vd-submit-btn" style="display:block;text-decoration:none;text-align:center;padding:1rem">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="vertical-align:middle;margin-right:.4rem"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Remplir le Formulaire Grossiste
+          </a>
+          <p style="font-size:.78rem;color:#aaa;margin-top:1rem">Déjà inscrit ? <a href="dashboard-grossiste.html" style="color:#e63946;text-decoration:none">Accéder à mon espace →</a></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">FANKÈ</div>
+        <p class="footer-slogan">La qualité qui parle d'elle-même</p>
+        <p class="footer-desc">Marketplace culinaire locale du Bénin.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="about.html">À Propos</a></li>
+          <li><a href="catalog.html">Catalogue</a></li>
+          <li><a href="vendeurs.html">Grossistes</a></li>
+          <li><a href="livraison.html">Livraison</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Grossistes</h4>
+        <ul>
+          <li><a href="inscription-grossiste.html">Devenir fournisseur</a></li>
+          <li><a href="vendeurs.html">Annuaire grossistes</a></li>
+          <li><a href="affiliation.html">Programme affilié</a>
+      <a href="recette-ia.html" style="color:#f5c518;font-weight:700;font-size:.85rem;text-decoration:none;display:flex;align-items:center;gap:.3rem">🧠 IA Recettes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>+229 55 02 71 32</p>
+        <p>WhatsApp 7j/7</p>
+        <p>Cotonou, Bénin</p>
+        <a href="https://wa.me/22955027132" target="_blank" class="footer-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Nous contacter
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 FANKÈ. Tous droits réservés. Fondé par Godfry Yeye — Bénin.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<button class="back-to-top" id="backToTop" title="Retour en haut">↑</button>
+
+<script src="fanke-config.js"></script>
+<script src="vendors.js"></script>
+<script src="app.js"></script>
+<script>
+// ════════════════════════════════════════════════
+// SYSTÈME GROSSISTES — Google Sheets + fallback local
+// ════════════════════════════════════════════════
+
+// ── État ──
+let tousLesVendeurs = [];
+let chargementEnCours = false;
+
+// ── Chargement au démarrage ──
+async function chargerVendeurs() {
+
+  // 1) Afficher immédiatement les vendeurs locaux (vendors.js)
+  tousLesVendeurs = (typeof VENDORS !== 'undefined') ? VENDORS : [];
+  renderVendeurs(tousLesVendeurs);
+
+  // 2) Essayer de mettre à jour depuis Google Sheets en arrière-plan
+  const apiUrl = (typeof FANKE_CONFIG !== 'undefined') ? FANKE_CONFIG.VENDORS_API_URL : '';
+  if (!apiUrl) return;
+
+  try {
+    const resp = await fetch(apiUrl + '?action=vendeurs', { method: 'GET' });
+    const data = await resp.json();
+    if (Array.isArray(data) && data.length > 0) {
+      tousLesVendeurs = data;
+      renderVendeurs(tousLesVendeurs);
+      console.log('✅ Grossistes chargés depuis Google Sheets :', data.length);
+    }
+  } catch (err) {
+    console.log('API indisponible, données locales utilisées.', err);
+  }
+}
+
+// ── Rendu de l'annuaire des vendeurs ──
+function renderVendeurs(liste) {
+  const grid = document.getElementById('vendeurGrid');
+  const empty = document.getElementById('vendeurEmpty');
+  grid.innerHTML = '';
+
+  if (!liste || liste.length === 0) {
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  liste.forEach((v, i) => {
+    const delay = (i % 4) + 1;
+    const etoiles = '★'.repeat(v.note || 5) + '☆'.repeat(5 - (v.note || 5));
+    const badgeHtml = v.statut === 'verifie'
+      ? '<span class="vd-badge vd-badge-verifie">✓ Vérifié</span>'
+      : v.statut === 'nouveau'
+      ? '<span class="vd-badge vd-badge-nouveau">Nouveau</span>'
+      : '';
+    const produitsHtml = (v.produits || []).map(p => `<span class="vd-prod-tag">${p}</span>`).join('');
+
+    const card = document.createElement('div');
+    card.className = `vd-card slide-up delay-${delay}`;
+    card.style.cursor = 'pointer';
+    card.onclick = () => window.location.href = `boutique.html?id=${v.id}`;
+    card.innerHTML = `
+      <div class="vd-card-top">
+        <div class="vd-avatar">
+          ${v.photo
+            ? `<img src="${v.photo}" alt="${v.nom}" class="vd-avatar-img" onerror="this.style.display='none';this.nextSibling.style.display='flex'">`
+            : ''}
+          <div class="vd-avatar-initiales" style="${v.photo ? 'display:none' : ''}">${v.initiales || v.nom.slice(0,2).toUpperCase()}</div>
+        </div>
+        <div class="vd-card-info">
+          <div class="vd-card-name">${v.nom} ${badgeHtml}</div>
+          <div class="vd-card-boutique">🏭 ${v.boutique}</div>
+          <div class="vd-card-lieu">📍 ${v.quartier ? v.quartier + ', ' : ''}${v.ville}</div>
+        </div>
+      </div>
+      <p class="vd-card-desc">${v.description || ''}</p>
+      <div class="vd-card-prods">${produitsHtml}</div>
+      <div class="vd-card-footer">
+        <div class="vd-note">
+          <span class="vd-etoiles">${etoiles}</span>
+          <span class="vd-nb-avis">${v.nb_avis || 0} avis</span>
+        </div>
+        <a href="https://wa.me/${v.whatsapp}?text=${encodeURIComponent('Bonjour, je souhaite passer une commande en gros depuis FANKÈ.')}" target="_blank" class="vd-contact-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Commander en gros
+        </a>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+// ── Filtre de recherche ──
+function filtrerVendeurs() {
+  const q = document.getElementById('vendeurSearch').value.toLowerCase().trim();
+  if (!q) { renderVendeurs(tousLesVendeurs); return; }
+  const liste = tousLesVendeurs.filter(v =>
+    (v.nom      || '').toLowerCase().includes(q) ||
+    (v.boutique || '').toLowerCase().includes(q) ||
+    (v.ville    || '').toLowerCase().includes(q) ||
+    (v.produits || []).some(p => p.toLowerCase().includes(q))
+  );
+  renderVendeurs(liste);
+}
+
+// ── Init ──
+chargerVendeurs();
+</script>
+
+<!-- ══ BANNIÈRE AFFILIATION ══ -->
+<div style="background:linear-gradient(135deg,#1a1a2e 0%,#0f3460 100%);padding:3rem 1rem;margin-top:3rem;text-align:center">
+  <div style="max-width:650px;margin:0 auto">
+    <div style="font-size:2.5rem;margin-bottom:.8rem">🤝</div>
+    <h2 style="color:#f5c518;font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:.6rem">
+      Vous n'êtes pas Grossiste ?<br/>Devenez Revendeur Affilié
+    </h2>
+    <p style="color:rgba(255,255,255,.8);font-size:.95rem;line-height:1.7;margin-bottom:1.5rem">
+      En tant qu'affilié, vous achetez en petite quantité chez nos grossistes et vous revendez autour de vous.<br/>
+      Idéal pour démarrer un commerce sans grand capital.
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="affiliation.html" style="background:#f5c518;color:#1a1a2e;padding:.9rem 2rem;border-radius:8px;font-weight:700;text-decoration:none;font-size:1rem">
+        💰 Programme Affilié
+      </a>
+      <a href="recette-ia.html" style="color:#f5c518;font-weight:700;font-size:.85rem;text-decoration:none;display:flex;align-items:center;gap:.3rem">🧠 IA Recettes</a>
+      <a href="catalog.html" style="background:rgba(255,255,255,.15);color:#fff;padding:.9rem 2rem;border-radius:8px;font-weight:700;text-decoration:none;font-size:1rem;border:1px solid rgba(255,255,255,.3)">
+        🛒 Voir le Catalogue
+      </a>
+    </div>
+    <p style="color:rgba(255,255,255,.4);font-size:.78rem;margin-top:1.2rem">
+      Déjà grossiste chez nous ? <a href="dashboard-grossiste.html" style="color:#f5c518;text-decoration:none">Accéder à mon dashboard →</a>
+    </p>
+  </div>
+</div>
+
+</body>
+</html>
+
+

@@ -1,0 +1,325 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Suivi de Vérification — FANKÈ</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    body { background: #f0f2f5; }
+
+    .suivi-page { min-height: 100vh; padding: 7rem 0 4rem; }
+    .suivi-wrap { max-width: 560px; margin: 0 auto; }
+
+    /* HEADER */
+    .suivi-header { text-align: center; margin-bottom: 2.5rem; }
+    .suivi-header .icon { font-size: 3.5rem; margin-bottom: 1rem; }
+    .suivi-header h1 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: .5rem; }
+    .suivi-header p { color: var(--text2); font-size: .95rem; }
+
+    /* CARD */
+    .suivi-card {
+      background: #fff; border-radius: var(--r-lg); border: 1px solid var(--border);
+      padding: 2rem; box-shadow: var(--shadow); margin-bottom: 1.5rem;
+    }
+
+    /* FORM */
+    .suivi-form-group { margin-bottom: 1.2rem; }
+    .suivi-form-group label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: .4rem; }
+    .suivi-input {
+      width: 100%; padding: .9rem 1.2rem; border: 2px solid var(--border);
+      border-radius: var(--r); font-size: 1rem; font-family: 'Inter', sans-serif;
+      transition: var(--t); box-sizing: border-box;
+    }
+    .suivi-input:focus { outline: none; border-color: #1a1a2e; box-shadow: 0 0 0 3px rgba(26,26,46,.1); }
+    .suivi-btn {
+      width: 100%; padding: .95rem; background: #1a1a2e; color: #fff;
+      border: none; border-radius: var(--r); font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: var(--t);
+    }
+    .suivi-btn:hover { background: #0f3460; }
+    .suivi-btn:disabled { background: #aaa; cursor: not-allowed; }
+
+    /* RÉSULTAT */
+    #resultat { display: none; }
+
+    .statut-card {
+      border-radius: var(--r-lg); padding: 2rem; text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .statut-card.attente  { background: #fff3e0; border: 2px solid #f5c518; }
+    .statut-card.approuve { background: #e8f5e9; border: 2px solid #2e7d32; }
+    .statut-card.refuse   { background: #ffebee; border: 2px solid #c62828; }
+    .statut-card.intro    { background: #f5f5f5; border: 2px solid #bbb; }
+
+    .statut-icon { font-size: 4rem; margin-bottom: .8rem; }
+    .statut-titre { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: .4rem; }
+    .statut-nom   { font-size: 1rem; font-weight: 600; margin-bottom: .8rem; color: var(--text2); }
+    .statut-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      border-radius: 100px; padding: .5rem 1.5rem; font-weight: 700; font-size: .95rem;
+      margin-bottom: 1rem;
+    }
+    .badge-attente  { background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; }
+    .badge-approuve { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+    .badge-refuse   { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; }
+
+    .statut-date { font-size: .82rem; color: var(--text3); margin-bottom: 1rem; }
+    .statut-notes {
+      background: #fff; border-radius: var(--r); padding: .8rem 1rem;
+      font-size: .85rem; text-align: left; color: var(--text2);
+      border: 1px solid var(--border); margin-bottom: 1rem;
+    }
+
+    /* INFOS ÉTAPES */
+    .etapes-card { background: var(--cream); border-radius: var(--r-lg); padding: 1.5rem; }
+    .etapes-titre { font-weight: 700; font-size: .9rem; margin-bottom: 1rem; }
+    .etape-item {
+      display: flex; align-items: center; gap: .8rem;
+      font-size: .83rem; padding: .5rem 0; border-bottom: 1px solid var(--border);
+    }
+    .etape-item:last-child { border-bottom: none; }
+    .etape-num {
+      width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-size: .75rem; font-weight: 700; flex-shrink: 0;
+    }
+    .etape-num.done    { background: #2e7d32; color: #fff; }
+    .etape-num.active  { background: #f5c518; color: #1a1a2e; }
+    .etape-num.pending { background: #e0e0e0; color: #888; }
+    .etape-text { flex: 1; }
+    .etape-text strong { display: block; }
+    .etape-text span   { color: var(--text3); font-size: .78rem; }
+
+    .spinner {
+      display: inline-block; width: 20px; height: 20px;
+      border: 3px solid #e0e0e0; border-top-color: #1a1a2e;
+      border-radius: 50%; animation: spin .7s linear infinite;
+      vertical-align: middle; margin-right: .5rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .wa-btn {
+      display: flex; align-items: center; justify-content: center; gap: .6rem;
+      background: #25d366; color: #fff; padding: .85rem 1.5rem;
+      border-radius: var(--r); font-weight: 700; text-decoration: none;
+      font-size: .9rem; margin-top: 1rem; transition: var(--t);
+    }
+    .wa-btn:hover { background: #1da851; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">FANKÈ<span class="logo-dot"></span></a>
+    <div class="nav-right">
+      <a href="verification.html" style="color:var(--text2);font-size:.85rem;text-decoration:none">🛡️ Faire ma vérification</a>
+    </div>
+  </div>
+</nav>
+
+<div class="suivi-page">
+  <div class="container">
+    <div class="suivi-wrap">
+
+      <!-- HEADER -->
+      <div class="suivi-header">
+        <div class="icon">🔍</div>
+        <h1>Suivi de Vérification</h1>
+        <p>Entrez votre numéro WhatsApp pour voir l'état de votre dossier.</p>
+      </div>
+
+      <!-- FORMULAIRE DE RECHERCHE -->
+      <div class="suivi-card">
+        <div class="suivi-form-group">
+          <label>📱 Votre numéro WhatsApp</label>
+          <input
+            type="tel"
+            id="inputTel"
+            class="suivi-input"
+            placeholder="Ex: +229 01 23 45 67"
+            onkeydown="if(event.key==='Enter') rechercherStatut()"
+          />
+        </div>
+        <button class="suivi-btn" id="btnRechercher" onclick="rechercherStatut()">
+          🔍 Vérifier mon statut
+        </button>
+      </div>
+
+      <!-- RÉSULTAT -->
+      <div id="resultat"></div>
+
+      <!-- COMMENT ÇA MARCHE -->
+      <div class="etapes-card">
+        <div class="etapes-titre">📋 Comment fonctionne la vérification ?</div>
+        <div class="etape-item">
+          <div class="etape-num done">1</div>
+          <div class="etape-text">
+            <strong>Dossier soumis</strong>
+            <span>Vous avez envoyé vos documents via WhatsApp</span>
+          </div>
+        </div>
+        <div class="etape-item">
+          <div class="etape-num active">2</div>
+          <div class="etape-text">
+            <strong>Examen par l'équipe</strong>
+            <span>Vérification des documents, vidéo et parrains (24h)</span>
+          </div>
+        </div>
+        <div class="etape-item">
+          <div class="etape-num pending">3</div>
+          <div class="etape-text">
+            <strong>Appel vidéo WhatsApp</strong>
+            <span>Un membre de l'équipe vous appellera pour confirmer</span>
+          </div>
+        </div>
+        <div class="etape-item">
+          <div class="etape-num pending">4</div>
+          <div class="etape-text">
+            <strong>Badge Vérifié activé</strong>
+            <span>Vous recevez un email + accès aux crédits</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="fanke-config.js"></script>
+<script src="app.js"></script>
+<script>
+
+async function rechercherStatut() {
+  const tel = document.getElementById('inputTel').value.trim();
+  if (!tel) {
+    document.getElementById('resultat').style.display = 'block';
+    document.getElementById('resultat').innerHTML = afficherErreur('Veuillez entrer votre numéro WhatsApp.');
+    return;
+  }
+
+  // Afficher spinner
+  const btn = document.getElementById('btnRechercher');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Recherche en cours...';
+
+  const apiUrl = (typeof FANKE_CONFIG !== 'undefined') ? FANKE_CONFIG.VENDORS_API_URL : '';
+  const resultatDiv = document.getElementById('resultat');
+  resultatDiv.style.display = 'block';
+
+  if (!apiUrl) {
+    resultatDiv.innerHTML = afficherErreur('Service temporairement indisponible. Réessayez dans quelques instants.');
+    resetBtn();
+    return;
+  }
+
+  try {
+    const url = apiUrl + '?action=check_statut&tel=' + encodeURIComponent(tel);
+    const resp = await fetch(url);
+    const data = await resp.json();
+
+    if (data.found === false || data.statut === 'introuvable') {
+      resultatDiv.innerHTML = afficherIntrouvable(tel);
+    } else {
+      resultatDiv.innerHTML = afficherResultat(data);
+    }
+  } catch(e) {
+    resultatDiv.innerHTML = afficherErreur('Impossible de contacter le serveur. Vérifiez votre connexion internet.');
+  }
+
+  resetBtn();
+}
+
+function resetBtn() {
+  const btn = document.getElementById('btnRechercher');
+  btn.disabled = false;
+  btn.innerHTML = '🔍 Vérifier mon statut';
+}
+
+function afficherResultat(d) {
+  const statut = (d.statut || 'En attente').toLowerCase();
+  let classe, icon, titre, badgeClasse, badgeTxt;
+
+  if (statut.includes('approuv')) {
+    classe = 'approuve'; icon = '🎉'; titre = 'Identité Vérifiée !';
+    badgeClasse = 'badge-approuve'; badgeTxt = '✅ APPROUVÉ';
+  } else if (statut.includes('refus')) {
+    classe = 'refuse'; icon = '❌'; titre = 'Dossier non validé';
+    badgeClasse = 'badge-refuse'; badgeTxt = '❌ REFUSÉ';
+  } else {
+    classe = 'attente'; icon = '⏳'; titre = 'Dossier en cours d\'examen';
+    badgeClasse = 'badge-attente'; badgeTxt = '⏳ EN ATTENTE';
+  }
+
+  const dateFormatee = d.date ? `Soumis le : ${d.date}` : '';
+  const notesHtml = d.notes
+    ? `<div class="statut-notes"><strong>📋 Message de l'équipe :</strong><br/>${d.notes}</div>`
+    : '';
+
+  let messageHtml = '';
+  if (statut.includes('approuv')) {
+    messageHtml = `<p style="font-size:.85rem;color:#2e7d32">
+      Vous avez maintenant accès aux crédits de tous les vendeurs FANKÈ.<br/>
+      Un email de confirmation a été envoyé à votre adresse.
+    </p>`;
+  } else if (statut.includes('refus')) {
+    messageHtml = `<p style="font-size:.85rem;color:#c62828">
+      Votre dossier n'a pas pu être validé. Contactez l'équipe FANKÈ sur WhatsApp pour plus d'informations.
+    </p>`;
+  } else {
+    messageHtml = `<p style="font-size:.85rem;color:#e65100">
+      Votre dossier est en cours d'examen par l'équipe FANKÈ.<br/>
+      Vous recevrez une réponse sous <strong>24 heures</strong> sur votre email et WhatsApp.
+    </p>`;
+  }
+
+  return `
+    <div class="statut-card ${classe}">
+      <div class="statut-icon">${icon}</div>
+      <div class="statut-titre">${titre}</div>
+      <div class="statut-nom">${d.prenom || ''} ${d.nom || ''}</div>
+      <div class="statut-badge ${badgeClasse}">${badgeTxt}</div>
+      <div class="statut-date">${dateFormatee}</div>
+      ${notesHtml}
+      ${messageHtml}
+      <a href="https://wa.me/22955027132" class="wa-btn">
+        📱 Contacter l'équipe FANKÈ
+      </a>
+    </div>
+  `;
+}
+
+function afficherIntrouvable(tel) {
+  return `
+    <div class="statut-card intro">
+      <div class="statut-icon">🔎</div>
+      <div class="statut-titre">Aucun dossier trouvé</div>
+      <p style="font-size:.88rem;color:var(--text2);margin-bottom:1rem">
+        Aucune vérification trouvée pour le numéro <strong>${tel}</strong>.<br/><br/>
+        • Vérifiez que le numéro est identique à celui utilisé lors de la soumission<br/>
+        • Ou soumettez votre dossier de vérification si ce n'est pas encore fait
+      </p>
+      <a href="verification.html" style="display:inline-block;background:#1a1a2e;color:#fff;padding:.8rem 1.5rem;border-radius:8px;text-decoration:none;font-weight:700;margin-top:.5rem">
+        🛡️ Soumettre ma vérification
+      </a>
+    </div>
+  `;
+}
+
+function afficherErreur(msg) {
+  return `
+    <div class="statut-card intro">
+      <div class="statut-icon">⚠️</div>
+      <div class="statut-titre">Erreur</div>
+      <p style="font-size:.88rem;color:var(--text2)">${msg}</p>
+    </div>
+  `;
+}
+
+</script>
+</body>
+</html>
+
+http://localhost:8000/messagerie.html?with=ccb07da1-d752-4d05-8719-179f595203eb

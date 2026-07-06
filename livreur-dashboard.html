@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Espace Livreur — FANKÈ</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    body { background:#0d1117; color:#fff; }
+    .ld-page { min-height:100vh; padding:0; display:flex; flex-direction:column; }
+
+    /* HEADER */
+    .ld-topbar { background:#161b22; border-bottom:1px solid #30363d; padding:1rem 1.5rem; display:flex; align-items:center; justify-content:space-between; }
+    .ld-logo { font-family:'Playfair Display',serif; font-size:1.2rem; color:#f5c518; font-weight:900; }
+    .ld-status-btn { border:none; border-radius:100px; padding:.5rem 1.2rem; font-weight:700; font-size:.88rem; cursor:pointer; transition:all .3s; }
+    .ld-status-btn.libre   { background:#2e7d32; color:#fff; }
+    .ld-status-btn.occupe  { background:#c62828; color:#fff; }
+
+    /* MAIN */
+    .ld-main { flex:1; display:grid; grid-template-columns:320px 1fr; height:calc(100vh - 60px); }
+
+    /* PANNEAU */
+    .ld-panel { background:#161b22; border-right:1px solid #30363d; display:flex; flex-direction:column; overflow-y:auto; }
+
+    /* PROFIL */
+    .ld-profil { padding:1.5rem; border-bottom:1px solid #30363d; }
+    .ld-profil-top { display:flex; align-items:center; gap:.8rem; margin-bottom:1rem; }
+    .ld-avatar { width:48px; height:48px; border-radius:50%; background:#f5c518; color:#1a1a2e; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1.1rem; }
+    .ld-nom  { font-weight:700; font-size:1rem; }
+    .ld-sub  { font-size:.75rem; color:#8b949e; }
+    .ld-input { width:100%; padding:.65rem .9rem; background:#21262d; border:1px solid #30363d; border-radius:8px; color:#fff; font-size:.88rem; font-family:'Inter',sans-serif; box-sizing:border-box; }
+    .ld-input:focus { outline:none; border-color:#f5c518; }
+    .ld-label { font-size:.75rem; color:#8b949e; margin-bottom:.3rem; display:block; margin-top:.6rem; }
+    .ld-btn { width:100%; padding:.75rem; border-radius:8px; border:none; font-weight:700; font-size:.9rem; cursor:pointer; margin-top:.5rem; transition:all .3s; }
+    .ld-btn-login { background:#f5c518; color:#1a1a2e; }
+    .ld-btn-start { background:#2e7d32; color:#fff; }
+    .ld-btn-stop  { background:#c62828; color:#fff; }
+
+    /* STATS */
+    .ld-stats { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; padding:1rem 1.5rem; border-bottom:1px solid #30363d; }
+    .ld-stat { background:#21262d; border-radius:8px; padding:.8rem; text-align:center; }
+    .ld-stat-val { font-size:1.3rem; font-weight:900; color:#f5c518; }
+    .ld-stat-lbl { font-size:.7rem; color:#8b949e; margin-top:.2rem; }
+
+    /* LIVRAISON ACTIVE */
+    .ld-livraison { padding:1.5rem; border-bottom:1px solid #30363d; }
+    .ld-livraison-title { font-size:.82rem; color:#8b949e; margin-bottom:.8rem; font-weight:600; }
+    .ld-livraison-card { background:#21262d; border-radius:10px; padding:1rem; border:1px solid #f5c518; }
+    .ld-client-nom { font-weight:700; font-size:.95rem; margin-bottom:.3rem; }
+    .ld-adresse { font-size:.82rem; color:#8b949e; margin-bottom:.8rem; }
+    .ld-livraison-id { font-size:.72rem; color:#8b949e; font-family:monospace; }
+
+    /* GPS STATUS */
+    .ld-gps { padding:1.5rem; }
+    .ld-gps-title { font-size:.82rem; color:#8b949e; margin-bottom:.8rem; font-weight:600; }
+    .gps-card { background:#21262d; border-radius:10px; padding:1rem; }
+    .gps-dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:.5rem; }
+    .gps-dot.actif    { background:#2e7d32; animation:pulse 1.5s ease-in-out infinite; }
+    .gps-dot.inactif  { background:#8b949e; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(1.3)} }
+    .gps-coords { font-size:.75rem; color:#8b949e; font-family:monospace; margin-top:.5rem; }
+    .gps-update { font-size:.72rem; color:#8b949e; margin-top:.3rem; }
+
+    /* CARTE */
+    #carteLibreur { flex:1; }
+
+    /* LOGIN */
+    .ld-login { padding:1.5rem; }
+    .ld-login h2 { font-family:'Playfair Display',serif; color:#f5c518; font-size:1.2rem; margin-bottom:.4rem; }
+    .ld-login p { color:#8b949e; font-size:.85rem; margin-bottom:1.2rem; }
+
+    .spinner { display:inline-block; width:14px; height:14px; border:2px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite; vertical-align:middle; margin-right:.4rem; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    /* COMMANDES DISPO */
+    .cmd-card { background:#21262d; border:1px solid #30363d; border-radius:10px; padding:1rem; margin-bottom:.7rem; transition:border-color .2s; }
+    .cmd-card:hover { border-color:#f5c518; }
+    .cmd-card-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:.5rem; }
+    .cmd-client { font-weight:700; font-size:.9rem; }
+    .cmd-prix  { color:#f5c518; font-weight:900; font-size:.9rem; }
+    .cmd-adresse { font-size:.78rem; color:#8b949e; margin-bottom:.6rem; }
+    .cmd-articles { font-size:.75rem; color:#8b949e; margin-bottom:.8rem; line-height:1.5; }
+    .cmd-accepter { width:100%; background:#2e7d32; color:#fff; border:none; border-radius:7px; padding:.55rem; font-weight:700; font-size:.82rem; cursor:pointer; font-family:'Inter',sans-serif; transition:background .2s; }
+    .cmd-accepter:hover { background:#388e3c; }
+    .cmd-badge-new { background:rgba(245,197,24,.15); color:#f5c518; border-radius:100px; padding:.15rem .5rem; font-size:.68rem; font-weight:700; }
+
+    @media(max-width:700px) {
+      .ld-main { grid-template-columns:1fr; grid-template-rows:auto 1fr; }
+      .ld-panel { max-height:55vh; }
+      #carteLibreur { min-height:300px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="ld-topbar">
+  <div class="ld-logo">FANKÈ 🛵</div>
+  <div style="font-size:.82rem;color:#8b949e" id="topbarStatut">Hors ligne</div>
+  <button class="ld-status-btn occupe" id="btnStatutToggle" onclick="toggleStatut()" style="display:none">
+    🔴 Indisponible
+  </button>
+</div>
+
+<div class="ld-main">
+
+  <!-- PANNEAU GAUCHE -->
+  <div class="ld-panel">
+
+    <!-- LOGIN -->
+    <div id="loginSection" class="ld-login">
+      <h2>Mon Espace Livreur</h2>
+      <p>Connectez-vous pour gérer vos livraisons et partager votre position en temps réel.</p>
+      <label class="ld-label">Votre prénom</label>
+      <input type="text" id="loginNom" class="ld-input" placeholder="Ex: Koffi"/>
+      <label class="ld-label">Votre WhatsApp</label>
+      <input type="tel" id="loginTel" class="ld-input" placeholder="Ex: +229 01 11 22 33" onkeydown="if(event.key==='Enter') seConnecterLivreur()"/>
+      <label class="ld-label">Type de véhicule</label>
+      <select id="loginVehicule" class="ld-input">
+        <option value="moto">🛵 Moto</option>
+        <option value="velo">🚲 Vélo</option>
+        <option value="voiture">🚗 Voiture</option>
+      </select>
+      <button class="ld-btn ld-btn-login" onclick="seConnecterLivreur()">🔓 Accéder à mon espace</button>
+    </div>
+
+    <!-- DASHBOARD (caché au départ) -->
+    <div id="dashboardSection" style="display:none">
+
+      <!-- PROFIL -->
+      <div class="ld-profil">
+        <div class="ld-profil-top">
+          <div class="ld-avatar" id="livreurAvatar">K</div>
+          <div>
+            <div class="ld-nom" id="livreurNom">Livreur</div>
+            <div class="ld-sub" id="livreurType">🛵 Moto</div>
+          </div>
+        </div>
+        <button class="ld-btn ld-btn-start" id="btnDemarrer" onclick="demarrerLivraison()">
+          🟢 Démarrer — Partager ma position
+        </button>
+        <button class="ld-btn ld-btn-stop" id="btnArreter" onclick="arreterLivraison()" style="display:none">
+          🔴 Arrêter la livraison
+        </button>
+      </div>
+
+      <!-- STATS -->
+      <div class="ld-stats">
+        <div class="ld-stat">
+          <div class="ld-stat-val" id="statCourses">0</div>
+          <div class="ld-stat-lbl">Courses aujourd'hui</div>
+        </div>
+        <div class="ld-stat">
+          <div class="ld-stat-val" id="statGains">0</div>
+          <div class="ld-stat-lbl">Gains (FCFA)</div>
+        </div>
+      </div>
+
+      <!-- LIVRAISON ACTIVE -->
+      <div class="ld-livraison" id="livraisonActiveSection" style="display:none">
+        <div class="ld-livraison-title">📦 LIVRAISON EN COURS</div>
+        <div class="ld-livraison-card">
+          <div class="ld-client-nom" id="laClientNom">Client</div>
+          <div class="ld-adresse" id="laAdresse">Adresse de livraison</div>
+          <div class="ld-livraison-id" id="laId">ID: —</div>
+          <a id="laLienSuivi" href="#" target="_blank" style="display:block;margin-top:.8rem;background:#f5c518;color:#1a1a2e;text-align:center;padding:.5rem;border-radius:6px;font-weight:700;font-size:.82rem;text-decoration:none">
+            🔗 Lien de suivi client
+          </a>
+        </div>
+      </div>
+
+      <!-- GPS STATUS -->
+      <div class="ld-gps">
+        <div class="ld-gps-title">📡 STATUT GPS</div>
+        <div class="gps-card">
+          <div id="gpsStatut">
+            <span class="gps-dot inactif"></span>
+            <span style="font-size:.85rem;color:#8b949e">GPS inactif</span>
+          </div>
+          <div class="gps-coords" id="gpsCoords">Latitude : — · Longitude : —</div>
+          <div class="gps-update" id="gpsUpdate">Dernière mise à jour : —</div>
+        </div>
+      </div>
+
+      <!-- COMMANDES DISPONIBLES -->
+      <div style="padding:0 1.5rem 1.5rem">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem">
+          <div style="font-size:.82rem;color:#8b949e;font-weight:600">📦 COMMANDES DISPONIBLES</div>
+          <button onclick="chargerCommandes()" style="background:none;border:1px solid #30363d;color:#8b949e;border-radius:6px;padding:.25rem .6rem;cursor:pointer;font-size:.72rem;font-family:'Inter',sans-serif">🔄</button>
+        </div>
+        <div id="commandesListe">
+          <div style="background:#21262d;border-radius:8px;padding:1rem;text-align:center;color:#8b949e;font-size:.82rem">
+            <div style="font-size:1.5rem;margin-bottom:.4rem">📦</div>
+            Connectez-vous et démarrez votre GPS pour voir les commandes disponibles
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CARTE -->
+  <div id="carteLibreur"></div>
+
+</div>
+
+<script src="fanke-config.js"></script>
+<script src="app.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+let carte, livreurMarker;
+let gpsInterval = null;
+let livreurData = null;
+let livraisonActive = null;
+let coursesAujourdhui = 0;
+
+const CENTER = (typeof FANKE_CONFIG!=='undefined'&&FANKE_CONFIG.MAP_CENTER)
+  ? [FANKE_CONFIG.MAP_CENTER.lat, FANKE_CONFIG.MAP_CENTER.lng]
+  : [6.3703, 2.3912];
+
+// ── Init carte ──
+document.addEventListener('DOMContentLoaded', () => {
+  carte = L.map('carteLibreur').setView(CENTER, 14);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution:'© OpenStreetMap', maxZoom:19
+  }).addTo(carte);
+
+  // Lire paramètre livraison depuis URL
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('id')) {
+    document.getElementById('laId').textContent = 'ID: ' + params.get('id');
+    document.getElementById('livraisonActiveSection').style.display = 'block';
+  }
+});
+
+// ── Connexion livreur ──
+function seConnecterLivreur() {
+  const nom      = document.getElementById('loginNom').value.trim();
+  const tel      = document.getElementById('loginTel').value.trim();
+  const vehicule = document.getElementById('loginVehicule').value;
+  if (!nom || !tel) { alert('Entrez votre prénom et votre numéro WhatsApp.'); return; }
+
+  livreurData = { nom, tel, vehicule, id: 'LR-' + tel.replace(/[^0-9]/g,'').slice(-8) };
+
+  document.getElementById('loginSection').style.display     = 'none';
+  document.getElementById('dashboardSection').style.display = 'block';
+  document.getElementById('btnStatutToggle').style.display  = 'block';
+
+  const icons = { moto:'🛵', velo:'🚲', voiture:'🚗' };
+  document.getElementById('livreurAvatar').textContent  = nom[0].toUpperCase();
+  document.getElementById('livreurNom').textContent     = nom;
+  document.getElementById('livreurType').textContent    = (icons[vehicule]||'🛵') + ' ' + vehicule.charAt(0).toUpperCase() + vehicule.slice(1);
+  document.getElementById('topbarStatut').textContent   = 'Connecté · ' + nom;
+
+  // Charger les commandes disponibles
+  chargerCommandes();
+  // Actualiser toutes les 30 secondes
+  setInterval(chargerCommandes, 30000);
+}
+
+// ── Toggle disponibilité ──
+function toggleStatut() {
+  const btn = document.getElementById('btnStatutToggle');
+  const actif = btn.classList.contains('occupe');
+  if (actif) {
+    btn.classList.remove('occupe'); btn.classList.add('libre');
+    btn.textContent = '🟢 Disponible';
+  } else {
+    btn.classList.remove('libre'); btn.classList.add('occupe');
+    btn.textContent = '🔴 Indisponible';
+  }
+}
+
+// ── Démarrer livraison + GPS ──
+function demarrerLivraison() {
+  if (!navigator.geolocation) { alert('GPS non disponible.'); return; }
+
+  document.getElementById('btnDemarrer').innerHTML = '<span class="spinner"></span> Activation GPS...';
+
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      mettreAJourPosition(pos.coords.latitude, pos.coords.longitude);
+      document.getElementById('btnDemarrer').style.display = 'none';
+      document.getElementById('btnArreter').style.display  = 'block';
+
+      // Partager toutes les 5 secondes
+      gpsInterval = setInterval(() => {
+        navigator.geolocation.getCurrentPosition(
+          p => mettreAJourPosition(p.coords.latitude, p.coords.longitude),
+          e => console.log('GPS err:', e)
+        );
+      }, 5000);
+
+      // Marquer comme disponible
+      const toggleBtn = document.getElementById('btnStatutToggle');
+      toggleBtn.classList.remove('occupe'); toggleBtn.classList.add('libre');
+      toggleBtn.textContent = '🟢 Disponible';
+
+      // Livraison active
+      const params = new URLSearchParams(window.location.search);
+      const livraisonId = params.get('id') || ('LIV-' + Date.now());
+      document.getElementById('livraisonActiveSection').style.display = 'block';
+      document.getElementById('laId').textContent = 'ID: ' + livraisonId;
+
+      const suiviUrl = `${location.origin}/suivi-livraison.html?livraison=${livraisonId}&livreur=${encodeURIComponent(livreurData.nom)}`;
+      const suiviLink = document.getElementById('laLienSuivi');
+      suiviLink.href = suiviUrl;
+      suiviLink.onclick = () => { navigator.clipboard?.writeText(suiviUrl); };
+    },
+    err => {
+      alert('Impossible d\'activer le GPS. Vérifiez les permissions.');
+      document.getElementById('btnDemarrer').innerHTML = '🟢 Démarrer — Partager ma position';
+    }
+  );
+}
+
+// ── Mettre à jour position ──
+function mettreAJourPosition(lat, lng) {
+  // Mettre à jour la carte
+  carte.setView([lat, lng], 16);
+
+  const icons = { moto:'🛵', velo:'🚲', voiture:'🚗' };
+  const icon = icons[livreurData?.vehicule] || '🛵';
+
+  if (livreurMarker) carte.removeLayer(livreurMarker);
+  livreurMarker = L.marker([lat, lng], {
+    icon: L.divIcon({
+      className:'',
+      html:`<div style="background:#f5c518;color:#1a1a2e;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 3px 10px rgba(0,0,0,.4);border:3px solid #fff;animation:pulse2 2s ease-in-out infinite">${icon}</div>
+      <style>@keyframes pulse2{0%,100%{box-shadow:0 3px 10px rgba(0,0,0,.4)}50%{box-shadow:0 3px 20px rgba(245,197,24,.8)}}</style>`,
+      iconAnchor:[22,22],
+    })
+  }).addTo(carte);
+
+  livreurMarker.bindPopup(`<strong>${livreurData?.nom}</strong><br/>En mouvement... 🚀`);
+
+  // Mettre à jour l'affichage GPS
+  document.getElementById('gpsStatut').innerHTML = '<span class="gps-dot actif"></span><span style="font-size:.85rem;color:#2e7d32;font-weight:700">GPS actif — Position partagée</span>';
+  document.getElementById('gpsCoords').textContent = `Lat: ${lat.toFixed(6)} · Lng: ${lng.toFixed(6)}`;
+  document.getElementById('gpsUpdate').textContent = `Dernière mise à jour : ${new Date().toLocaleTimeString('fr-FR')}`;
+
+  // Envoyer la position à Google Sheets (notre relais GPS)
+  const apiUrl = (typeof FANKE_CONFIG !== 'undefined') ? FANKE_CONFIG.VENDORS_API_URL : '';
+  if (apiUrl) {
+    fetch(apiUrl, {
+      method: 'POST',
+      body: JSON.stringify({
+        action:   'set_position',
+        id:       livreurData.id,
+        nom:      livreurData.nom,
+        tel:      livreurData.tel,
+        vehicule: livreurData.vehicule,
+        lat, lng,
+        actif:    true,
+      })
+    }).catch(() => {}); // Silencieux si erreur réseau
+  }
+}
+
+// ── Arrêter la livraison ──
+function arreterLivraison() {
+  if (gpsInterval) { clearInterval(gpsInterval); gpsInterval = null; }
+
+  document.getElementById('btnDemarrer').style.display = 'block';
+  document.getElementById('btnDemarrer').innerHTML = '🟢 Démarrer — Partager ma position';
+  document.getElementById('btnArreter').style.display  = 'none';
+  document.getElementById('gpsStatut').innerHTML = '<span class="gps-dot inactif"></span><span style="font-size:.85rem;color:#8b949e">GPS arrêté</span>';
+
+  coursesAujourdhui++;
+  document.getElementById('statCourses').textContent = coursesAujourdhui;
+
+  // Désactiver dans Google Sheets
+  const apiUrl = (typeof FANKE_CONFIG !== 'undefined') ? FANKE_CONFIG.VENDORS_API_URL : '';
+  if (apiUrl && livreurData) {
+    fetch(apiUrl, {
+      method: 'POST',
+      body: JSON.stringify({ action:'set_position', id:livreurData.id, actif:false, lat:0, lng:0 })
+    }).catch(() => {});
+  }
+
+  alert('✅ Livraison terminée ! Bonne course 🎉');
+}
+
+// ── Commandes disponibles ──
+const COMMANDES_DEMO = [
+  { id:'CMD-001', client:'Adjoua K.', tel:'+229 01 23 45 67', adresse:'Akpakpa, face station Total', articles:'🌶️ Piment séché × 2 · 🧅 Oignon rouge × 1', total:4500, distance:'1.2 km' },
+  { id:'CMD-002', client:'Brice M.', tel:'+229 01 98 76 54', adresse:'Cadjehoun, rue des écoles', articles:'🫚 Huile de palme × 1', total:3200, distance:'2.8 km' },
+  { id:'CMD-003', client:'Félicité A.', tel:'+229 01 11 22 33', adresse:'Fidjrossè, résidence Les Cocotiers', articles:'🧄 Ail frais × 3 · 🌿 Épices variées × 1', total:6800, distance:'0.9 km' },
+];
+
+async function chargerCommandes() {
+  const liste = document.getElementById('commandesListe');
+  if (!livreurData) {
+    liste.innerHTML = '<div style="background:#21262d;border-radius:8px;padding:1rem;text-align:center;color:#8b949e;font-size:.82rem">Connectez-vous d\'abord</div>';
+    return;
+  }
+
+  liste.innerHTML = '<div style="text-align:center;color:#8b949e;font-size:.82rem;padding:.5rem">⏳ Chargement...</div>';
+
+  let commandes = [];
+  const apiUrl = typeof FANKE_CONFIG !== 'undefined' ? FANKE_CONFIG.VENDORS_API_URL : '';
+
+  if (apiUrl) {
+    try {
+      const resp = await fetch(`${apiUrl}?action=get_commandes_disponibles`);
+      const data = await resp.json();
+      if (Array.isArray(data) && data.length > 0) commandes = data;
+      else commandes = COMMANDES_DEMO;
+    } catch(e) { commandes = COMMANDES_DEMO; }
+  } else {
+    commandes = COMMANDES_DEMO;
+  }
+
+  if (!commandes.length) {
+    liste.innerHTML = '<div style="background:#21262d;border-radius:8px;padding:1.2rem;text-align:center;color:#8b949e;font-size:.82rem"><div style="font-size:1.5rem;margin-bottom:.4rem">📭</div>Aucune commande disponible pour l\'instant</div>';
+    return;
+  }
+
+  liste.innerHTML = commandes.map(c => `
+    <div class="cmd-card" id="cmd-${c.id}">
+      <div class="cmd-card-top">
+        <div class="cmd-client">👤 ${c.client}</div>
+        <span class="cmd-badge-new">🆕 Nouveau</span>
+      </div>
+      <div class="cmd-adresse">📍 ${c.adresse} ${c.distance ? '· <strong style="color:#f5c518">' + c.distance + '</strong>' : ''}</div>
+      <div class="cmd-articles">${c.articles}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem">
+        <span style="font-size:.78rem;color:#8b949e">Valeur commande</span>
+        <span class="cmd-prix">${Number(c.total).toLocaleString('fr-FR')} FCFA</span>
+      </div>
+      <button class="cmd-accepter" onclick="accepterCommande('${c.id}','${c.client}','${c.tel}','${c.adresse}')">
+        ✅ Accepter cette commande
+      </button>
+    </div>`).join('');
+}
+
+function accepterCommande(id, client, tel, adresse) {
+  if (!livreurData) return;
+
+  // Mettre à jour la section livraison active
+  document.getElementById('laClientNom').textContent = client;
+  document.getElementById('laAdresse').textContent   = adresse;
+  document.getElementById('laId').textContent        = 'Commande : ' + id;
+  document.getElementById('livraisonActiveSection').style.display = 'block';
+
+  // Lien de suivi à envoyer au client
+  const lienSuivi = window.location.origin + '/suivi-livraison.html?livreur=' + livreurData.id + '&livraison=' + id + '&tel=' + encodeURIComponent(livreurData.tel);
+  document.getElementById('laLienSuivi').href = lienSuivi;
+
+  // Retirer la commande de la liste
+  const cardEl = document.getElementById('cmd-' + id);
+  if (cardEl) cardEl.remove();
+
+  // Notifier le client par WhatsApp
+  const msgClient = encodeURIComponent(
+    `🛵 *Votre livreur FANKÈ est en route !*\n\n` +
+    `Livreur : *${livreurData.nom}*\n` +
+    `Véhicule : ${livreurData.vehicule}\n\n` +
+    `📍 Suivez votre livraison en temps réel :\n${lienSuivi}\n\n` +
+    `💬 Besoin d'aide ? Répondez à ce message.`
+  );
+  const clientNum = tel.replace(/\D/g,'');
+  if (clientNum) window.open(`https://wa.me/${clientNum}?text=${msgClient}`, '_blank');
+
+  // Démarrer GPS si pas encore démarré
+  if (!gpsInterval) demarrerLivraison();
+
+  alert(`✅ Commande ${id} acceptée !\nMessage envoyé à ${client} avec le lien de suivi.`);
+}
+
+</script>
+</body>
+</html>

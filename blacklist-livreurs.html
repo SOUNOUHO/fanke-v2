@@ -1,0 +1,389 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Blacklist Livreurs — FANKÈ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+  <script src="fanke-config.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:#0d1117;color:#e0e0e0;min-height:100vh}
+
+    nav{background:rgba(13,17,23,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,59,48,.2);padding:1rem 0;position:sticky;top:0;z-index:100}
+    .nav-inner{max-width:1000px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between}
+    .nav-logo{font-family:'Playfair Display',serif;color:#f5c518;font-size:1.5rem;text-decoration:none}
+    .nav-links{display:flex;gap:1.5rem;list-style:none}
+    .nav-links a{color:rgba(255,255,255,.7);text-decoration:none;font-size:.88rem;transition:color .2s}
+    .nav-links a:hover{color:#f5c518}
+
+    .hero{background:linear-gradient(135deg,#1a0000 0%,#2d0000 50%,#0d1117 100%);padding:3.5rem 1.5rem 2.5rem;text-align:center;border-bottom:1px solid rgba(255,59,48,.2)}
+    .hero-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,59,48,.15);color:#ff6b6b;border:1px solid rgba(255,59,48,.4);border-radius:100px;padding:.4rem 1rem;font-size:.8rem;font-weight:700;margin-bottom:1rem}
+    .hero h1{font-family:'Playfair Display',serif;font-size:2.2rem;color:#fff;margin-bottom:.6rem}
+    .hero p{color:rgba(255,255,255,.55);max-width:520px;margin:0 auto;line-height:1.7;font-size:.9rem}
+
+    .stats-bar{display:flex;gap:3rem;justify-content:center;padding:1.5rem;background:rgba(255,59,48,.06);border-bottom:1px solid rgba(255,59,48,.1)}
+    .stat-item{text-align:center}
+    .stat-num{font-size:1.8rem;font-weight:900;color:#ff6b6b}
+    .stat-label{color:rgba(255,255,255,.4);font-size:.75rem}
+
+    .container{max-width:1000px;margin:0 auto;padding:2rem 1.5rem}
+
+    .search-bar{display:flex;gap:.8rem;margin-bottom:2rem;flex-wrap:wrap}
+    .search-input{flex:1;min-width:200px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:.8rem 1rem;color:#fff;font-size:.9rem;outline:none;font-family:'Inter',sans-serif}
+    .search-input:focus{border-color:rgba(255,59,48,.5)}
+    .search-input::placeholder{color:rgba(255,255,255,.3)}
+    .search-btn{background:rgba(255,59,48,.2);border:1px solid rgba(255,59,48,.4);color:#ff6b6b;padding:.8rem 1.2rem;border-radius:10px;cursor:pointer;font-weight:600;font-size:.88rem;font-family:'Inter',sans-serif;transition:all .2s}
+    .search-btn:hover{background:rgba(255,59,48,.3)}
+
+    .signal-btn{background:rgba(255,152,0,.15);border:1px solid rgba(255,152,0,.3);color:#ffa726;padding:.8rem 1.2rem;border-radius:10px;cursor:pointer;font-weight:600;font-size:.88rem;font-family:'Inter',sans-serif;transition:all .2s}
+    .signal-btn:hover{background:rgba(255,152,0,.25)}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem}
+
+    .bl-card{background:rgba(255,59,48,.06);border:1px solid rgba(255,59,48,.2);border-radius:16px;padding:1.5rem;transition:all .2s}
+    .bl-card:hover{border-color:rgba(255,59,48,.5);background:rgba(255,59,48,.1)}
+    .bl-header{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+    .bl-avatar{width:50px;height:50px;border-radius:50%;background:rgba(255,59,48,.2);border:2px solid rgba(255,59,48,.4);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+    .bl-name{font-weight:700;color:#fff;font-size:1rem}
+    .bl-tel{color:rgba(255,255,255,.5);font-size:.82rem}
+    .bl-badge{background:#7f0000;color:#ff8a80;border-radius:100px;padding:.25rem .7rem;font-size:.72rem;font-weight:700;display:inline-block;margin-top:.2rem}
+    .bl-info{display:flex;flex-direction:column;gap:.5rem}
+    .bl-row{display:flex;justify-content:space-between;align-items:flex-start;padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.06)}
+    .bl-row:last-child{border-bottom:none}
+    .bl-lbl{color:rgba(255,255,255,.4);font-size:.78rem}
+    .bl-val{color:rgba(255,255,255,.8);font-size:.82rem;font-weight:600;text-align:right;max-width:160px}
+    .bl-raison{background:rgba(255,59,48,.1);border-radius:8px;padding:.8rem;margin-top:.8rem}
+    .bl-raison-label{color:#ff6b6b;font-size:.75rem;font-weight:700;margin-bottom:.3rem}
+    .bl-raison-text{color:rgba(255,255,255,.7);font-size:.85rem;line-height:1.5}
+    .bl-date{color:rgba(255,255,255,.35);font-size:.75rem;margin-top:.8rem}
+
+    .empty{text-align:center;padding:4rem 1rem;color:rgba(255,255,255,.3)}
+    .empty-icon{font-size:4rem;margin-bottom:1rem;opacity:.4}
+    .empty p{font-size:.95rem}
+
+    .loading{text-align:center;padding:3rem;color:rgba(255,255,255,.4)}
+    .spinner{display:inline-block;width:32px;height:32px;border:3px solid rgba(255,59,48,.2);border-top-color:#ff6b6b;border-radius:50%;animation:spin .8s linear infinite;margin-bottom:1rem}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* MODAL SIGNALEMENT */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:1000;padding:1rem}
+    .modal-overlay.visible{display:flex}
+    .modal{background:#1a1a2e;border:1px solid rgba(255,59,48,.3);border-radius:20px;padding:2rem;width:100%;max-width:480px}
+    .modal h2{color:#fff;font-size:1.3rem;margin-bottom:.4rem}
+    .modal p{color:rgba(255,255,255,.5);font-size:.85rem;margin-bottom:1.5rem}
+    .modal-close{float:right;background:none;border:none;color:rgba(255,255,255,.4);font-size:1.2rem;cursor:pointer}
+    .form-group{margin-bottom:1rem}
+    .form-group label{display:block;color:rgba(255,255,255,.6);font-size:.82rem;font-weight:600;margin-bottom:.4rem}
+    .form-control{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:.8rem 1rem;color:#fff;font-size:.9rem;outline:none;font-family:'Inter',sans-serif}
+    .form-control:focus{border-color:rgba(255,59,48,.5)}
+    .form-control::placeholder{color:rgba(255,255,255,.3)}
+    select.form-control option{background:#1a1a2e}
+    .btn{width:100%;padding:.9rem;border:none;border-radius:10px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;margin-bottom:.6rem}
+    .btn-danger{background:linear-gradient(135deg,#c62828,#b71c1c);color:#fff}
+    .btn-danger:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(198,40,40,.4)}
+    .btn-secondary{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15)}
+
+    /* AVERTISSEMENT */
+    .avertissement{background:rgba(255,152,0,.08);border:1px solid rgba(255,152,0,.2);border-radius:12px;padding:1.2rem;margin-bottom:2rem}
+    .avertissement h3{color:#ffa726;font-size:.9rem;margin-bottom:.5rem}
+    .avertissement p{color:rgba(255,255,255,.6);font-size:.82rem;line-height:1.6}
+
+    @media(max-width:600px){
+      .stats-bar{gap:1.5rem}
+      .grid{grid-template-columns:1fr}
+      .hero h1{font-size:1.6rem}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">FANKÈ</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="livraison.html">Livraison</a></li>
+      <li><a href="inscription-livreur.html">Devenir Livreur</a></li>
+      <li><a href="affiliation.html" style="color:#f5c518;font-weight:700">💰 Affiliation</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🚫 LISTE NOIRE OFFICIELLE</div>
+  <h1>Blacklist des Livreurs</h1>
+  <p>Livreurs ayant commis des fraudes, disparus avec des marchandises ou signalés pour comportement dangereux. Cette liste est publique pour protéger toute la communauté.</p>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num" id="statTotal">0</div>
+    <div class="stat-label">Livreurs blacklistés</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" id="statMois">0</div>
+    <div class="stat-label">Ce mois-ci</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" id="statVilles">0</div>
+    <div class="stat-label">Villes concernées</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- AVERTISSEMENT -->
+  <div class="avertissement">
+    <h3>⚠️ Comment utiliser cette liste ?</h3>
+    <p>Avant d'accepter une livraison ou de confier un colis, vérifiez le numéro du livreur ici. Les livreurs sur cette liste ont <strong>perdu leur caution</strong> et sont <strong>définitivement interdits</strong> de livraison FANKÈ. Signalez tout livreur suspect via le bouton ci-dessous.</p>
+  </div>
+
+  <!-- RECHERCHE -->
+  <div class="search-bar">
+    <input class="search-input" id="searchInput" placeholder="🔍 Rechercher par nom, téléphone ou plaque..." oninput="filtrerListe()"/>
+    <button class="search-btn" onclick="chargerBlacklist()">🔄 Actualiser</button>
+    <button class="signal-btn" onclick="ouvrirModal()">🚨 Signaler un livreur</button>
+  </div>
+
+  <!-- LISTE -->
+  <div id="listeContainer">
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Chargement de la liste...</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL SIGNALEMENT -->
+<div class="modal-overlay" id="modalOverlay" onclick="fermerModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="fermerModal()">✕</button>
+    <h2>🚨 Signaler un livreur</h2>
+    <p>Remplissez ce formulaire pour signaler un livreur frauduleux. L'équipe FANKÈ enquêtera et ajoutera le livreur à la blacklist si confirmé.</p>
+
+    <div class="form-group">
+      <label>Prénom du livreur *</label>
+      <input class="form-control" id="sigPrenom" placeholder="Prénom"/>
+    </div>
+    <div class="form-group">
+      <label>Nom du livreur *</label>
+      <input class="form-control" id="sigNom" placeholder="Nom de famille"/>
+    </div>
+    <div class="form-group">
+      <label>Numéro de téléphone *</label>
+      <input class="form-control" id="sigTel" placeholder="+229 01 XX XX XX XX"/>
+    </div>
+    <div class="form-group">
+      <label>Type de véhicule</label>
+      <select class="form-control" id="sigVehicule">
+        <option value="">— Inconnu —</option>
+        <option>Moto</option>
+        <option>Vélo</option>
+        <option>Voiture</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Plaque d'immatriculation</label>
+      <input class="form-control" id="sigPlaque" placeholder="Ex: BJ-1234-AB"/>
+    </div>
+    <div class="form-group">
+      <label>Type de fraude *</label>
+      <select class="form-control" id="sigType">
+        <option value="">— Choisir —</option>
+        <option>Fuite avec marchandise</option>
+        <option>Colis endommagé intentionnellement</option>
+        <option>Arnaque client</option>
+        <option>Refus de livrer après paiement</option>
+        <option>Comportement dangereux</option>
+        <option>Autre</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Détails *</label>
+      <textarea class="form-control" id="sigDetails" rows="3" placeholder="Décrivez précisément ce qui s'est passé, date, lieu..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>Votre WhatsApp (pour suivi)</label>
+      <input class="form-control" id="sigSignalePar" placeholder="+229 01 XX XX XX XX"/>
+    </div>
+
+    <button class="btn btn-danger" onclick="envoyerSignalement()">🚨 Envoyer le signalement</button>
+    <button class="btn btn-secondary" onclick="fermerModal()">Annuler</button>
+  </div>
+</div>
+
+<script>
+const API_URL = typeof FANKE_CONFIG !== 'undefined' ? FANKE_CONFIG.VENDORS_API_URL : '';
+const WA_NUM  = typeof FANKE_CONFIG !== 'undefined' ? FANKE_CONFIG.WHATSAPP : '22955027132';
+
+let tousLesEntries = [];
+
+// ── Données démo si API indispo ──
+const DEMO_BLACKLIST = [
+  {
+    id: 'BL-001', date: '12/01/2025', prenom: 'Kofi', nom: 'A.',
+    telephone: '+229 01 XX XX 11', vehicule: 'Moto', plaque: 'BJ-XXX-1',
+    raison: 'Fuite avec marchandise — colis de 15 000 FCFA disparu. Localisation GPS perdue à Akpakpa.',
+    signalePar: 'Admin FANKÈ',
+  },
+  {
+    id: 'BL-002', date: '20/02/2025', prenom: 'Marius', nom: 'D.',
+    telephone: '+229 01 XX XX 22', vehicule: 'Voiture', plaque: 'BJ-XXX-2',
+    raison: 'Arnaque client — prétendu livrer mais jamais arrivé. 3 clients victimes.',
+    signalePar: 'Signalement client',
+  },
+];
+
+async function chargerBlacklist() {
+  document.getElementById('listeContainer').innerHTML = `
+    <div class="loading"><div class="spinner"></div><p>Chargement...</p></div>`;
+
+  if (API_URL) {
+    try {
+      const resp = await fetch(`${API_URL}?action=get_blacklist`);
+      const data = await resp.json();
+      if (Array.isArray(data) && data.length >= 0) {
+        tousLesEntries = data.length > 0 ? data : DEMO_BLACKLIST;
+        afficherListe(tousLesEntries);
+        return;
+      }
+    } catch(e) { console.warn('API indispo, données démo.'); }
+  }
+
+  tousLesEntries = DEMO_BLACKLIST;
+  afficherListe(tousLesEntries);
+}
+
+function afficherListe(entries) {
+  // Stats
+  document.getElementById('statTotal').textContent = entries.length;
+  const ceM = entries.filter(e => {
+    if (!e.date) return false;
+    const d = new Date(e.date.split('/').reverse().join('-'));
+    const now = new Date();
+    return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+  }).length;
+  document.getElementById('statMois').textContent = ceM;
+
+  if (entries.length === 0) {
+    document.getElementById('listeContainer').innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">✅</div>
+        <p>Aucun livreur blacklisté pour le moment.<br/>La liste sera mise à jour en cas de fraude avérée.</p>
+      </div>`;
+    return;
+  }
+
+  const vehiculeEmoji = { moto: '🛵', Moto: '🛵', velo: '🚲', Vélo: '🚲', voiture: '🚗', Voiture: '🚗' };
+
+  const html = entries.map(e => `
+    <div class="bl-card">
+      <div class="bl-header">
+        <div class="bl-avatar">🚫</div>
+        <div>
+          <div class="bl-name">${e.prenom} ${e.nom}</div>
+          <div class="bl-tel">${e.telephone || '—'}</div>
+          <div class="bl-badge">🚫 BLACKLISTÉ</div>
+        </div>
+      </div>
+      <div class="bl-info">
+        <div class="bl-row">
+          <span class="bl-lbl">Véhicule</span>
+          <span class="bl-val">${vehiculeEmoji[e.vehicule] || '🚗'} ${e.vehicule || '—'}</span>
+        </div>
+        <div class="bl-row">
+          <span class="bl-lbl">Plaque</span>
+          <span class="bl-val">${e.plaque || '—'}</span>
+        </div>
+        <div class="bl-row">
+          <span class="bl-lbl">Signalé par</span>
+          <span class="bl-val">${e.signalePar || 'FANKÈ'}</span>
+        </div>
+      </div>
+      <div class="bl-raison">
+        <div class="bl-raison-label">⚠️ RAISON DU BLACKLISTAGE</div>
+        <div class="bl-raison-text">${e.raison || '—'}</div>
+      </div>
+      <div class="bl-date">Ajouté le ${e.date || '—'} · ID: ${e.id || '—'}</div>
+    </div>`).join('');
+
+  document.getElementById('listeContainer').innerHTML = `<div class="grid">${html}</div>`;
+}
+
+function filtrerListe() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  if (!q) { afficherListe(tousLesEntries); return; }
+  const filtre = tousLesEntries.filter(e =>
+    (e.prenom    || '').toLowerCase().includes(q) ||
+    (e.nom       || '').toLowerCase().includes(q) ||
+    (e.telephone || '').toLowerCase().includes(q) ||
+    (e.plaque    || '').toLowerCase().includes(q)
+  );
+  afficherListe(filtre);
+}
+
+// ── Modal ──
+function ouvrirModal() { document.getElementById('modalOverlay').classList.add('visible'); }
+function fermerModal(e) {
+  if (!e || e.target === document.getElementById('modalOverlay')) {
+    document.getElementById('modalOverlay').classList.remove('visible');
+  }
+}
+
+async function envoyerSignalement() {
+  const prenom  = document.getElementById('sigPrenom').value.trim();
+  const nom     = document.getElementById('sigNom').value.trim();
+  const tel     = document.getElementById('sigTel').value.trim();
+  const type    = document.getElementById('sigType').value;
+  const details = document.getElementById('sigDetails').value.trim();
+
+  if (!prenom || !nom || !tel || !type || !details) {
+    alert('Veuillez remplir tous les champs obligatoires (*)');
+    return;
+  }
+
+  const raison = type + (details ? ' — ' + details : '');
+
+  // Envoyer à l'API
+  if (API_URL) {
+    try {
+      await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action:     'blacklister_livreur',
+          prenom, nom,
+          telephone:  tel,
+          vehicule:   document.getElementById('sigVehicule').value,
+          plaque:     document.getElementById('sigPlaque').value.trim(),
+          raison,
+          signalePar: document.getElementById('sigSignalePar').value.trim() || 'Signalement anonyme',
+        }),
+      });
+    } catch(e) { console.warn('API indispo.'); }
+  }
+
+  // Envoyer sur WhatsApp FANKÈ
+  const msg = encodeURIComponent(
+    `🚨 *SIGNALEMENT LIVREUR*\n\n` +
+    `👤 ${prenom} ${nom}\n📱 ${tel}\n` +
+    `🚗 ${document.getElementById('sigVehicule').value || '—'} · Plaque: ${document.getElementById('sigPlaque').value || '—'}\n` +
+    `⚠️ Fraude: ${type}\n📝 ${details}\n` +
+    `👁️ Signalé par: ${document.getElementById('sigSignalePar').value || 'Anonyme'}`
+  );
+  window.open(`https://wa.me/${WA_NUM}?text=${msg}`, '_blank');
+
+  fermerModal();
+  alert('✅ Signalement envoyé à l\'équipe FANKÈ. Merci pour votre vigilance !');
+  chargerBlacklist();
+}
+
+document.addEventListener('DOMContentLoaded', chargerBlacklist);
+</script>
+</body>
+</html>

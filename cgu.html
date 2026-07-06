@@ -1,0 +1,351 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CGU & Politique de Confidentialité — FANKÈ</title>
+  <meta name="description" content="Conditions Générales d'Utilisation et Politique de Confidentialité de la plateforme FANKÈ."/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    .cgu-page { padding: 7rem 0 5rem; min-height: 100vh; background: #fafafa; }
+    .cgu-wrap { max-width: 820px; margin: 0 auto; }
+
+    .cgu-hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+      border-radius: var(--r-lg); padding: 2.5rem; margin-bottom: 2rem; color: #fff;
+    }
+    .cgu-hero h1 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: .5rem; }
+    .cgu-hero p { color: rgba(255,255,255,.75); font-size: .92rem; }
+    .cgu-hero .maj { color: #f5c518; font-size: .82rem; margin-top: .8rem; font-weight: 600; }
+
+    .cgu-nav {
+      background: #fff; border-radius: var(--r-lg); border: 1px solid var(--border);
+      padding: 1.2rem 1.5rem; margin-bottom: 2rem; display: flex; flex-wrap: wrap; gap: .5rem;
+    }
+    .cgu-nav a {
+      color: #0f3460; font-size: .82rem; font-weight: 600; text-decoration: none;
+      padding: .3rem .8rem; border-radius: 100px; background: #f0f2f5;
+      transition: background .2s;
+    }
+    .cgu-nav a:hover { background: #0f3460; color: #fff; }
+
+    .cgu-section {
+      background: #fff; border-radius: var(--r-lg); border: 1px solid var(--border);
+      padding: 2rem; margin-bottom: 1.5rem; box-shadow: var(--shadow);
+    }
+    .cgu-section h2 {
+      font-family: 'Playfair Display', serif; font-size: 1.3rem;
+      color: #1a1a2e; margin-bottom: 1.2rem; padding-bottom: .7rem;
+      border-bottom: 2px solid #f5c518; display: flex; align-items: center; gap: .6rem;
+    }
+    .cgu-section h3 { font-size: 1rem; font-weight: 700; color: #0f3460; margin: 1.2rem 0 .6rem; }
+    .cgu-section p { color: var(--text2); line-height: 1.75; font-size: .9rem; margin-bottom: .8rem; }
+    .cgu-section ul { color: var(--text2); line-height: 1.75; font-size: .9rem; padding-left: 1.2rem; margin-bottom: .8rem; }
+    .cgu-section ul li { margin-bottom: .35rem; }
+
+    .highlight-box {
+      background: linear-gradient(135deg, #fffde7, #fff8e1);
+      border: 1.5px solid #f5c518; border-radius: var(--r); padding: 1rem 1.2rem;
+      margin: 1rem 0; font-size: .88rem; color: #333;
+    }
+    .danger-box {
+      background: #fff8f8; border: 1.5px solid #ef9a9a;
+      border-radius: var(--r); padding: 1rem 1.2rem; margin: 1rem 0; font-size: .88rem;
+    }
+    .success-box {
+      background: #f8fff8; border: 1.5px solid #a5d6a7;
+      border-radius: var(--r); padding: 1rem 1.2rem; margin: 1rem 0; font-size: .88rem;
+    }
+
+    .contact-cgu {
+      background: linear-gradient(135deg, #1a1a2e, #0f3460);
+      border-radius: var(--r-lg); padding: 2rem; text-align: center; color: #fff;
+      margin-bottom: 2rem;
+    }
+    .contact-cgu h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: .5rem; }
+    .contact-cgu p { color: rgba(255,255,255,.75); font-size: .88rem; margin-bottom: 1.2rem; }
+    .wa-contact-btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: #25d366; color: #fff; padding: .8rem 1.8rem;
+      border-radius: var(--r); font-weight: 700; text-decoration: none; font-size: .95rem;
+    }
+    .wa-contact-btn:hover { background: #1da851; }
+
+    @media(max-width:600px) {
+      .cgu-hero h1 { font-size: 1.5rem; }
+      .cgu-section { padding: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">FANKÈ<span class="logo-dot"></span></a>
+    <div class="nav-right">
+      <a href="index.html" style="color:var(--text2);font-size:.85rem;text-decoration:none">← Accueil</a>
+    </div>
+  </div>
+</nav>
+
+<div class="cgu-page">
+  <div class="container">
+    <div class="cgu-wrap">
+
+      <!-- HERO -->
+      <div class="cgu-hero">
+        <h1>📜 CGU & Politique de Confidentialité</h1>
+        <p>Ces conditions régissent votre utilisation de la plateforme FANKÈ, marketplace culinaire du Bénin.</p>
+        <div class="maj">📅 Dernière mise à jour : 9 mai 2026 — Version 1.0</div>
+      </div>
+
+      <!-- NAVIGATION RAPIDE -->
+      <div class="cgu-nav">
+        <a href="#presentation">Présentation</a>
+        <a href="#services">Services</a>
+        <a href="#grossistes">Grossistes</a>
+        <a href="#affilies">Affiliés</a>
+        <a href="#donnees">Données personnelles</a>
+        <a href="#whatsapp">WhatsApp</a>
+        <a href="#responsabilites">Responsabilités</a>
+        <a href="#droits">Vos droits</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <!-- 1. PRÉSENTATION -->
+      <div class="cgu-section" id="presentation">
+        <h2>🏪 1. Présentation de FANKÈ</h2>
+        <p>FANKÈ est une plateforme numérique béninoise qui connecte <strong>grossistes alimentaires</strong>, <strong>affiliés revendeurs</strong> et <strong>clients finaux</strong> pour faciliter le commerce d'épices, légumes, céréales et produits culinaires locaux.</p>
+        <p>Fondée en 2026 par Godfry Yeye, FANKÈ opère principalement via <strong>WhatsApp</strong> et son site web <a href="https://fankeepiceadomicile.fankeepiceadomicile.workers.dev" style="color:#0f3460;font-weight:600">fankeepiceadomicile.fankeepiceadomicile.workers.dev</a>.</p>
+        <div class="highlight-box">
+          📍 <strong>Siège :</strong> Cotonou, République du Bénin<br>
+          📱 <strong>Contact :</strong> +229 55 02 71 32<br>
+          📧 <strong>Email :</strong> fankeepiceadomicile@gmail.com
+        </div>
+      </div>
+
+      <!-- 2. SERVICES -->
+      <div class="cgu-section" id="services">
+        <h2>⚙️ 2. Description des Services</h2>
+
+        <h3>2.1 Catalogue en ligne</h3>
+        <p>FANKÈ propose un catalogue de produits culinaires locaux avec prix indicatifs. Les commandes sont finalisées via WhatsApp avec le grossiste ou l'affilié concerné.</p>
+
+        <h3>2.2 Programme Grossiste</h3>
+        <p>Les grossistes fournisseurs s'inscrivent sur la plateforme pour proposer leurs produits en quantités importantes (minimum 50 kg ou 50 000 FCFA). FANKÈ agit comme intermédiaire numérique.</p>
+
+        <h3>2.3 Programme d'Affiliation</h3>
+        <p>Les affiliés revendent les produits des grossistes FANKÈ en petites quantités à des clients finaux. Ils bénéficient d'un <strong>crédit marchandise</strong> et d'une <strong>commission de 5%</strong> sur leurs ventes via lien de parrainage.</p>
+
+        <h3>2.4 Service de Livraison</h3>
+        <p>FANKÈ collabore avec des livreurs indépendants pour assurer la livraison à domicile dans Cotonou et ses environs.</p>
+      </div>
+
+      <!-- 3. GROSSISTES -->
+      <div class="cgu-section" id="grossistes">
+        <h2>🏭 3. Conditions pour les Grossistes</h2>
+
+        <h3>3.1 Critères d'éligibilité</h3>
+        <ul>
+          <li>Être un grossiste alimentaire établi au Bénin</li>
+          <li>Capacité de fournir un minimum de <strong>50 kg</strong> par commande</li>
+          <li>Produits exclusivement alimentaires (épices, légumes, céréales, huiles, etc.)</li>
+          <li>Disposer d'un numéro WhatsApp actif</li>
+          <li>Avoir un espace de stockage (entrepôt, boutique, domicile)</li>
+        </ul>
+
+        <div class="danger-box">
+          ❌ <strong>Non éligibles :</strong> les petits revendeurs, marchands ambulants sans stock fixe, ou toute personne ne pouvant garantir des volumes importants réguliers.
+        </div>
+
+        <h3>3.2 Obligations du grossiste</h3>
+        <ul>
+          <li>Fournir des informations exactes sur ses produits et prix</li>
+          <li>Respecter les normes d'hygiène alimentaire en vigueur au Bénin</li>
+          <li>Honorer les commandes confirmées via WhatsApp</li>
+          <li>Informer FANKÈ de toute rupture de stock</li>
+          <li>Maintenir son numéro WhatsApp accessible</li>
+        </ul>
+
+        <h3>3.3 Référencement</h3>
+        <p>FANKÈ se réserve le droit de retirer tout grossiste dont les produits ne respectent pas les standards de qualité ou qui ne répond pas aux commandes sous 24h.</p>
+      </div>
+
+      <!-- 4. AFFILIÉS -->
+      <div class="cgu-section" id="affilies">
+        <h2>🤝 4. Conditions pour les Affiliés</h2>
+
+        <h3>4.1 Accès au crédit marchandise</h3>
+        <p>FANKÈ permet aux affiliés de bénéficier d'un <strong>crédit marchandise</strong> auprès des grossistes partenaires. Ce crédit est géré directement entre l'affilié et le grossiste.</p>
+
+        <div class="highlight-box">
+          💳 <strong>Plafonds de crédit par niveau :</strong><br>
+          🆕 Nouveau : jusqu'à 30 000 FCFA<br>
+          🥉 Bronze : jusqu'à 100 000 FCFA<br>
+          🥈 Argent : jusqu'à 250 000 FCFA<br>
+          🥇 Or : jusqu'à 500 000 FCFA
+        </div>
+
+        <h3>4.2 Commissions</h3>
+        <p>Les affiliés perçoivent une commission de <strong>5% du montant HT</strong> de chaque vente réalisée via leur lien de parrainage unique. Les commissions sont créditées mensuellement.</p>
+
+        <h3>4.3 Obligations de l'affilié</h3>
+        <ul>
+          <li>Rembourser le crédit marchandise selon les termes convenus avec le grossiste</li>
+          <li>Ne pas revendre à des prix inférieurs au prix grossiste sans accord</li>
+          <li>Signaler toute difficulté de paiement avant l'échéance</li>
+          <li>Utiliser le lien de parrainage personnel pour toute vente</li>
+        </ul>
+
+        <div class="danger-box">
+          ⚠️ <strong>Blacklist :</strong> Un affilié qui ne rembourse pas ses crédits après relance sera inscrit sur la liste noire FANKÈ et perdra définitivement l'accès au programme d'affiliation.
+        </div>
+
+        <h3>4.4 Résiliation</h3>
+        <p>L'affilié peut quitter le programme à tout moment, sous réserve d'avoir remboursé l'intégralité de ses crédits en cours.</p>
+      </div>
+
+      <!-- 5. DONNÉES PERSONNELLES -->
+      <div class="cgu-section" id="donnees">
+        <h2>🔒 5. Politique de Confidentialité</h2>
+
+        <h3>5.1 Données collectées</h3>
+        <p>FANKÈ collecte les données suivantes lors de l'inscription :</p>
+        <ul>
+          <li><strong>Grossistes :</strong> Prénom, Nom, numéro WhatsApp, ville, quartier, adresse entrepôt, type de produits, quantité minimum, fourchette de prix</li>
+          <li><strong>Affiliés :</strong> Prénom, Nom, numéro WhatsApp, ville, quartier, grossiste principal</li>
+          <li><strong>Livreurs :</strong> Prénom, Nom, numéro WhatsApp, quartier de livraison, moyen de déplacement</li>
+        </ul>
+
+        <h3>5.2 Finalité de la collecte</h3>
+        <p>Vos données sont utilisées exclusivement pour :</p>
+        <ul>
+          <li>Vous afficher dans le catalogue fournisseurs / affiliés (avec votre accord)</li>
+          <li>Permettre aux clients de vous contacter via WhatsApp</li>
+          <li>Gérer votre compte et vos crédits</li>
+          <li>Vous envoyer des notifications liées à vos commandes</li>
+        </ul>
+
+        <div class="success-box">
+          ✅ <strong>Engagement FANKÈ :</strong> Vos données ne sont jamais vendues à des tiers, jamais utilisées à des fins publicitaires sans votre consentement, et sont stockées sur des serveurs Google sécurisés (Google Sheets / Google Apps Script).
+        </div>
+
+        <h3>5.3 Durée de conservation</h3>
+        <p>Vos données sont conservées pendant toute la durée de votre collaboration avec FANKÈ, puis <strong>supprimées dans un délai de 30 jours</strong> après votre demande de désinscription.</p>
+      </div>
+
+      <!-- 6. WHATSAPP -->
+      <div class="cgu-section" id="whatsapp">
+        <h2>📱 6. Utilisation de WhatsApp</h2>
+
+        <p>FANKÈ utilise WhatsApp comme canal principal de communication et de commande. En vous inscrivant, vous acceptez que votre numéro WhatsApp soit :</p>
+        <ul>
+          <li>Visible dans le catalogue FANKÈ (pour les grossistes et affiliés référencés)</li>
+          <li>Utilisé par les clients pour passer des commandes</li>
+          <li>Utilisé par l'équipe FANKÈ pour les notifications importantes</li>
+        </ul>
+
+        <div class="highlight-box">
+          📢 <strong>Important :</strong> FANKÈ n'envoie jamais de messages publicitaires non sollicités. Toute communication WhatsApp de notre part concerne uniquement votre activité sur la plateforme.
+        </div>
+
+        <p>FANKÈ n'est pas responsable des conversations privées entre grossistes, affiliés et clients sur WhatsApp. Chaque partie est responsable de ses engagements pris via cette messagerie.</p>
+      </div>
+
+      <!-- 7. RESPONSABILITÉS -->
+      <div class="cgu-section" id="responsabilites">
+        <h2>⚖️ 7. Responsabilités & Limitations</h2>
+
+        <h3>7.1 Rôle de FANKÈ</h3>
+        <p>FANKÈ est une <strong>plateforme d'intermédiation</strong>. Nous mettons en relation grossistes, affiliés et clients, mais nous ne sommes pas partie aux transactions commerciales qui s'effectuent directement entre eux.</p>
+
+        <h3>7.2 Qualité des produits</h3>
+        <p>FANKÈ s'efforce de référencer des grossistes sérieux et des produits de qualité, mais ne peut garantir la qualité de chaque transaction. En cas de problème, les parties doivent se contacter directement, et FANKÈ peut intervenir comme médiateur.</p>
+
+        <h3>7.3 Disponibilité</h3>
+        <p>FANKÈ s'engage à maintenir son site en ligne 24h/24, mais ne peut être tenu responsable des interruptions dues à des maintenances ou des problèmes techniques indépendants de sa volonté.</p>
+
+        <h3>7.4 Crédits et dettes</h3>
+        <p>FANKÈ facilite la mise en place de crédits marchandises, mais n'est pas garant des sommes prêtées par les grossistes aux affiliés. Le recouvrement des dettes relève de la responsabilité directe du grossiste créancier.</p>
+      </div>
+
+      <!-- 8. DROITS -->
+      <div class="cgu-section" id="droits">
+        <h2>🛡️ 8. Vos Droits</h2>
+
+        <p>Conformément aux lois sur la protection des données personnelles, vous disposez des droits suivants :</p>
+
+        <ul>
+          <li>✅ <strong>Droit d'accès :</strong> obtenir une copie de vos données</li>
+          <li>✅ <strong>Droit de rectification :</strong> corriger vos informations incorrectes</li>
+          <li>✅ <strong>Droit à l'effacement :</strong> demander la suppression de votre compte et données</li>
+          <li>✅ <strong>Droit d'opposition :</strong> vous opposer au traitement de vos données</li>
+          <li>✅ <strong>Droit à la portabilité :</strong> recevoir vos données dans un format lisible</li>
+        </ul>
+
+        <div class="highlight-box">
+          Pour exercer l'un de ces droits, contactez-nous via WhatsApp au <strong>+229 55 02 71 32</strong> ou par email à <strong>fankeepiceadomicile@gmail.com</strong>. Nous répondrons sous 72h ouvrables.
+        </div>
+      </div>
+
+      <!-- 9. MODIFICATIONS -->
+      <div class="cgu-section">
+        <h2>🔄 9. Modifications des CGU</h2>
+        <p>FANKÈ se réserve le droit de modifier ces conditions à tout moment. Les utilisateurs seront informés par WhatsApp ou via le site web en cas de modification significative. La continuité d'utilisation de la plateforme après modification vaut acceptation des nouvelles conditions.</p>
+        <p>La version actuelle de ces CGU est en vigueur depuis le <strong>9 mai 2026</strong>.</p>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="contact-cgu" id="contact">
+        <h3>💬 Une question sur vos données ?</h3>
+        <p>Notre équipe répond dans les 72 heures ouvrables via WhatsApp ou email.</p>
+        <a href="https://wa.me/22955027132?text=Bonjour%20FANKÈ%2C%20j'ai%20une%20question%20concernant%20mes%20données%20personnelles." target="_blank" class="wa-contact-btn">
+          📱 Nous contacter sur WhatsApp
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">FANKÈ<span class="logo-dot"></span></div>
+        <p style="color:rgba(255,255,255,.6);font-size:.85rem;margin-top:.5rem">
+          Marketplace Culinaire du Bénin
+        </p>
+      </div>
+      <div>
+        <div class="footer-heading">Plateforme</div>
+        <ul class="footer-links">
+          <li><a href="catalog.html">Catalogue</a></li>
+          <li><a href="vendeurs.html">Grossistes</a></li>
+          <li><a href="affiliation.html">Affiliation</a></li>
+          <li><a href="about.html">À Propos</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Légal</div>
+        <ul class="footer-links">
+          <li><a href="cgu.html" style="color:#f5c518">CGU</a></li>
+          <li><a href="cgu.html#donnees">Confidentialité</a></li>
+          <li><a href="cgu.html#droits">Vos droits</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FANKÈ — Fait avec ❤️ au Bénin</p>
+    </div>
+  </div>
+</footer>
+
+<script src="fanke-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,930 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Dashboard Admin — FANKÈ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+  <script src="fanke-config.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:#0d1117;color:#e0e0e0;min-height:100vh}
+
+    /* LOGIN */
+    .login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
+    .login-card{background:rgba(255,255,255,.04);border:1px solid rgba(245,197,24,.2);border-radius:20px;padding:2.5rem;width:100%;max-width:380px;text-align:center}
+    .login-logo{font-family:'Playfair Display',serif;color:#f5c518;font-size:2rem;margin-bottom:.4rem}
+    .login-sub{color:rgba(255,255,255,.4);font-size:.85rem;margin-bottom:2rem}
+    .login-input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:.9rem 1rem;color:#fff;font-size:.95rem;outline:none;font-family:'Inter',sans-serif;margin-bottom:.8rem}
+    .login-input:focus{border-color:rgba(245,197,24,.5)}
+    .login-input::placeholder{color:rgba(255,255,255,.3)}
+    .login-btn{width:100%;background:linear-gradient(135deg,#f5c518,#e0a800);color:#1a1a2e;border:none;border-radius:10px;padding:.9rem;font-size:1rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif}
+    .login-err{color:#ff6b6b;font-size:.82rem;margin-top:.5rem;display:none}
+    .login-err.visible{display:block}
+
+    /* DASHBOARD */
+    .dashboard{display:none}
+    .dashboard.visible{display:block}
+
+    /* TOPBAR */
+    .topbar{background:rgba(13,17,23,.95);border-bottom:1px solid rgba(245,197,24,.15);padding:.8rem 1.5rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+    .topbar-logo{font-family:'Playfair Display',serif;color:#f5c518;font-size:1.4rem}
+    .topbar-right{display:flex;align-items:center;gap:1rem}
+    .admin-badge{background:rgba(245,197,24,.15);color:#f5c518;border:1px solid rgba(245,197,24,.3);border-radius:100px;padding:.3rem .8rem;font-size:.78rem;font-weight:700}
+    .logout-btn{background:none;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.5);border-radius:8px;padding:.4rem .8rem;cursor:pointer;font-size:.8rem;font-family:'Inter',sans-serif}
+    .logout-btn:hover{color:#fff}
+
+    /* TABS NAVIGATION */
+    .nav-tabs{background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.08);padding:0 1.5rem;display:flex;gap:0;overflow-x:auto}
+    .nav-tab{padding:1rem 1.2rem;cursor:pointer;font-size:.88rem;font-weight:600;color:rgba(255,255,255,.4);border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s}
+    .nav-tab:hover{color:rgba(255,255,255,.7)}
+    .nav-tab.active{color:#f5c518;border-bottom-color:#f5c518}
+    .nav-tab .badge{background:#ff4444;color:#fff;border-radius:100px;padding:.1rem .4rem;font-size:.7rem;margin-left:.4rem}
+
+    /* CONTENT */
+    .content{max-width:1200px;margin:0 auto;padding:2rem 1.5rem}
+    .section{display:none}
+    .section.active{display:block}
+
+    /* STAT CARDS */
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:2rem}
+    .stat-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:1.3rem}
+    .stat-card.red{border-color:rgba(255,59,48,.2);background:rgba(255,59,48,.04)}
+    .stat-card.green{border-color:rgba(46,125,50,.2);background:rgba(46,125,50,.04)}
+    .stat-card.orange{border-color:rgba(255,152,0,.2);background:rgba(255,152,0,.04)}
+    .stat-label{color:rgba(255,255,255,.45);font-size:.78rem;margin-bottom:.4rem}
+    .stat-num{font-size:2rem;font-weight:900;color:#fff}
+    .stat-num.red{color:#ff6b6b}
+    .stat-num.green{color:#4caf50}
+    .stat-num.orange{color:#ffa726}
+    .stat-num.yellow{color:#f5c518}
+
+    /* FILTRES */
+    .filters{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.2rem}
+    .filter-btn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:rgba(255,255,255,.6);padding:.5rem 1rem;cursor:pointer;font-size:.82rem;font-weight:600;font-family:'Inter',sans-serif;transition:all .2s}
+    .filter-btn:hover,.filter-btn.active{background:rgba(245,197,24,.15);border-color:rgba(245,197,24,.4);color:#f5c518}
+    .search-input{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#fff;padding:.55rem 1rem;font-size:.85rem;outline:none;font-family:'Inter',sans-serif;min-width:200px}
+    .search-input:focus{border-color:rgba(245,197,24,.4)}
+    .search-input::placeholder{color:rgba(255,255,255,.3)}
+
+    /* TABLE */
+    .table-wrap{overflow-x:auto;border-radius:14px;border:1px solid rgba(255,255,255,.08)}
+    table{width:100%;border-collapse:collapse}
+    th{background:rgba(255,255,255,.05);color:rgba(255,255,255,.5);font-size:.75rem;font-weight:700;padding:.8rem 1rem;text-align:left;white-space:nowrap;text-transform:uppercase;letter-spacing:.05em}
+    td{padding:.85rem 1rem;border-bottom:1px solid rgba(255,255,255,.05);font-size:.85rem;vertical-align:middle}
+    tr:last-child td{border-bottom:none}
+    tr:hover td{background:rgba(255,255,255,.03)}
+
+    .badge{display:inline-block;border-radius:100px;padding:.25rem .7rem;font-size:.72rem;font-weight:700}
+    .badge-attente{background:rgba(255,152,0,.15);color:#ffa726}
+    .badge-approuve{background:rgba(46,125,50,.15);color:#4caf50}
+    .badge-refuse{background:rgba(198,40,40,.15);color:#ff6b6b}
+    .badge-bl{background:rgba(127,0,0,.3);color:#ff8a80}
+    .badge-payee{background:rgba(46,125,50,.15);color:#4caf50}
+    .badge-nonpayee{background:rgba(255,152,0,.15);color:#ffa726}
+    .badge-rembourse{background:rgba(33,150,243,.15);color:#42a5f5}
+    .badge-or{background:rgba(245,197,24,.15);color:#f5c518}
+    .badge-argent{background:rgba(189,189,189,.15);color:#bdbdbd}
+    .badge-bronze{background:rgba(188,143,143,.15);color:#bc8f8f}
+    .badge-nouveau{background:rgba(255,255,255,.08);color:rgba(255,255,255,.5)}
+
+    .action-btn{background:none;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.6);border-radius:7px;padding:.35rem .7rem;cursor:pointer;font-size:.78rem;font-family:'Inter',sans-serif;transition:all .2s}
+    .action-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+    .action-btn.green{border-color:rgba(76,175,80,.4);color:#4caf50}
+    .action-btn.green:hover{background:rgba(76,175,80,.15)}
+    .action-btn.red{border-color:rgba(255,107,107,.4);color:#ff6b6b}
+    .action-btn.red:hover{background:rgba(255,107,107,.1)}
+    .action-btn.orange{border-color:rgba(255,152,0,.4);color:#ffa726}
+    .action-btn.orange:hover{background:rgba(255,152,0,.1)}
+
+    .empty{text-align:center;padding:3rem;color:rgba(255,255,255,.3);font-size:.9rem}
+
+    /* MODAL */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:1000;padding:1rem}
+    .modal-overlay.open{display:flex}
+    .modal{background:#161b27;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:2rem;width:100%;max-width:460px}
+    .modal h3{color:#fff;font-size:1.1rem;margin-bottom:.3rem}
+    .modal p{color:rgba(255,255,255,.5);font-size:.85rem;margin-bottom:1.5rem}
+    .modal-close{float:right;background:none;border:none;color:rgba(255,255,255,.4);font-size:1.1rem;cursor:pointer}
+    .field{margin-bottom:.9rem}
+    .field label{display:block;color:rgba(255,255,255,.55);font-size:.8rem;font-weight:600;margin-bottom:.35rem}
+    .field select,.field textarea,.field input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:.75rem 1rem;color:#fff;font-size:.9rem;outline:none;font-family:'Inter',sans-serif}
+    .field select:focus,.field textarea:focus,.field input:focus{border-color:rgba(245,197,24,.4)}
+    .field select option{background:#161b27}
+    .modal-actions{display:flex;gap:.7rem;margin-top:1.2rem}
+    .modal-actions button{flex:1;padding:.85rem;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;font-size:.9rem}
+    .btn-confirm{background:linear-gradient(135deg,#f5c518,#e0a800);color:#1a1a2e}
+    .btn-cancel{background:rgba(255,255,255,.08);color:#fff}
+    .btn-danger{background:linear-gradient(135deg,#c62828,#b71c1c);color:#fff}
+
+    /* SECTION RÉSUMÉ */
+    .resume-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem;margin-bottom:2rem}
+    .action-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:1.5rem}
+    .action-card h3{color:#f5c518;font-size:.95rem;margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem}
+    .action-item{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.05)}
+    .action-item:last-child{border-bottom:none}
+    .action-label{color:rgba(255,255,255,.6);font-size:.83rem}
+    .action-val{font-weight:700;font-size:.9rem}
+
+    @media(max-width:768px){
+      .stats-grid{grid-template-columns:repeat(2,1fr)}
+      .nav-tab{padding:.8rem .7rem;font-size:.8rem}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════ LOGIN ══════════════════ -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">FANKÈ</div>
+    <div class="login-sub">Dashboard Administrateur</div>
+    <input class="login-input" id="loginCode" type="password" placeholder="🔐 Code administrateur" onkeydown="if(event.key==='Enter')seConnecter()"/>
+    <button class="login-btn" onclick="seConnecter()">Accéder →</button>
+    <div class="login-err" id="loginErr">Code incorrect</div>
+  </div>
+</div>
+
+<!-- ══════════════════ DASHBOARD ══════════════════ -->
+<div class="dashboard" id="dashboard">
+
+  <div class="topbar">
+    <div class="topbar-logo">FANKÈ Admin</div>
+    <div class="topbar-right">
+      <span class="admin-badge">👑 Godfry Yeye</span>
+      <button class="logout-btn" onclick="seDeconnecter()">Déconnexion</button>
+    </div>
+  </div>
+
+  <!-- Onglets -->
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="changerSection('accueil')">📊 Résumé</div>
+    <div class="nav-tab" id="tabVendeurs" onclick="changerSection('vendeurs'); chargerVendeurs()">🏪 Vendeurs <span class="badge" id="badgeVendeurs" style="display:none">0</span></div>
+    <div class="nav-tab" id="tabLivreurs" onclick="changerSection('livreurs')">🛵 Livreurs <span class="badge" id="badgeLivreurs">0</span></div>
+    <div class="nav-tab" id="tabCautions" onclick="changerSection('cautions')">💰 Cautions <span class="badge" id="badgeCautions">0</span></div>
+    <div class="nav-tab" id="tabLitiges" onclick="changerSection('litiges')">⚠️ Litiges</div>
+    <div class="nav-tab" onclick="changerSection('blacklist')">🚫 Blacklist</div>
+  </div>
+
+  <div class="content">
+
+    <!-- ══ RÉSUMÉ ══ -->
+    <div class="section active" id="sAccueil">
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card orange"><div class="stat-label">En attente</div><div class="stat-num orange" id="stAttente">—</div></div>
+        <div class="stat-card green"><div class="stat-label">Approuvés</div><div class="stat-num green" id="stApprouves">—</div></div>
+        <div class="stat-card"><div class="stat-label">Cautions reçues</div><div class="stat-num yellow" id="stCautions">—</div></div>
+        <div class="stat-card red"><div class="stat-label">Blacklistés</div><div class="stat-num red" id="stBlacklist">—</div></div>
+      </div>
+
+      <div class="resume-grid">
+        <div class="action-card">
+          <h3>🔗 Liens rapides</h3>
+          <div class="action-item"><span class="action-label">Inscription livreurs</span><a href="inscription-livreur.html" target="_blank" style="color:#f5c518;font-size:.82rem;text-decoration:none">Ouvrir →</a></div>
+          <div class="action-item"><span class="action-label">Blacklist publique</span><a href="blacklist-livreurs.html" target="_blank" style="color:#ff6b6b;font-size:.82rem;text-decoration:none">Ouvrir →</a></div>
+          <div class="action-item"><span class="action-label">Confirmation livraisons</span><a href="confirmation-livraison.html" target="_blank" style="color:#4caf50;font-size:.82rem;text-decoration:none">Ouvrir →</a></div>
+          <div class="action-item"><span class="action-label">Vérifications identité</span><a href="statut-verification.html" target="_blank" style="color:#42a5f5;font-size:.82rem;text-decoration:none">Ouvrir →</a></div>
+        </div>
+        <div class="action-card">
+          <h3>⚡ Actions rapides</h3>
+          <div class="action-item"><span class="action-label">Actualiser les données</span><button onclick="chargerTout()" style="background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.3);color:#f5c518;border-radius:7px;padding:.35rem .8rem;cursor:pointer;font-size:.78rem;font-family:'Inter',sans-serif">🔄 Actualiser</button></div>
+          <div class="action-item"><span class="action-label">Exporter rapport</span><button onclick="exporterCSV()" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.6);border-radius:7px;padding:.35rem .8rem;cursor:pointer;font-size:.78rem;font-family:'Inter',sans-serif">📥 Export CSV</button></div>
+          <div class="action-item"><span class="action-label">Contacter tous les livreurs</span><button onclick="waGroupeLivreurs()" style="background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.3);color:#25d366;border-radius:7px;padding:.35rem .8rem;cursor:pointer;font-size:.78rem;font-family:'Inter',sans-serif">📱 WhatsApp</button></div>
+        </div>
+        <div class="action-card">
+          <h3>💰 Cautions en attente</h3>
+          <div id="cautionsResume"><div style="color:rgba(255,255,255,.3);font-size:.82rem">Chargement...</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ VENDEURS ══ -->
+    <div class="section" id="sVendeurs">
+      <div class="filters">
+        <button class="filter-btn active" onclick="filtrerVendeurs('tous',this)">Tous</button>
+        <button class="filter-btn" onclick="filtrerVendeurs('en_attente',this)">⏳ En attente</button>
+        <button class="filter-btn" onclick="filtrerVendeurs('actif',this)">✅ Actifs</button>
+        <button class="filter-btn" onclick="filtrerVendeurs('suspendu',this)">🚫 Suspendus</button>
+        <input class="search-input" placeholder="Rechercher vendeur..." oninput="rechercherVendeur(this.value)" style="margin-left:auto"/>
+      </div>
+
+      <div id="vendeursListe" style="margin-top:1rem">
+        <div style="text-align:center;padding:3rem;color:rgba(255,255,255,.3)">Chargement...</div>
+      </div>
+    </div>
+
+    <!-- ══ LIVREURS ══ -->
+    <div class="section" id="sLivreurs">
+      <div class="filters">
+        <button class="filter-btn active" onclick="filtrerLivreurs('tous',this)">Tous</button>
+        <button class="filter-btn" onclick="filtrerLivreurs('en_attente',this)">⏳ En attente</button>
+        <button class="filter-btn" onclick="filtrerLivreurs('approuve',this)">✅ Approuvés</button>
+        <button class="filter-btn" onclick="filtrerLivreurs('refuse',this)">❌ Refusés</button>
+        <button class="filter-btn" onclick="filtrerLivreurs('blackliste',this)">🚫 Blacklistés</button>
+        <input class="search-input" placeholder="Rechercher..." oninput="rechercherLivreur(this.value)"/>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Livreur</th>
+              <th>Véhicule</th>
+              <th>Caution</th>
+              <th>Statut</th>
+              <th>Score</th>
+              <th>Courses</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyLivreurs"><tr><td colspan="8" class="empty">Chargement...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══ CAUTIONS ══ -->
+    <div class="section" id="sCautions">
+      <div style="margin-bottom:1rem;color:rgba(255,255,255,.5);font-size:.88rem">
+        💡 Quand un livreur vous paie sa caution (Mobile Money), marquez-la comme "Payée" ici pour activer son compte.
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filtrerCautions('tous',this)">Toutes</button>
+        <button class="filter-btn" onclick="filtrerCautions('Non payée',this)">💤 Non payées</button>
+        <button class="filter-btn" onclick="filtrerCautions('Payée',this)">✅ Payées</button>
+        <button class="filter-btn" onclick="filtrerCautions('Remboursée',this)">↩️ Remboursées</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Livreur</th>
+              <th>Téléphone</th>
+              <th>Montant</th>
+              <th>Statut Caution</th>
+              <th>Statut Dossier</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyCautions"><tr><td colspan="7" class="empty">Chargement...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══ LITIGES ══ -->
+    <div class="section" id="sLitiges">
+      <div style="margin-bottom:1.5rem;background:rgba(255,152,0,.08);border:1px solid rgba(255,152,0,.2);border-radius:10px;padding:1rem;color:rgba(255,255,255,.6);font-size:.85rem;line-height:1.6">
+        ⚠️ <strong>Litiges actifs :</strong> Livreurs signalés pour dispute, colis non livré ou code refusé. Contactez les parties et blacklistez si fraude avérée.
+      </div>
+      <div style="text-align:center;padding:3rem;color:rgba(255,255,255,.3)">
+        <div style="font-size:3rem;margin-bottom:1rem">⚠️</div>
+        <p>Les litiges signalés via <a href="confirmation-livraison.html" style="color:#f5c518">confirmation-livraison.html</a> apparaîtront ici.<br/>Pour l'instant, consultez directement vos messages WhatsApp.</p>
+        <a href="https://wa.me/22955027132" target="_blank" style="display:inline-block;margin-top:1.5rem;background:#25d366;color:#fff;padding:.8rem 1.5rem;border-radius:10px;font-weight:700;text-decoration:none">📱 Voir WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- ══ BLACKLIST ══ -->
+    <div class="section" id="sBlacklist">
+      <div class="filters">
+        <a href="blacklist-livreurs.html" target="_blank" style="background:rgba(255,59,48,.15);border:1px solid rgba(255,59,48,.3);color:#ff6b6b;border-radius:8px;padding:.5rem 1rem;font-size:.82rem;font-weight:600;text-decoration:none;display:inline-block">🔗 Voir la blacklist publique</a>
+        <button class="filter-btn" onclick="ouvrirModalBlacklist()">➕ Blacklister un livreur</button>
+      </div>
+      <div class="table-wrap" style="margin-top:1rem">
+        <table>
+          <thead>
+            <tr><th>Livreur</th><th>Téléphone</th><th>Véhicule</th><th>Raison</th><th>Date</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="tbodyBlacklist"><tr><td colspan="6" class="empty">Chargement...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL ACTIONS LIVREUR -->
+<div class="modal-overlay" id="modalLivreur">
+  <div class="modal">
+    <button class="modal-close" onclick="fermerModal('modalLivreur')">✕</button>
+    <h3 id="modalLivreurTitre">Action sur le livreur</h3>
+    <p id="modalLivreurSub"></p>
+    <div class="field">
+      <label>Nouveau statut</label>
+      <select id="modalLivreurStatut">
+        <option value="approuvé">✅ Approuvé</option>
+        <option value="refusé">❌ Refusé</option>
+        <option value="blacklisté">🚫 Blacklisté</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Note admin (optionnel)</label>
+      <textarea id="modalLivreurNote" rows="2" placeholder="Raison du refus, remarques..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-confirm" onclick="validerLivreurModal()">✅ Confirmer</button>
+      <button class="btn-cancel" onclick="fermerModal('modalLivreur')">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CAUTION -->
+<div class="modal-overlay" id="modalCaution">
+  <div class="modal">
+    <button class="modal-close" onclick="fermerModal('modalCaution')">✕</button>
+    <h3 id="modalCautionTitre">Mettre à jour la caution</h3>
+    <p id="modalCautionSub"></p>
+    <div class="field">
+      <label>Statut de la caution</label>
+      <select id="modalCautionStatut">
+        <option value="Payée">✅ Payée (reçue)</option>
+        <option value="Non payée">💤 Non payée</option>
+        <option value="Remboursée">↩️ Remboursée</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-confirm" onclick="validerCautionModal()">✅ Enregistrer</button>
+      <button class="btn-cancel" onclick="fermerModal('modalCaution')">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL BLACKLIST -->
+<div class="modal-overlay" id="modalBlacklist">
+  <div class="modal">
+    <button class="modal-close" onclick="fermerModal('modalBlacklist')">✕</button>
+    <h3>🚫 Blacklister un livreur</h3>
+    <p>Cette action est publique et irréversible sans intervention admin.</p>
+    <div class="field"><label>Prénom *</label><input id="blPrenom" placeholder="Prénom"/></div>
+    <div class="field"><label>Nom *</label><input id="blNom" placeholder="Nom"/></div>
+    <div class="field"><label>Téléphone *</label><input id="blTel" placeholder="+229 01..."/></div>
+    <div class="field"><label>Véhicule</label><select id="blVehicule"><option>Moto</option><option>Vélo</option><option>Voiture</option></select></div>
+    <div class="field"><label>Plaque</label><input id="blPlaque" placeholder="BJ-XXXX-XX"/></div>
+    <div class="field"><label>Raison *</label><textarea id="blRaison" rows="2" placeholder="Fuite avec marchandise de X FCFA..."></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-danger" onclick="confirmerBlacklist()">🚫 Blacklister</button>
+      <button class="btn-cancel" onclick="fermerModal('modalBlacklist')">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+// Init Supabase — var pour être accessible partout
+var supabase = window.supabase.createClient(
+  'https://xlfvlwdghjjtvlbtnnqt.supabase.co',
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhsZnZsd2RnaGpqdHZsYnRubnF0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI3Njc2MTIsImV4cCI6MjA5ODM0MzYxMn0.LVKesI8tp0gCI1QCeabpCKV_mQlrk95oHfKONJXOu8w'
+);
+</script>
+<script src="fanke-config.js"></script>
+<script>
+const API_URL   = typeof FANKE_CONFIG !== 'undefined' ? FANKE_CONFIG.VENDORS_API_URL : '';
+const WA_NUM    = typeof FANKE_CONFIG !== 'undefined' ? FANKE_CONFIG.WHATSAPP : '22955027132';
+const ADMIN_PWD = 'fanke2026admin'; // mot de passe admin
+
+let tousLivreurs  = [];
+let tousVendeurs  = [];
+let tousBlacklist = [];
+let livreurActif  = null;
+let cautionActif  = null;
+let filtreEnCours = 'tous';
+let filtreCaution = 'tous';
+
+// ══════════════════════════════════════
+//  AUTHENTIFICATION
+// ══════════════════════════════════════
+function seConnecter() {
+  const code = document.getElementById('loginCode').value;
+  if (code === ADMIN_PWD) {
+    document.getElementById('loginScreen').style.display  = 'none';
+    document.getElementById('dashboard').classList.add('visible');
+    chargerTout();
+  } else {
+    document.getElementById('loginErr').classList.add('visible');
+    document.getElementById('loginCode').value = '';
+    document.getElementById('loginCode').focus();
+  }
+}
+function seDeconnecter() {
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('dashboard').classList.remove('visible');
+  document.getElementById('loginCode').value = '';
+}
+
+// ══════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════
+function changerSection(id) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('s' + id.charAt(0).toUpperCase() + id.slice(1)).classList.add('active');
+}
+
+// ══════════════════════════════════════
+//  CHARGEMENT
+// ══════════════════════════════════════
+async function chargerTout() {
+  await Promise.all([chargerLivreurs(), chargerBlacklist()]);
+  mettreAJourStats();
+}
+
+async function chargerLivreurs() {
+  if (!API_URL) { tousLivreurs = DEMO_LIVREURS; afficherLivreurs(tousLivreurs); return; }
+  try {
+    const resp = await fetch(`${API_URL}?action=get_livreurs_admin`);
+    const data = await resp.json();
+    tousLivreurs = Array.isArray(data) && data.length > 0 ? data : DEMO_LIVREURS;
+  } catch(e) { tousLivreurs = DEMO_LIVREURS; }
+  afficherLivreurs(tousLivreurs);
+  afficherCautions(tousLivreurs);
+}
+
+async function chargerBlacklist() {
+  if (!API_URL) { tousBlacklist = []; afficherBlacklist([]); return; }
+  try {
+    const resp = await fetch(`${API_URL}?action=get_blacklist`);
+    const data = await resp.json();
+    tousBlacklist = Array.isArray(data) ? data : [];
+  } catch(e) { tousBlacklist = []; }
+  afficherBlacklist(tousBlacklist);
+}
+
+// ══════════════════════════════════════
+//  STATS
+// ══════════════════════════════════════
+function mettreAJourStats() {
+  const attente    = tousLivreurs.filter(l => l.statut === 'en_attente').length;
+  const approuves  = tousLivreurs.filter(l => l.statut === 'approuvé').length;
+  const cautions   = tousLivreurs.filter(l => l.cautionStat === 'Payée').length;
+  const blLiv      = tousLivreurs.filter(l => l.statut === 'blacklisté').length;
+
+  document.getElementById('stAttente').textContent   = attente;
+  document.getElementById('stApprouves').textContent = approuves;
+  document.getElementById('stCautions').textContent  = cautions;
+  document.getElementById('stBlacklist').textContent = blLiv + tousBlacklist.length;
+
+  // Badges
+  document.getElementById('badgeLivreurs').textContent = attente;
+  document.getElementById('badgeCautions').textContent = tousLivreurs.filter(l => l.cautionStat === 'Non payée').length;
+
+  // Cautions résumé
+  const nonPayees = tousLivreurs.filter(l => l.cautionStat === 'Non payée');
+  document.getElementById('cautionsResume').innerHTML = nonPayees.length === 0
+    ? '<div style="color:rgba(76,175,80,.8);font-size:.85rem">✅ Toutes les cautions sont à jour</div>'
+    : nonPayees.slice(0, 3).map(l => `
+        <div class="action-item">
+          <span class="action-label">${l.prenom} ${l.nom}</span>
+          <span style="color:#ffa726;font-size:.8rem">${Number(l.caution||0).toLocaleString('fr-FR')} FCFA</span>
+        </div>`).join('') +
+      (nonPayees.length > 3 ? `<div style="color:rgba(255,255,255,.3);font-size:.78rem;margin-top:.5rem">+${nonPayees.length-3} autres</div>` : '');
+}
+
+// ══════════════════════════════════════
+//  LIVREURS TABLE
+// ══════════════════════════════════════
+const STATUT_BADGE = {
+  'en_attente': '<span class="badge badge-attente">⏳ En attente</span>',
+  'approuvé':   '<span class="badge badge-approuve">✅ Approuvé</span>',
+  'refusé':     '<span class="badge badge-refuse">❌ Refusé</span>',
+  'blacklisté': '<span class="badge badge-bl">🚫 Blacklisté</span>',
+};
+const SCORE_BADGE = {
+  'or':      '<span class="badge badge-or">🥇 Or</span>',
+  'argent':  '<span class="badge badge-argent">🥈 Argent</span>',
+  'bronze':  '<span class="badge badge-bronze">🥉 Bronze</span>',
+  'nouveau': '<span class="badge badge-nouveau">🆕 Nouveau</span>',
+};
+
+function afficherLivreurs(liste) {
+  const tbody = document.getElementById('tbodyLivreurs');
+  if (!liste.length) { tbody.innerHTML = '<tr><td colspan="8" class="empty">Aucun livreur trouvé</td></tr>'; return; }
+
+  tbody.innerHTML = liste.map(l => `
+    <tr>
+      <td>
+        <div style="font-weight:600;color:#fff">${l.prenom} ${l.nom}</div>
+        <div style="color:rgba(255,255,255,.4);font-size:.77rem">${l.tel} ${l.email ? '· '+l.email : ''}</div>
+        <div style="color:rgba(255,255,255,.35);font-size:.75rem">${l.ville||'—'}</div>
+      </td>
+      <td>
+        ${ l.vehicule === 'moto' ? '🛵' : l.vehicule === 'velo' ? '🚲' : '🚗' }
+        ${l.vehicule||'—'}
+        <div style="color:rgba(255,255,255,.4);font-size:.75rem">${l.plaque||'—'}</div>
+      </td>
+      <td>
+        <div style="font-weight:700;color:${l.cautionStat==='Payée'?'#4caf50':'#ffa726'}">${Number(l.caution||0).toLocaleString('fr-FR')} FCFA</div>
+        ${l.cautionStat === 'Payée' ? '<span class="badge badge-payee">✅ Payée</span>' : l.cautionStat === 'Remboursée' ? '<span class="badge badge-rembourse">↩️ Remb.</span>' : '<span class="badge badge-nonpayee">💤 Non payée</span>'}
+      </td>
+      <td>${STATUT_BADGE[l.statut] || l.statut}</td>
+      <td>${SCORE_BADGE[l.score] || l.score}</td>
+      <td style="font-weight:700;color:#f5c518">${l.courses||0}</td>
+      <td style="color:rgba(255,255,255,.4);font-size:.78rem">${l.date||'—'}</td>
+      <td>
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+          <button class="action-btn green" onclick="ouvrirModalLivreur('${l.id}')">✏️ Statut</button>
+          <button class="action-btn orange" onclick="ouvrirModalCaution('${l.id}')">💰 Caution</button>
+          <button class="action-btn" onclick="contacterLivreur('${l.tel}','${l.prenom}')">📱</button>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+function filtrerLivreurs(statut, btn) {
+  document.querySelectorAll('#sLivreurs .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filtreEnCours = statut;
+  const liste = statut === 'tous' ? tousLivreurs : tousLivreurs.filter(l => l.statut === statut);
+  afficherLivreurs(liste);
+}
+
+function rechercherLivreur(q) {
+  const ql = q.toLowerCase();
+  const base = filtreEnCours === 'tous' ? tousLivreurs : tousLivreurs.filter(l => l.statut === filtreEnCours);
+  if (!ql) { afficherLivreurs(base); return; }
+  afficherLivreurs(base.filter(l =>
+    (l.prenom||'').toLowerCase().includes(ql) ||
+    (l.nom||'').toLowerCase().includes(ql) ||
+    (l.tel||'').includes(ql) ||
+    (l.plaque||'').toLowerCase().includes(ql)
+  ));
+}
+
+// ══════════════════════════════════════
+//  CAUTIONS TABLE
+// ══════════════════════════════════════
+function afficherCautions(liste) {
+  const tbody = document.getElementById('tbodyCautions');
+  if (!liste.length) { tbody.innerHTML = '<tr><td colspan="7" class="empty">Aucune caution</td></tr>'; return; }
+
+  tbody.innerHTML = liste.map(l => `
+    <tr>
+      <td><div style="font-weight:600;color:#fff">${l.prenom} ${l.nom}</div></td>
+      <td style="color:rgba(255,255,255,.6)">${l.tel}</td>
+      <td style="font-weight:700;color:#f5c518">${Number(l.caution||0).toLocaleString('fr-FR')} FCFA</td>
+      <td>${l.cautionStat==='Payée' ? '<span class="badge badge-payee">✅ Payée</span>' : l.cautionStat==='Remboursée' ? '<span class="badge badge-rembourse">↩️ Remb.</span>' : '<span class="badge badge-nonpayee">💤 Non payée</span>'}</td>
+      <td>${STATUT_BADGE[l.statut] || l.statut}</td>
+      <td style="color:rgba(255,255,255,.4);font-size:.78rem">${l.date||'—'}</td>
+      <td>
+        <div style="display:flex;gap:.4rem">
+          <button class="action-btn green" onclick="ouvrirModalCaution('${l.id}')">✏️ Modifier</button>
+          <button class="action-btn" onclick="contacterLivreur('${l.tel}','${l.prenom}')">📱 WA</button>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+function filtrerCautions(statut, btn) {
+  document.querySelectorAll('#sCautions .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const liste = statut === 'tous' ? tousLivreurs : tousLivreurs.filter(l => l.cautionStat === statut);
+  afficherCautions(liste);
+}
+
+// ══════════════════════════════════════
+//  BLACKLIST TABLE
+// ══════════════════════════════════════
+function afficherBlacklist(liste) {
+  const tbody = document.getElementById('tbodyBlacklist');
+  if (!liste.length) { tbody.innerHTML = '<tr><td colspan="6" class="empty">Aucun livreur blacklisté</td></tr>'; return; }
+
+  tbody.innerHTML = liste.map(e => `
+    <tr>
+      <td><div style="font-weight:600;color:#ff6b6b">${e.prenom} ${e.nom}</div></td>
+      <td>${e.telephone||'—'}</td>
+      <td>${e.vehicule||'—'} ${e.plaque ? '· '+e.plaque : ''}</td>
+      <td style="color:rgba(255,255,255,.6);font-size:.82rem;max-width:200px">${(e.raison||'').slice(0,80)}${e.raison && e.raison.length>80?'…':''}</td>
+      <td style="color:rgba(255,255,255,.4);font-size:.78rem">${e.date||'—'}</td>
+      <td><button class="action-btn" onclick="contacterLivreur('${e.telephone||''}','${e.prenom}')">📱</button></td>
+    </tr>`).join('');
+}
+
+// ══════════════════════════════════════
+//  MODALS
+// ══════════════════════════════════════
+function ouvrirModal(id) { document.getElementById(id).classList.add('open'); }
+function fermerModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function ouvrirModalLivreur(id) {
+  livreurActif = tousLivreurs.find(l => l.id === id);
+  if (!livreurActif) return;
+  document.getElementById('modalLivreurTitre').textContent = livreurActif.prenom + ' ' + livreurActif.nom;
+  document.getElementById('modalLivreurSub').textContent   = livreurActif.tel + ' · ' + livreurActif.vehicule;
+  document.getElementById('modalLivreurStatut').value      = livreurActif.statut || 'en_attente';
+  document.getElementById('modalLivreurNote').value        = livreurActif.notes || '';
+  ouvrirModal('modalLivreur');
+}
+
+async function validerLivreurModal() {
+  if (!livreurActif) return;
+  const statut = document.getElementById('modalLivreurStatut').value;
+  const notes  = document.getElementById('modalLivreurNote').value.trim();
+
+  if (API_URL) {
+    try {
+      await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'valider_livreur', id: livreurActif.id, statut, notes }),
+      });
+    } catch(e) { console.warn('API indispo.'); }
+  }
+
+  // Mettre à jour localement
+  livreurActif.statut = statut;
+  livreurActif.notes  = notes;
+  fermerModal('modalLivreur');
+  afficherLivreurs(tousLivreurs);
+  mettreAJourStats();
+
+  // Notifier le livreur par WhatsApp
+  const icone = statut === 'approuvé' ? '✅' : statut === 'refusé' ? '❌' : '🚫';
+  const msg = encodeURIComponent(
+    `${icone} *Mise à jour de votre dossier FANKÈ*\n\n` +
+    `Bonjour ${livreurActif.prenom},\n` +
+    `Votre statut : *${statut.toUpperCase()}*\n` +
+    (notes ? `Note : ${notes}\n` : '') +
+    `\nPour toute question, répondez ici.`
+  );
+  if (livreurActif.tel) window.open(`https://wa.me/${livreurActif.tel.replace(/\D/g,'')}?text=${msg}`, '_blank');
+}
+
+function ouvrirModalCaution(id) {
+  cautionActif = tousLivreurs.find(l => l.id === id);
+  if (!cautionActif) return;
+  document.getElementById('modalCautionTitre').textContent = 'Caution — ' + cautionActif.prenom + ' ' + cautionActif.nom;
+  document.getElementById('modalCautionSub').textContent   = Number(cautionActif.caution||0).toLocaleString('fr-FR') + ' FCFA · ' + cautionActif.tel;
+  document.getElementById('modalCautionStatut').value      = cautionActif.cautionStat || 'Non payée';
+  ouvrirModal('modalCaution');
+}
+
+async function validerCautionModal() {
+  if (!cautionActif) return;
+  const statut = document.getElementById('modalCautionStatut').value;
+
+  if (API_URL) {
+    try {
+      await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'update_caution', id: cautionActif.id, cautionStatut: statut }),
+      });
+    } catch(e) { console.warn('API indispo.'); }
+  }
+
+  cautionActif.cautionStat = statut;
+  fermerModal('modalCaution');
+  afficherCautions(tousLivreurs);
+  afficherLivreurs(tousLivreurs);
+  mettreAJourStats();
+}
+
+function ouvrirModalBlacklist() { ouvrirModal('modalBlacklist'); }
+
+async function confirmerBlacklist() {
+  const prenom  = document.getElementById('blPrenom').value.trim();
+  const nom     = document.getElementById('blNom').value.trim();
+  const tel     = document.getElementById('blTel').value.trim();
+  const raison  = document.getElementById('blRaison').value.trim();
+
+  if (!prenom || !nom || !tel || !raison) { alert('Remplissez tous les champs obligatoires.'); return; }
+
+  if (API_URL) {
+    try {
+      await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action:     'blacklister_livreur',
+          prenom, nom,
+          telephone:  tel,
+          vehicule:   document.getElementById('blVehicule').value,
+          plaque:     document.getElementById('blPlaque').value.trim(),
+          raison,
+          signalePar: 'Admin FANKÈ — Godfry Yeye',
+        }),
+      });
+    } catch(e) { console.warn('API indispo.'); }
+  }
+
+  fermerModal('modalBlacklist');
+  alert('✅ Livreur blacklisté avec succès. La liste publique sera mise à jour.');
+  chargerBlacklist();
+}
+
+// ══════════════════════════════════════
+//  UTILS
+// ══════════════════════════════════════
+function contacterLivreur(tel, prenom) {
+  const msg = encodeURIComponent(`Bonjour ${prenom}, c'est l'équipe FANKÈ.`);
+  const num = (tel||'').replace(/\D/g,'');
+  if (num) window.open(`https://wa.me/${num}?text=${msg}`, '_blank');
+}
+
+function waGroupeLivreurs() {
+  const msg = encodeURIComponent(`📢 Message de l'équipe FANKÈ à tous les livreurs.`);
+  window.open(`https://wa.me/${WA_NUM}?text=${msg}`, '_blank');
+}
+
+function exporterCSV() {
+  const headers = ['ID','Prénom','Nom','Téléphone','Ville','Véhicule','Plaque','Caution','Caution Statut','Statut','Score','Courses'];
+  const rows = tousLivreurs.map(l => [
+    l.id||'', l.prenom||'', l.nom||'', l.tel||'', l.ville||'',
+    l.vehicule||'', l.plaque||'', l.caution||0, l.cautionStat||'', l.statut||'', l.score||'', l.courses||0
+  ].join(','));
+  const csv = [headers.join(','), ...rows].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = 'fanke-livreurs-' + new Date().toISOString().slice(0,10) + '.csv';
+  a.click();
+}
+
+// ── Données démo ──
+const DEMO_LIVREURS = [
+  { id:'LVR-001', date:'01/05/2025', prenom:'Kofi', nom:'Mensah', tel:'+229 01 23 45 67', email:'kofi@ex.com', ville:'Cotonou', vehicule:'moto', plaque:'BJ-1234-A', parrainNom:'Jean D.', parrainTel:'', caution:2000, cautionStat:'Payée', statut:'approuvé', score:'bronze', courses:7, notes:'' },
+  { id:'LVR-002', date:'03/05/2025', prenom:'Marius', nom:'Dossou', tel:'+229 01 98 76 54', email:'', ville:'Porto-Novo', vehicule:'voiture', plaque:'BJ-5678-B', parrainNom:'Paul K.', parrainTel:'', caution:5000, cautionStat:'Non payée', statut:'en_attente', score:'nouveau', courses:0, notes:'' },
+  { id:'LVR-003', date:'05/05/2025', prenom:'Afi', nom:'Kplomey', tel:'+229 01 11 22 33', email:'afi@ex.com', ville:'Cotonou', vehicule:'velo', plaque:'—', parrainNom:'Sœur Marie', parrainTel:'', caution:2000, cautionStat:'Non payée', statut:'en_attente', score:'nouveau', courses:0, notes:'' },
+];
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('loginCode').focus();
+  document.getElementById('loginCode').addEventListener('keydown', e => { if(e.key==='Enter') seConnecter(); });
+});
+
+// ══════════════════════════════════════
+// SECTION VENDEURS — Supabase
+// ══════════════════════════════════════
+
+async function chargerVendeurs() {
+  const { data, error } = await supabase
+    .from('vendeurs')
+    .select('*')
+    .order('cree_le', { ascending: false });
+
+  tousVendeurs = data || [];
+
+  // Badge nb en attente
+  const attente = tousVendeurs.filter(v => v.statut === 'en_attente').length;
+  if (attente > 0) {
+    document.getElementById('badgeVendeurs').textContent = attente;
+    document.getElementById('badgeVendeurs').style.display = 'inline';
+  }
+
+  filtrerVendeurs('tous', null);
+}
+
+function filtrerVendeurs(filtre, btn) {
+  if (btn) {
+    document.querySelectorAll('#sVendeurs .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const q = document.querySelector('#sVendeurs .search-input')?.value?.toLowerCase() || '';
+  let liste = filtre === 'tous' ? tousVendeurs : tousVendeurs.filter(v => v.statut === filtre);
+  if (q) liste = liste.filter(v =>
+    (v.nom||'').toLowerCase().includes(q) ||
+    (v.nom_boutique||'').toLowerCase().includes(q) ||
+    (v.telephone||'').includes(q)
+  );
+  renderVendeurs(liste);
+}
+
+function rechercherVendeur(q) {
+  const filtre = document.querySelector('#sVendeurs .filter-btn.active')?.dataset?.filtre || 'tous';
+  filtrerVendeurs(filtre, null);
+}
+
+function renderVendeurs(liste) {
+  const container = document.getElementById('vendeursListe');
+  if (!liste.length) {
+    container.innerHTML = '<div style="text-align:center;padding:3rem;color:rgba(255,255,255,.3)">Aucun vendeur trouvé</div>';
+    return;
+  }
+
+  container.innerHTML = liste.map(v => {
+    const statutColor = {
+      en_attente: '#f5c518', actif: '#4caf50', suspendu: '#ff5252', refuse: '#ff5252'
+    }[v.statut] || '#aaa';
+    const statutLabel = {
+      en_attente: '⏳ En attente', actif: '✅ Actif', suspendu: '🚫 Suspendu', refuse: '❌ Refusé'
+    }[v.statut] || v.statut;
+
+    const cats = (v.categories || []).join(', ') || '—';
+    const date = new Date(v.cree_le).toLocaleDateString('fr-FR');
+
+    return `
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:1.2rem;margin-bottom:.8rem">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem">
+        <div>
+          <div style="font-weight:700;font-size:.95rem">🏪 ${v.nom_boutique}</div>
+          <div style="color:rgba(255,255,255,.5);font-size:.78rem">👤 ${v.nom} · 📞 ${v.telephone} · 📅 ${date}</div>
+        </div>
+        <span style="background:rgba(0,0,0,.3);border:1px solid ${statutColor};color:${statutColor};border-radius:100px;padding:.2rem .8rem;font-size:.75rem;font-weight:700">
+          ${statutLabel}
+        </span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.8rem;font-size:.78rem;color:rgba(255,255,255,.6)">
+        <div>📧 ${v.email}</div>
+        <div>📍 ${v.quartier || '—'}, ${v.ville || 'Cotonou'}</div>
+        <div>🏷️ ${cats}</div>
+      </div>
+      ${v.description ? `<div style="font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:.8rem;font-style:italic">"${v.description}"</div>` : ''}
+
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+        ${v.statut === 'en_attente' ? `
+          <button onclick="validerVendeur(${v.id},'actif')"
+            style="background:rgba(76,175,80,.15);border:1px solid #4caf50;color:#4caf50;border-radius:8px;padding:.4rem 1rem;cursor:pointer;font-size:.8rem;font-weight:700;font-family:'Inter',sans-serif">
+            ✅ Valider
+          </button>
+          <button onclick="validerVendeur(${v.id},'refuse')"
+            style="background:rgba(255,82,82,.15);border:1px solid #ff5252;color:#ff5252;border-radius:8px;padding:.4rem 1rem;cursor:pointer;font-size:.8rem;font-weight:700;font-family:'Inter',sans-serif">
+            ❌ Refuser
+          </button>
+        ` : ''}
+        ${v.statut === 'actif' ? `
+          <button onclick="validerVendeur(${v.id},'suspendu')"
+            style="background:rgba(255,152,0,.15);border:1px solid #ff9800;color:#ff9800;border-radius:8px;padding:.4rem 1rem;cursor:pointer;font-size:.8rem;font-weight:700;font-family:'Inter',sans-serif">
+            🚫 Suspendre
+          </button>
+        ` : ''}
+        ${v.statut === 'suspendu' ? `
+          <button onclick="validerVendeur(${v.id},'actif')"
+            style="background:rgba(76,175,80,.15);border:1px solid #4caf50;color:#4caf50;border-radius:8px;padding:.4rem 1rem;cursor:pointer;font-size:.8rem;font-weight:700;font-family:'Inter',sans-serif">
+            ✅ Réactiver
+          </button>
+        ` : ''}
+        <a href="https://wa.me/${v.telephone.replace(/\D/g,'')}" target="_blank"
+          style="background:rgba(37,211,102,.15);border:1px solid #25d366;color:#25d366;border-radius:8px;padding:.4rem 1rem;font-size:.8rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:.3rem">
+          📱 WhatsApp
+        </a>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function validerVendeur(vendeurId, nouveauStatut) {
+  const v = tousVendeurs.find(x => x.id === vendeurId);
+  if (!v) return;
+
+  const labels = { actif: 'valider', refuse: 'refuser', suspendu: 'suspendre' };
+  if (!confirm(`Voulez-vous ${labels[nouveauStatut]} le vendeur "${v.nom_boutique}" ?`)) return;
+
+  const { error } = await supabase
+    .from('vendeurs')
+    .update({ statut: nouveauStatut, valide_le: new Date().toISOString() })
+    .eq('id', vendeurId);
+
+  if (error) { alert('Erreur: ' + error.message); return; }
+
+  // Mettre à jour localement
+  const idx = tousVendeurs.findIndex(x => x.id === vendeurId);
+  if (idx !== -1) tousVendeurs[idx].statut = nouveauStatut;
+
+  // Envoyer message WhatsApp au vendeur
+  const msgs = {
+    actif: `Bonjour ${v.nom} 👋\n\nVotre boutique *${v.nom_boutique}* vient d'être *validée* sur FANKÈ ! 🎉\n\nVous pouvez maintenant vous connecter à votre espace vendeur :\n👉 https://fankeepiceadomicile.fankeepiceadomicile.workers.dev/login-grossiste.html\n\nBienvenue sur FANKÈ ! 🚀`,
+    refuse: `Bonjour ${v.nom},\n\nNous avons examiné votre candidature pour la boutique *${v.nom_boutique}* sur FANKÈ.\n\nMalheureusement, nous ne pouvons pas valider votre inscription pour le moment.\n\nContactez-nous pour plus d'informations.\nFANKÈ 🌶️`,
+    suspendu: `Bonjour ${v.nom},\n\nVotre compte vendeur *${v.nom_boutique}* a été temporairement suspendu.\n\nContactez FANKÈ pour régulariser votre situation.`
+  };
+
+  window.open(`https://wa.me/${v.telephone.replace(/\D/g,'')}?text=${encodeURIComponent(msgs[nouveauStatut])}`, '_blank');
+
+  filtrerVendeurs('tous', null);
+  chargerVendeurs();
+}
+
+// Activer temps réel pour nouvelles inscriptions
+function activerRealtimeVendeurs() {
+  supabase.channel('vendeurs-admin')
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'vendeurs' }, (payload) => {
+      const v = payload.new;
+      tousVendeurs.unshift(v);
+      // Mettre à jour badge
+      const attente = tousVendeurs.filter(x => x.statut === 'en_attente').length;
+      document.getElementById('badgeVendeurs').textContent = attente;
+      document.getElementById('badgeVendeurs').style.display = attente > 0 ? 'inline' : 'none';
+      filtrerVendeurs('tous', null);
+      // Alerte sonore/visuelle
+      document.title = `🔔 Nouvelle inscription — Dashboard Admin`;
+      setTimeout(() => { document.title = 'Dashboard Admin — FANKÈ'; }, 5000);
+    })
+    .subscribe();
+}
+
+// Surcharger changerSection pour charger les vendeurs
+const _changerSectionOriginal = typeof changerSection === 'function' ? changerSection : null;
+function changerSectionAvecVendeurs(nom) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const section = document.getElementById('s' + nom.charAt(0).toUpperCase() + nom.slice(1));
+  if (section) section.classList.add('active');
+  const tab = document.getElementById('tab' + nom.charAt(0).toUpperCase() + nom.slice(1));
+  if (tab) tab.classList.add('active');
+  if (nom === 'vendeurs') chargerVendeurs();
+}
+</script>
+</body>
+</html>
+
+

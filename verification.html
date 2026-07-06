@@ -1,0 +1,767 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vérification d'Identité — FANKÈ</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    body { background: #f0f2f5; }
+
+    /* ══ PAGE ══ */
+    .verif-page { min-height: 100vh; padding: 7rem 0 4rem; }
+    .verif-wrap { max-width: 680px; margin: 0 auto; }
+
+    /* ══ HEADER ══ */
+    .verif-header { text-align: center; margin-bottom: 2.5rem; }
+    .verif-header .shield { font-size: 3.5rem; margin-bottom: 1rem; }
+    .verif-header h1 { font-size: 1.8rem; margin-bottom: .5rem; }
+    .verif-header p { color: var(--text2); font-size: .95rem; }
+
+    /* ══ PROGRESS BAR ══ */
+    .verif-progress { display: flex; align-items: center; justify-content: center; gap: 0; margin-bottom: 2.5rem; }
+    .verif-step-dot {
+      width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-weight: 700; font-size: .9rem;
+      background: #fff; border: 2px solid var(--border); color: var(--text3);
+      position: relative; z-index: 1; transition: all .3s;
+    }
+    .verif-step-dot.active { background: #1a1a2e; color: #fff; border-color: #1a1a2e; }
+    .verif-step-dot.done { background: #2e7d32; color: #fff; border-color: #2e7d32; }
+    .verif-step-line { width: 80px; height: 3px; background: var(--border); transition: all .3s; }
+    .verif-step-line.done { background: #2e7d32; }
+    .verif-step-labels { display: flex; justify-content: space-between; margin-bottom: 2rem; padding: 0 .5rem; }
+    .verif-step-label { font-size: .72rem; font-weight: 600; color: var(--text3); text-align: center; width: 40px; }
+    .verif-step-label.active { color: #1a1a2e; }
+
+    /* ══ CARDS ══ */
+    .verif-card {
+      background: #fff; border-radius: var(--r-lg); border: 1px solid var(--border);
+      padding: 2rem; box-shadow: var(--shadow); display: none;
+    }
+    .verif-card.active { display: block; }
+    .verif-card-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: .4rem; }
+    .verif-card-desc { color: var(--text2); font-size: .88rem; margin-bottom: 1.8rem; line-height: 1.6; }
+
+    /* ══ FORM ══ */
+    .verif-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .verif-form-group { display: flex; flex-direction: column; gap: .4rem; }
+    .verif-form-group.full { grid-column: 1/-1; }
+    .verif-form-group label { font-size: .82rem; font-weight: 600; color: var(--text); }
+    .verif-form-group label span { color: var(--red); }
+    .verif-form-group input, .verif-form-group select {
+      border: 1px solid var(--border); border-radius: var(--r); padding: .7rem 1rem;
+      font-size: .9rem; font-family: 'Inter', sans-serif; transition: var(--t);
+    }
+    .verif-form-group input:focus, .verif-form-group select:focus {
+      outline: none; border-color: #1a1a2e; box-shadow: 0 0 0 3px rgba(26,26,46,.1);
+    }
+
+    /* ══ UPLOAD ZONES ══ */
+    .verif-uploads { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+    .verif-upload-zone {
+      border: 2px dashed var(--border); border-radius: var(--r-lg); padding: 1.5rem;
+      text-align: center; cursor: pointer; transition: var(--t); position: relative; overflow: hidden;
+      background: var(--cream);
+    }
+    .verif-upload-zone:hover { border-color: #1a1a2e; background: #f0f2f5; }
+    .verif-upload-zone.has-file { border-color: #2e7d32; border-style: solid; background: #f1f8e9; }
+    .verif-upload-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+    .verif-upload-icon { font-size: 2.5rem; margin-bottom: .5rem; }
+    .verif-upload-title { font-weight: 700; font-size: .88rem; margin-bottom: .3rem; }
+    .verif-upload-hint { font-size: .75rem; color: var(--text3); }
+    .verif-upload-preview {
+      width: 100%; height: 140px; object-fit: cover; border-radius: var(--r);
+      display: none; margin-bottom: .5rem;
+    }
+    .verif-upload-check { color: #2e7d32; font-weight: 700; font-size: .82rem; display: none; }
+
+    /* Selfie zone (plus grande) */
+    .verif-selfie-zone {
+      border: 2px dashed var(--border); border-radius: var(--r-lg); padding: 2rem;
+      text-align: center; cursor: pointer; transition: var(--t); position: relative;
+      background: var(--cream); margin-bottom: 1.5rem;
+    }
+    .verif-selfie-zone:hover { border-color: #1a1a2e; }
+    .verif-selfie-zone.has-file { border-color: #2e7d32; border-style: solid; background: #f1f8e9; }
+    .verif-selfie-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+    .verif-selfie-preview { width: 180px; height: 180px; object-fit: cover; border-radius: 50%; display: none; margin: 0 auto .8rem; border: 4px solid #2e7d32; }
+
+    /* Exemple visuel selfie */
+    .verif-selfie-example {
+      display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+      background: #e8f5e9; border-radius: var(--r); padding: 1rem; margin-bottom: 1rem;
+    }
+    .verif-selfie-example div { text-align: center; font-size: .78rem; color: #2e7d32; font-weight: 600; }
+    .verif-selfie-example .icon { font-size: 2.5rem; }
+
+    /* ══ ALERTES ══ */
+    .verif-alert {
+      border-radius: var(--r); padding: 1rem 1.2rem; font-size: .85rem;
+      display: flex; gap: .8rem; align-items: flex-start; margin-bottom: 1.2rem; line-height: 1.6;
+    }
+    .verif-alert.info { background: #e3f2fd; color: #1565c0; border-left: 4px solid #1565c0; }
+    .verif-alert.warning { background: #fff3e0; color: #e65100; border-left: 4px solid #e65100; }
+    .verif-alert.success { background: #e8f5e9; color: #2e7d32; border-left: 4px solid #2e7d32; }
+
+    /* ══ BOUTONS ══ */
+    .verif-btn-row { display: flex; gap: 1rem; margin-top: 1.5rem; }
+    .verif-btn {
+      flex: 1; padding: .85rem; border-radius: var(--r); font-weight: 700;
+      font-size: .95rem; cursor: pointer; border: none; transition: var(--t);
+    }
+    .verif-btn.primary { background: #1a1a2e; color: #fff; }
+    .verif-btn.primary:hover { background: #0f3460; }
+    .verif-btn.secondary { background: var(--cream2); color: var(--text); border: 1px solid var(--border); }
+    .verif-btn.secondary:hover { background: #e0e0e0; }
+    .verif-btn.success-btn { background: #25d366; color: #fff; }
+    .verif-btn.success-btn:hover { background: #1da851; }
+
+    /* ══ RÉCAPITULATIF ══ */
+    .verif-recap { background: var(--cream); border-radius: var(--r); padding: 1.2rem; margin-bottom: 1.5rem; }
+    .verif-recap-title { font-weight: 700; font-size: .88rem; margin-bottom: .8rem; }
+    .verif-recap-row { display: flex; justify-content: space-between; font-size: .82rem; padding: .3rem 0; border-bottom: 1px solid var(--border); }
+    .verif-recap-row:last-child { border-bottom: none; }
+    .verif-recap-row span:first-child { color: var(--text2); }
+    .verif-recap-row span:last-child { font-weight: 600; }
+
+    /* ══ SUCCÈS FINAL ══ */
+    .verif-success-screen {
+      display: none; text-align: center; padding: 2rem 1rem;
+    }
+    .verif-success-screen.active { display: block; }
+    .verif-success-anim { font-size: 5rem; margin-bottom: 1rem; animation: bounce .6s ease; }
+    @keyframes bounce { 0%,100%{transform:scale(1)} 50%{transform:scale(1.2)} }
+    .verif-success-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: .8rem; }
+    .verif-success-desc { color: var(--text2); margin-bottom: 2rem; line-height: 1.8; }
+    .verif-status-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: #fff3e0; color: #e65100; border: 1px solid #ffe0b2;
+      border-radius: 100px; padding: .5rem 1.2rem; font-weight: 700; font-size: .9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ══ SECURITE ══ */
+    .verif-security { display: flex; gap: .8rem; align-items: center; background: #f5f5f5; border-radius: var(--r); padding: .8rem 1rem; margin-top: 1rem; }
+    .verif-security-icon { font-size: 1.2rem; }
+    .verif-security-text { font-size: .75rem; color: var(--text3); line-height: 1.5; }
+
+    @media (max-width: 600px) {
+      .verif-form-grid { grid-template-columns: 1fr; }
+      .verif-uploads { grid-template-columns: 1fr; }
+      .verif-step-line { width: 50px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">FANKÈ<span class="logo-dot"></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="affiliation.html" class="active">Affiliation</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="affiliation.html" style="color:var(--text2);font-size:.85rem;text-decoration:none">← Retour</a>
+      <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="verif-page">
+  <div class="container">
+    <div class="verif-wrap">
+
+      <!-- HEADER -->
+      <div class="verif-header">
+        <div class="shield">🛡️</div>
+        <h1>Vérification d'Identité</h1>
+        <p>Cette vérification protège tous les vendeurs de la plateforme FANKÈ.<br/>Vos données sont traitées de manière confidentielle.</p>
+      </div>
+
+      <!-- PROGRESS -->
+      <div class="verif-progress">
+        <div class="verif-step-dot active" id="dot1">1</div>
+        <div class="verif-step-line" id="line1"></div>
+        <div class="verif-step-dot" id="dot2">2</div>
+        <div class="verif-step-line" id="line2"></div>
+        <div class="verif-step-dot" id="dot3">3</div>
+        <div class="verif-step-line" id="line3"></div>
+        <div class="verif-step-dot" id="dot4">4</div>
+      </div>
+      <div class="verif-step-labels">
+        <span class="verif-step-label active" id="lbl1">Infos</span>
+        <span class="verif-step-label" id="lbl2">Pièce ID</span>
+        <span class="verif-step-label" id="lbl3">Selfie</span>
+        <span class="verif-step-label" id="lbl4">Envoi</span>
+      </div>
+
+      <!-- ══════════════════════════════
+           ÉTAPE 1 — INFORMATIONS
+      ══════════════════════════════ -->
+      <div class="verif-card active" id="step1">
+        <div class="verif-card-title">👤 Vos Informations Personnelles</div>
+        <div class="verif-card-desc">Ces informations doivent correspondre exactement à votre pièce d'identité.</div>
+
+        <div class="verif-alert info">
+          <span>ℹ️</span>
+          <span>Votre vérification sera examinée par l'équipe FANKÈ dans un délai de <strong>24 heures</strong>. Vous recevrez une confirmation sur WhatsApp.</span>
+        </div>
+
+        <div class="verif-form-grid">
+          <div class="verif-form-group">
+            <label>Prénom <span>*</span></label>
+            <input type="text" id="vPrenom" placeholder="Ex: Aminata"/>
+          </div>
+          <div class="verif-form-group">
+            <label>Nom de famille <span>*</span></label>
+            <input type="text" id="vNom" placeholder="Ex: Kone"/>
+          </div>
+          <div class="verif-form-group">
+            <label>Date de naissance <span>*</span></label>
+            <input type="date" id="vNaissance"/>
+          </div>
+          <div class="verif-form-group">
+            <label>Nationalité <span>*</span></label>
+            <select id="vNationalite">
+              <option value="">Choisir...</option>
+              <option value="Béninoise">Béninoise</option>
+              <option value="Togolaise">Togolaise</option>
+              <option value="Nigériane">Nigériane</option>
+              <option value="Ghanéenne">Ghanéenne</option>
+              <option value="Ivoirienne">Ivoirienne</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+          <div class="verif-form-group">
+            <label>Type de pièce d'identité <span>*</span></label>
+            <select id="vTypeID">
+              <option value="">Choisir...</option>
+              <option value="Carte Nationale d'Identité">Carte Nationale d'Identité</option>
+              <option value="Passeport">Passeport</option>
+              <option value="Carte de Résident">Carte de Résident</option>
+              <option value="Permis de conduire">Permis de conduire</option>
+            </select>
+          </div>
+          <div class="verif-form-group">
+            <label>Numéro de la pièce <span>*</span></label>
+            <input type="text" id="vNumeroID" placeholder="Ex: BJ-123456789"/>
+          </div>
+          <div class="verif-form-group">
+            <label>WhatsApp / Téléphone <span>*</span></label>
+            <input type="tel" id="vTel" placeholder="Ex: +229 01 23 45 67"/>
+          </div>
+          <div class="verif-form-group">
+            <label>Adresse Email <span>*</span></label>
+            <input type="email" id="vEmail" placeholder="Ex: aminata@gmail.com"/>
+          </div>
+          <div class="verif-form-group">
+            <label>Ville de résidence <span>*</span></label>
+            <input type="text" id="vVille" placeholder="Ex: Cotonou"/>
+          </div>
+          <div class="verif-form-group full">
+            <label>Adresse complète <span>*</span></label>
+            <input type="text" id="vAdresse" placeholder="Ex: Quartier Cadjèhoun, près du marché"/>
+          </div>
+        </div>
+
+        <div class="verif-btn-row">
+          <button class="verif-btn primary" onclick="allerEtape(2)">Suivant → Pièce d'identité</button>
+        </div>
+
+        <div class="verif-security">
+          <span class="verif-security-icon">🔒</span>
+          <span class="verif-security-text">Vos informations sont protégées et ne seront jamais partagées avec des tiers. Elles servent uniquement à vérifier votre identité sur FANKÈ.</span>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════
+           ÉTAPE 2 — PIÈCE D'IDENTITÉ
+      ══════════════════════════════ -->
+      <div class="verif-card" id="step2">
+        <div class="verif-card-title">🪪 Photo de votre Pièce d'Identité</div>
+        <div class="verif-card-desc">Prenez des photos claires de votre pièce d'identité. Assurez-vous que tous les textes sont lisibles et que la photo n'est pas floue.</div>
+
+        <div class="verif-alert warning">
+          <span>⚠️</span>
+          <div>
+            <strong>Conseils pour une bonne photo :</strong><br/>
+            • Bonne lumière, pas de reflet sur la pièce<br/>
+            • Tous les coins de la pièce doivent être visibles<br/>
+            • Texte lisible — pas de photo floue<br/>
+            • Format accepté : JPG, PNG (max 10 MB)
+          </div>
+        </div>
+
+        <div class="verif-uploads">
+          <!-- RECTO -->
+          <div class="verif-upload-zone" id="zone-recto" onclick="document.getElementById('file-recto').click()">
+            <input type="file" id="file-recto" accept="image/*" onchange="previewImage(this, 'preview-recto', 'zone-recto', 'check-recto')" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%"/>
+            <img id="preview-recto" class="verif-upload-preview"/>
+            <div class="verif-upload-icon">🪪</div>
+            <div class="verif-upload-title">RECTO</div>
+            <div class="verif-upload-hint">Face avant de votre pièce</div>
+            <div class="verif-upload-check" id="check-recto">✅ Photo ajoutée</div>
+          </div>
+
+          <!-- VERSO -->
+          <div class="verif-upload-zone" id="zone-verso" onclick="document.getElementById('file-verso').click()">
+            <input type="file" id="file-verso" accept="image/*" onchange="previewImage(this, 'preview-verso', 'zone-verso', 'check-verso')" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%"/>
+            <img id="preview-verso" class="verif-upload-preview"/>
+            <div class="verif-upload-icon">🔄</div>
+            <div class="verif-upload-title">VERSO</div>
+            <div class="verif-upload-hint">Face arrière de votre pièce</div>
+            <div class="verif-upload-check" id="check-verso">✅ Photo ajoutée</div>
+          </div>
+        </div>
+
+        <div class="verif-btn-row">
+          <button class="verif-btn secondary" onclick="allerEtape(1)">← Retour</button>
+          <button class="verif-btn primary" onclick="allerEtape(3)">Suivant → Selfie</button>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════
+           ÉTAPE 3 — ANTI-IA : CODE + VIDÉO + PARRAINAGE
+      ══════════════════════════════ -->
+      <div class="verif-card" id="step3">
+        <div class="verif-card-title">🛡️ Vérification Anti-IA</div>
+        <div class="verif-card-desc">Ces 3 étapes prouvent que vous êtes une vraie personne et non une intelligence artificielle.</div>
+
+        <!-- ── PROTECTION 1 : CODE ALÉATOIRE ── -->
+        <div style="border:2px solid #f5c518;border-radius:var(--r-lg);padding:1.5rem;margin-bottom:1.5rem;background:#fffde7">
+          <div style="font-weight:700;font-size:1rem;margin-bottom:.5rem">🔢 Protection 1 — Code Secret du Jour</div>
+          <div style="font-size:.85rem;color:var(--text2);margin-bottom:1rem">Écrivez ce code sur un papier, puis tenez le papier + votre pièce d'identité + votre visage dans UNE SEULE PHOTO. Une IA ne peut pas connaître ce code à l'avance.</div>
+
+          <!-- Code affiché -->
+          <div style="text-align:center;margin-bottom:1rem">
+            <div style="font-size:.78rem;color:var(--text3);margin-bottom:.4rem">Votre code unique :</div>
+            <div id="codeSecret" style="font-size:2.5rem;font-weight:900;letter-spacing:.4rem;color:#1a1a2e;background:#fff;border:2px dashed #f5c518;border-radius:var(--r);padding:.8rem 1.5rem;display:inline-block"></div>
+            <button onclick="regenererCode()" style="display:block;margin:.6rem auto 0;background:none;border:none;color:var(--text3);font-size:.75rem;cursor:pointer;text-decoration:underline">🔄 Générer un nouveau code</button>
+          </div>
+
+          <!-- Photo avec code -->
+          <div style="font-size:.82rem;font-weight:600;margin-bottom:.5rem">📸 Photo : Vous + Pièce ID + Papier avec le code</div>
+          <div class="verif-selfie-zone" id="zone-code-photo" onclick="document.getElementById('file-code-photo').click()">
+            <input type="file" id="file-code-photo" accept="image/*" capture="user" onchange="previewCodePhoto(this)" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%"/>
+            <img id="preview-code-photo" class="verif-selfie-preview"/>
+            <div id="code-photo-placeholder">
+              <div style="font-size:2.5rem;margin-bottom:.5rem">📸</div>
+              <div style="font-weight:700;font-size:.88rem;margin-bottom:.3rem">Prendre la photo avec le code</div>
+              <div style="font-size:.75rem;color:var(--text3)">Visage + Pièce ID + Papier avec le code</div>
+            </div>
+            <div class="verif-upload-check" id="check-code-photo">✅ Photo avec code ajoutée</div>
+          </div>
+        </div>
+
+        <!-- ── PROTECTION 2 : VIDÉO LIVENESS ── -->
+        <div style="border:2px solid #1565c0;border-radius:var(--r-lg);padding:1.5rem;margin-bottom:1.5rem;background:#e3f2fd">
+          <div style="font-weight:700;font-size:1rem;margin-bottom:.5rem;color:#1565c0">🎥 Protection 2 — Vidéo de Présentation (10 secondes)</div>
+          <div style="font-size:.85rem;color:#1565c0;margin-bottom:1rem">Enregistrez une vidéo courte de 10 secondes. Une IA ne peut pas créer une vidéo en temps réel avec votre code secret.</div>
+
+          <div style="background:#fff;border-radius:var(--r);padding:1rem;margin-bottom:1rem">
+            <div style="font-weight:700;font-size:.85rem;margin-bottom:.6rem">📋 Dans la vidéo vous devez :</div>
+            <div style="font-size:.82rem;line-height:2">
+              ✅ Dire votre <strong>prénom et nom</strong> à voix haute<br/>
+              ✅ Montrer votre <strong>pièce d'identité</strong> face caméra<br/>
+              ✅ Dire le <strong>code secret</strong> affiché ci-dessus<br/>
+              ✅ <strong>Tourner la tête</strong> à gauche puis à droite<br/>
+              ✅ Dire : <em>"Je m'inscris sur FANKÈ aujourd'hui"</em>
+            </div>
+          </div>
+
+          <div class="verif-upload-zone" id="zone-video" onclick="document.getElementById('file-video').click()" style="border-color:#1565c0;background:#e3f2fd">
+            <input type="file" id="file-video" accept="video/*" capture="user" onchange="videoAjoute(this)" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%"/>
+            <div id="video-placeholder">
+              <div style="font-size:2.5rem;margin-bottom:.5rem">🎥</div>
+              <div style="font-weight:700;font-size:.88rem;margin-bottom:.3rem">Enregistrer ou choisir une vidéo</div>
+              <div style="font-size:.75rem;color:var(--text3)">MP4, MOV — Maximum 50 MB</div>
+            </div>
+            <div class="verif-upload-check" id="check-video">✅ Vidéo ajoutée</div>
+          </div>
+        </div>
+
+        <!-- ── PROTECTION 4 : PARRAINAGE ── -->
+        <div style="border:2px solid #2e7d32;border-radius:var(--r-lg);padding:1.5rem;margin-bottom:1.5rem;background:#e8f5e9">
+          <div style="font-weight:700;font-size:1rem;margin-bottom:.5rem;color:#2e7d32">👥 Protection 3 — Parrainage (2 membres vérifiés)</div>
+          <div style="font-size:.85rem;color:#2e7d32;margin-bottom:1rem">Deux membres déjà vérifiés sur FANKÈ doivent vous parrainer. Ils seront contactés pour confirmer qu'ils vous connaissent.</div>
+          <div class="verif-form-grid">
+            <div class="verif-form-group">
+              <label>Parrain 1 — Nom <span>*</span></label>
+              <input type="text" id="parrain1Nom" placeholder="Ex: Godfry Yeye"/>
+            </div>
+            <div class="verif-form-group">
+              <label>Parrain 1 — WhatsApp <span>*</span></label>
+              <input type="tel" id="parrain1Tel" placeholder="Ex: +229 55 02 71 32"/>
+            </div>
+            <div class="verif-form-group">
+              <label>Parrain 2 — Nom <span>*</span></label>
+              <input type="text" id="parrain2Nom" placeholder="Ex: Mama Adjoua"/>
+            </div>
+            <div class="verif-form-group">
+              <label>Parrain 2 — WhatsApp <span>*</span></label>
+              <input type="tel" id="parrain2Tel" placeholder="Ex: +229 01 23 45 67"/>
+            </div>
+          </div>
+          <div style="font-size:.75rem;color:#2e7d32;margin-top:.8rem">⚠️ Vos parrains recevront un message WhatsApp de confirmation. S'ils n'ont pas de compte FANKÈ vérifié, votre dossier sera refusé.</div>
+        </div>
+
+        <!-- ── PROTECTION 3 : APPEL WHATSAPP ── -->
+        <div style="border:2px solid #25d366;border-radius:var(--r-lg);padding:1.5rem;margin-bottom:1.5rem;background:#f1fff6">
+          <div style="font-weight:700;font-size:1rem;margin-bottom:.5rem;color:#1da851">📞 Protection 4 — Appel Vidéo WhatsApp</div>
+          <div style="font-size:.85rem;color:#1da851;margin-bottom:.8rem">Après soumission de votre dossier, un membre de l'équipe FANKÈ vous appellera en vidéo WhatsApp dans les 24h pour une vérification finale de 2 minutes.</div>
+          <div style="background:#fff;border-radius:var(--r);padding:1rem;font-size:.82rem;line-height:1.8">
+            📱 Assurez-vous d'être joignable sur : <strong id="telAffiche">votre numéro</strong><br/>
+            ⏰ Horaires d'appel : <strong>8h – 20h (heure de Cotonou)</strong><br/>
+            🎥 Ayez votre pièce d'identité en main lors de l'appel
+          </div>
+        </div>
+
+        <div class="verif-btn-row">
+          <button class="verif-btn secondary" onclick="allerEtape(2)">← Retour</button>
+          <button class="verif-btn primary" onclick="allerEtape(4)">Suivant → Envoyer</button>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════
+           ÉTAPE 4 — RÉCAPITULATIF & ENVOI
+      ══════════════════════════════ -->
+      <div class="verif-card" id="step4">
+        <div class="verif-card-title">📤 Récapitulatif & Envoi</div>
+        <div class="verif-card-desc">Vérifiez vos informations avant d'envoyer votre dossier de vérification.</div>
+
+        <div class="verif-recap" id="verifRecap"></div>
+
+        <div class="verif-alert success">
+          <span>✅</span>
+          <div>
+            <strong>Comment fonctionne la vérification :</strong><br/>
+            1. Vous envoyez vos photos via WhatsApp à l'équipe FANKÈ<br/>
+            2. Notre équipe vérifie votre dossier sous <strong>24h</strong><br/>
+            3. Vous recevez un message de confirmation<br/>
+            4. Votre badge <strong>✓ Vérifié</strong> est activé
+          </div>
+        </div>
+
+        <div class="verif-alert warning">
+          <span>⚠️</span>
+          <span>En soumettant ce formulaire, vous certifiez que toutes les informations fournies sont exactes et que les photos correspondent bien à votre identité. Toute fraude entraîne un bannissement définitif de la plateforme.</span>
+        </div>
+
+        <!-- Consentement -->
+        <label style="display:flex;align-items:flex-start;gap:.8rem;font-size:.85rem;cursor:pointer;margin-bottom:1.5rem;padding:1rem;background:var(--cream);border-radius:var(--r)">
+          <input type="checkbox" id="verifConsent" style="margin-top:3px;flex-shrink:0;width:18px;height:18px"/>
+          <span>J'accepte que mes données personnelles et mes documents soient traités par FANKÈ uniquement dans le cadre de la vérification d'identité. Je certifie que toutes les informations sont exactes.</span>
+        </label>
+
+        <div class="verif-btn-row">
+          <button class="verif-btn secondary" onclick="allerEtape(3)">← Retour</button>
+          <button class="verif-btn success-btn" onclick="envoyerVerification()">
+            <span>📱 Envoyer via WhatsApp</span>
+          </button>
+        </div>
+
+        <div class="verif-security">
+          <span class="verif-security-icon">🔒</span>
+          <span class="verif-security-text">Vos documents sont envoyés directement à notre équipe via WhatsApp. Ils ne sont stockés nulle part sur internet sans votre accord. Après vérification, seul votre statut "Vérifié" est conservé.</span>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════
+           ÉCRAN DE SUCCÈS
+      ══════════════════════════════ -->
+      <div class="verif-card verif-success-screen" id="stepSuccess">
+        <div class="verif-success-anim">🎉</div>
+        <div class="verif-success-title">Dossier envoyé avec succès !</div>
+        <div class="verif-status-badge">⏳ Vérification en cours</div>
+        <div class="verif-success-desc">
+          Votre dossier a été transmis à l'équipe FANKÈ.<br/>
+          Vous recevrez une réponse sur votre WhatsApp <strong id="successTel"></strong><br/>
+          dans un délai de <strong>24 heures</strong>.<br/><br/>
+          Une fois vérifié, vous pourrez accéder aux crédits<br/>de tous les vendeurs de la plateforme.
+        </div>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+          <a href="affiliation.html" class="btn-order" style="text-decoration:none">← Retour Affiliation</a>
+          <a href="index.html" class="btn-order" style="background:var(--cream2);color:var(--text);text-decoration:none">🏠 Accueil</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="fanke-config.js"></script>
+<script src="app.js"></script>
+<script>
+
+let etapeActuelle = 1;
+const donneesForm = {};
+let codeSecretActuel = '';
+
+// ── Initialisation au chargement de la page ──
+document.addEventListener('DOMContentLoaded', function() {
+  genererCode(); // Génère le code dès l'ouverture de la page
+});
+
+// ── Générer code secret aléatoire ──
+function genererCode() {
+  codeSecretActuel = Math.floor(100000 + Math.random() * 900000).toString();
+  document.getElementById('codeSecret').textContent = codeSecretActuel;
+  donneesForm.codeSecret = codeSecretActuel;
+}
+function regenererCode() {
+  genererCode();
+  // Reset photo si déjà prise
+  document.getElementById('file-code-photo').value = '';
+  document.getElementById('preview-code-photo').style.display = 'none';
+  document.getElementById('code-photo-placeholder').style.display = 'block';
+  document.getElementById('check-code-photo').style.display = 'none';
+  document.getElementById('zone-code-photo').classList.remove('has-file');
+}
+
+// ── Preview photo avec code ──
+function previewCodePhoto(input) {
+  if (!input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const preview = document.getElementById('preview-code-photo');
+    preview.src = e.target.result;
+    preview.style.display = 'block';
+    document.getElementById('code-photo-placeholder').style.display = 'none';
+    document.getElementById('check-code-photo').style.display = 'block';
+    document.getElementById('zone-code-photo').classList.add('has-file');
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+// ── Vidéo ajoutée ──
+function videoAjoute(input) {
+  if (!input.files[0]) return;
+  const zone = document.getElementById('zone-video');
+  zone.classList.add('has-file');
+  zone.style.borderColor = '#2e7d32';
+  zone.style.background = '#e8f5e9';
+  document.getElementById('video-placeholder').innerHTML = `
+    <div style="font-size:2.5rem;margin-bottom:.5rem">🎬</div>
+    <div style="font-weight:700;color:#2e7d32;margin-bottom:.2rem">✅ Vidéo ajoutée</div>
+    <div style="font-size:.75rem;color:#2e7d32">${input.files[0].name}</div>
+  `;
+  document.getElementById('check-video').style.display = 'block';
+}
+
+// ── Afficher le téléphone dans la protection 4 ──
+function mettreAJourTel() {
+  const tel = document.getElementById('vTel')?.value || '';
+  const affichage = document.getElementById('telAffiche');
+  if (affichage && tel) affichage.textContent = tel;
+}
+
+// ── Navigation entre étapes ──
+function allerEtape(num) {
+  // Validation
+  if (num > etapeActuelle) {
+    if (!validerEtape(etapeActuelle)) return;
+  }
+
+  // Masquer étape actuelle
+  document.getElementById('step' + etapeActuelle)?.classList.remove('active');
+
+  // Mettre à jour progress
+  for (let i = 1; i <= 4; i++) {
+    const dot = document.getElementById('dot' + i);
+    const lbl = document.getElementById('lbl' + i);
+    dot.classList.remove('active', 'done');
+    lbl?.classList.remove('active');
+    if (i < num) { dot.classList.add('done'); dot.textContent = '✓'; }
+    else if (i === num) { dot.classList.add('active'); dot.textContent = i; lbl?.classList.add('active'); }
+    else { dot.textContent = i; }
+  }
+  for (let i = 1; i <= 3; i++) {
+    const line = document.getElementById('line' + i);
+    if (line) line.classList.toggle('done', i < num);
+  }
+
+  // Si étape 3, mettre à jour le numéro de téléphone affiché
+  if (num === 3) mettreAJourTel();
+
+  // Si étape 4, générer récapitulatif
+  if (num === 4) genererRecap();
+
+  etapeActuelle = num;
+  document.getElementById('step' + num)?.classList.add('active');
+  window.scrollTo({ top: 200, behavior: 'smooth' });
+}
+
+// ── Validation par étape ──
+function validerEtape(num) {
+  if (num === 1) {
+    const champs = ['vPrenom','vNom','vNaissance','vNationalite','vTypeID','vNumeroID','vTel','vEmail','vVille','vAdresse'];
+    for (const id of champs) {
+      if (!document.getElementById(id).value.trim()) {
+        alert('Veuillez remplir tous les champs obligatoires (*)');
+        document.getElementById(id).focus();
+        return false;
+      }
+    }
+    // Sauvegarder
+    donneesForm.prenom      = document.getElementById('vPrenom').value.trim();
+    donneesForm.nom         = document.getElementById('vNom').value.trim();
+    donneesForm.naissance   = document.getElementById('vNaissance').value;
+    donneesForm.nationalite = document.getElementById('vNationalite').value;
+    donneesForm.typeID      = document.getElementById('vTypeID').value;
+    donneesForm.numeroID    = document.getElementById('vNumeroID').value.trim();
+    donneesForm.telephone   = document.getElementById('vTel').value.trim();
+    donneesForm.email       = document.getElementById('vEmail').value.trim();
+    donneesForm.ville       = document.getElementById('vVille').value.trim();
+    donneesForm.adresse     = document.getElementById('vAdresse').value.trim();
+  }
+  if (num === 2) {
+    if (!document.getElementById('file-recto').files[0]) {
+      alert('Veuillez ajouter la photo recto de votre pièce d\'identité.');
+      return false;
+    }
+    if (!document.getElementById('file-verso').files[0]) {
+      alert('Veuillez ajouter la photo verso de votre pièce d\'identité.');
+      return false;
+    }
+  }
+  if (num === 3) {
+    if (!document.getElementById('file-code-photo').files[0]) {
+      alert('Veuillez ajouter la photo avec votre code secret, votre pièce et votre visage.');
+      return false;
+    }
+    if (!document.getElementById('file-video').files[0]) {
+      alert('Veuillez ajouter votre vidéo de vérification (10 secondes).');
+      return false;
+    }
+    if (!document.getElementById('parrain1Nom').value.trim() || !document.getElementById('parrain1Tel').value.trim()) {
+      alert('Veuillez renseigner votre parrain 1 (nom + WhatsApp).');
+      return false;
+    }
+    if (!document.getElementById('parrain2Nom').value.trim() || !document.getElementById('parrain2Tel').value.trim()) {
+      alert('Veuillez renseigner votre parrain 2 (nom + WhatsApp).');
+      return false;
+    }
+    donneesForm.codeSecret   = codeSecretActuel;
+    donneesForm.parrain1Nom  = document.getElementById('parrain1Nom').value.trim();
+    donneesForm.parrain1Tel  = document.getElementById('parrain1Tel').value.trim();
+    donneesForm.parrain2Nom  = document.getElementById('parrain2Nom').value.trim();
+    donneesForm.parrain2Tel  = document.getElementById('parrain2Tel').value.trim();
+  }
+  return true;
+}
+
+// ── Preview image ──
+function previewImage(input, previewId, zoneId, checkId) {
+  if (!input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const preview = document.getElementById(previewId);
+    preview.src = e.target.result;
+    preview.style.display = 'block';
+    document.getElementById(checkId).style.display = 'block';
+    document.getElementById(zoneId).classList.add('has-file');
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+function previewSelfie(input) {
+  if (!input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const preview = document.getElementById('preview-selfie');
+    preview.src = e.target.result;
+    preview.style.display = 'block';
+    document.getElementById('selfie-placeholder').style.display = 'none';
+    document.getElementById('check-selfie').style.display = 'block';
+    document.getElementById('zone-selfie').classList.add('has-file');
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+// ── Générer récapitulatif ──
+function genererRecap() {
+  const dateNaiss = donneesForm.naissance ? new Date(donneesForm.naissance).toLocaleDateString('fr-FR') : '';
+  document.getElementById('verifRecap').innerHTML = `
+    <div class="verif-recap-title">📋 Votre dossier</div>
+    <div class="verif-recap-row"><span>Nom complet</span><span>${donneesForm.prenom} ${donneesForm.nom}</span></div>
+    <div class="verif-recap-row"><span>Date de naissance</span><span>${dateNaiss}</span></div>
+    <div class="verif-recap-row"><span>Nationalité</span><span>${donneesForm.nationalite}</span></div>
+    <div class="verif-recap-row"><span>Pièce d'identité</span><span>${donneesForm.typeID} — ${donneesForm.numeroID}</span></div>
+    <div class="verif-recap-row"><span>WhatsApp</span><span>${donneesForm.telephone}</span></div>
+    <div class="verif-recap-row"><span>Email</span><span>${donneesForm.email}</span></div>
+    <div class="verif-recap-row"><span>Adresse</span><span>${donneesForm.adresse}, ${donneesForm.ville}</span></div>
+    <div class="verif-recap-row"><span>Documents</span><span>✅ Recto &nbsp; ✅ Verso &nbsp; ✅ Photo code &nbsp; ✅ Vidéo</span></div>
+    <div class="verif-recap-row"><span>Code secret</span><span style="font-weight:900;letter-spacing:.2rem;color:#1a1a2e">${donneesForm.codeSecret}</span></div>
+    <div class="verif-recap-row"><span>Parrain 1</span><span>${donneesForm.parrain1Nom} — ${donneesForm.parrain1Tel}</span></div>
+    <div class="verif-recap-row"><span>Parrain 2</span><span>${donneesForm.parrain2Nom} — ${donneesForm.parrain2Tel}</span></div>
+  `;
+}
+
+// ── Envoyer la vérification ──
+async function envoyerVerification() {
+  if (!document.getElementById('verifConsent').checked) {
+    alert('Veuillez accepter les conditions de traitement des données.');
+    return;
+  }
+
+  // Enregistrer dans Google Sheets
+  const data = {
+    action: 'verifier_identite',
+    ...donneesForm,
+    date_soumission: new Date().toISOString(),
+    statut: 'en_attente',
+  };
+
+  const apiUrl = (typeof FANKE_CONFIG !== 'undefined') ? FANKE_CONFIG.VENDORS_API_URL : '';
+  if (apiUrl) {
+    try {
+      await fetch(apiUrl, { method: 'POST', body: JSON.stringify(data) });
+    } catch(e) { console.log('API:', e); }
+  }
+
+  // Message WhatsApp à l'admin avec toutes les infos
+  const msg = `🛡️ *DOSSIER VÉRIFICATION IDENTITÉ — FANKÈ*\n`
+    + `━━━━━━━━━━━━━━━━━━━━━\n\n`
+    + `👤 *Nom :* ${donneesForm.prenom} ${donneesForm.nom}\n`
+    + `🎂 *Naissance :* ${new Date(donneesForm.naissance).toLocaleDateString('fr-FR')}\n`
+    + `🌍 *Nationalité :* ${donneesForm.nationalite}\n`
+    + `🪪 *Pièce :* ${donneesForm.typeID} N° ${donneesForm.numeroID}\n`
+    + `📱 *WhatsApp :* ${donneesForm.telephone}\n`
+    + `📧 *Email :* ${donneesForm.email}\n`
+    + `📍 *Adresse :* ${donneesForm.adresse}, ${donneesForm.ville}\n\n`
+    + `🔢 *Code secret utilisé :* ${donneesForm.codeSecret}\n\n`
+    + `👥 *Parrains :*\n`
+    + `  • ${donneesForm.parrain1Nom} — ${donneesForm.parrain1Tel}\n`
+    + `  • ${donneesForm.parrain2Nom} — ${donneesForm.parrain2Tel}\n\n`
+    + `━━━━━━━━━━━━━━━━━━━━━\n`
+    + `📋 *CHECKLIST VÉRIFICATION ADMIN :*\n`
+    + `☐ Photo recto pièce — lisible ?\n`
+    + `☐ Photo verso pièce — lisible ?\n`
+    + `☐ Photo avec code ${donneesForm.codeSecret} visible ?\n`
+    + `☐ Vidéo — visage réel, pièce montrée, code dit ?\n`
+    + `☐ Parrain 1 (${donneesForm.parrain1Nom}) confirmé ?\n`
+    + `☐ Parrain 2 (${donneesForm.parrain2Nom}) confirmé ?\n`
+    + `☐ Appel vidéo WhatsApp effectué ?\n\n`
+    + `_Soumis le ${new Date().toLocaleString('fr-FR')}_\n`
+    + `_Répondre APPROUVÉ ou REFUSÉ après vérification_`;
+
+  // Ouvrir WhatsApp admin avec les infos
+  window.open('https://wa.me/22955027132?text=' + encodeURIComponent(msg), '_blank');
+
+  // Afficher écran succès
+  document.getElementById('step4').classList.remove('active');
+  const success = document.getElementById('stepSuccess');
+  success.classList.add('active');
+  document.getElementById('successTel').textContent = donneesForm.telephone;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+</script>
+</body>
+</html>
+ccb07da1-d752-4d05-8719-179f595203eb
+http://localhost:8000/messagerie.html?with=
+ccb07da1-d752-4d05-8719-179f595203eb  
